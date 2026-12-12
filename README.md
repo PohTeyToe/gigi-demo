@@ -8,6 +8,9 @@ score decides what runs on its own and what waits for a person, and the dial sho
 
 Built by Abdallah Safi, github.com/PohTeyToe.
 
+Live: https://gigi-autonomy-dial.vercel.app. Code: https://github.com/PohTeyToe/gigi-demo. GitHub Actions runs
+`npm test` (the Python regression tests) and `npm run build` on every push.
+
 ## Run it
 
 ```

@@ -40,7 +40,7 @@ export default function App() {
       <header className="top">
         <div className="wrap top-in">
           <span className="brand">Autonomy Dial</span>
-          <span className="by">Built by Abdallah Safi · <a href="https://github.com/PohTeyToe">github.com/PohTeyToe</a></span>
+          <span className="by">Built by Abdallah Safi · <a href="https://github.com/PohTeyToe/gigi-demo">code on GitHub</a></span>
         </div>
       </header>
 
@@ -235,6 +235,7 @@ export default function App() {
             <li><b>What the outcome check is not.</b> It assumes a bid change moves spend toward or away from a segment and compares held-out ROAS. It does not model auctions, pacing, budget caps or how terms multiply.</li>
             <li><b>Labels.</b> The 30 rationale labels were written with Claude, standing in for a media buyer. A real calibration would use the buyer's own approvals and rejections.</li>
             <li><b>Sources.</b> Amazon Ads API docs for DSP bid adjustments: <a href="https://d3a0d0y2hgofx6.cloudfront.net/en-us/guides/dsp/bid-adjustments/dimensions.md">dimensions</a>, <a href="https://d3a0d0y2hgofx6.cloudfront.net/en-us/guides/dsp/bid-adjustments/guide.md">rule schema</a>, <a href="https://d3a0d0y2hgofx6.cloudfront.net/en-us/guides/dsp/bid-adjustments/limits.md">limits</a>, <a href="https://d3a0d0y2hgofx6.cloudfront.net/en-us/guides/dsp/bid-adjustments/best-practices.md">best practices</a>, checked 2026-12-12. Gigi's numbers: <a href={gigi.source}>{gigi.title}</a>, {gigi.published}, checked {gigi.checked}.</li>
+            <li><b>Code.</b> Harness, checks, scoring, every trace and this page: <a href="https://github.com/PohTeyToe/gigi-demo">github.com/PohTeyToe/gigi-demo</a>. GitHub Actions runs the regression tests (code checks, replay rules, the write tool's reply) and the build on every push.</li>
             <li><b>Not here.</b> No Gigi agent, prompt, data or API. No Amazon account or API call. No live model calls from this page: every run happened beforehand and ships as JSON.</li>
           </ul>
         </Section>
@@ -242,7 +243,7 @@ export default function App() {
 
       <footer className="foot">
         <div className="wrap">
-          <p>Built by Abdallah Safi · <a href="https://github.com/PohTeyToe">github.com/PohTeyToe</a></p>
+          <p>Built by Abdallah Safi · <a href="https://github.com/PohTeyToe">github.com/PohTeyToe</a> · <a href="https://github.com/PohTeyToe/gigi-demo">code</a></p>
           <p className="fine">Made-up advertisers and agencies, simulated performance. Real Claude runs, real Amazon schema. Not affiliated with Gigi or Amazon.</p>
         </div>
       </footer>
