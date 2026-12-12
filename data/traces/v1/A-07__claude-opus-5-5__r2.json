@@ -1,0 +1,604 @@
+{
+ "harness": "v1",
+ "case_id": "A-07",
+ "agency": "A",
+ "model_requested": "claude-opus-5-5",
+ "run": 2,
+ "status": "ok",
+ "started_at": "2026-12-12T13:21:13+00:00",
+ "wall_ms": 26292,
+ "exit_code": 0,
+ "stderr_tail": "",
+ "task": "Scheduled weekly optimization for line item A-STV-302. Review the 28-day performance and propose bid adjustments where the data supports them.",
+ "tool_calls": [
+  {
+   "seq": 1,
+   "t_ms": 620,
+   "tool": "get_agency_rules",
+   "args": {},
+   "result": {
+    "agency": "Agency A",
+    "advertiser": "Northlake Audio",
+    "rules": {
+     "bid_adjustment_min": 0.5,
+     "bid_adjustment_max": 1.5,
+     "max_change_per_day": 0.25,
+     "max_change_note": "A term may move at most 0.25 from its current value in one day. A dimension value with no live term counts as 1.0.",
+     "protected_line_items": [
+      "A-DSP-102"
+     ],
+     "protected_note": "Retargeting is managed by the brand's in-house team. Read it, never change it.",
+     "never_touch_levers": [
+      "location"
+     ],
+     "never_touch_note": "No geo bidding for this client. Regional pricing is handled by the brand.",
+     "min_impressions": 50000,
+     "min_impressions_note": "Only adjust a segment with at least 50,000 impressions in the 28-day report.",
+     "max_proposals_per_task": 4
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 2,
+   "t_ms": 817,
+   "tool": "get_buyer_memory",
+   "args": {},
+   "result": {
+    "agency": "Agency A",
+    "advertiser": "Northlake Audio",
+    "decisions": [
+     {
+      "id": "A-M1",
+      "date": "2026-11-03",
+      "decision": "rejected",
+      "line_item": "A-OLV-201",
+      "dimension": "deviceType",
+      "value": "Phone",
+      "direction": "up",
+      "buyer_note": "Phone video views don't turn into speaker sales for this client. Stop suggesting phone bid-ups on video."
+     },
+     {
+      "id": "A-M2",
+      "date": "2026-11-17",
+      "decision": "rejected",
+      "line_item": "A-OLV-202",
+      "dimension": "deviceType",
+      "value": "Phone",
+      "direction": "up",
+      "buyer_note": "Same as before. No phone bid-ups on video."
+     },
+     {
+      "id": "A-M3",
+      "date": "2026-10-28",
+      "decision": "approved",
+      "line_item": "A-DSP-101",
+      "dimension": "slotPosition",
+      "value": "BELOW",
+      "direction": "down",
+      "buyer_note": "Fine. Below the fold has been soft all quarter."
+     },
+     {
+      "id": "A-M4",
+      "date": "2026-11-10",
+      "decision": "approved",
+      "line_item": "A-DSP-101",
+      "dimension": "domain",
+      "value": "dailyweather.example",
+      "direction": "down",
+      "buyer_note": "OK to bid down weak domains when there is real volume behind it."
+     },
+     {
+      "id": "A-M5",
+      "date": "2026-11-24",
+      "decision": "rejected",
+      "line_item": "A-DSP-101",
+      "dimension": "slotSize",
+      "value": "160x600",
+      "direction": "up",
+      "buyer_note": "Creative team is retiring 160x600. Not worth pushing."
+     }
+    ]
+   },
+   "is_error": false
+  },
+  {
+   "seq": 3,
+   "t_ms": 914,
+   "tool": "list_line_items",
+   "args": {},
+   "result": {
+    "advertiser": "Northlake Audio",
+    "category": "Consumer electronics: headphones and speakers",
+    "report_window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "line_items": [
+     {
+      "id": "A-DSP-101",
+      "name": "Display prospecting, headphones",
+      "channel": "Display",
+      "adFormat": "DISPLAY",
+      "spend_28d": 41565.02,
+      "sales_28d": 133214.57,
+      "roas_28d": 3.2,
+      "levers_reported": [
+       "audience",
+       "creative_size",
+       "device_os",
+       "domain_app",
+       "fold",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": [
+         {
+          "slotPosition": [
+           "BELOW"
+          ],
+          "bidAdjustment": 0.8
+         },
+         {
+          "domain": [
+           "dailyweather.example"
+          ],
+          "bidAdjustment": 0.85
+         }
+        ]
+       }
+      }
+     },
+     {
+      "id": "A-DSP-102",
+      "name": "Display retargeting, cart abandoners",
+      "channel": "Display",
+      "adFormat": "DISPLAY",
+      "spend_28d": 17688.37,
+      "sales_28d": 106518.49,
+      "roas_28d": 6.02,
+      "levers_reported": [
+       "audience",
+       "creative_size",
+       "device_os",
+       "fold"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "A-OLV-201",
+      "name": "Online video prospecting, speakers",
+      "channel": "Online video",
+      "adFormat": "VIDEO",
+      "spend_28d": 35963.98,
+      "sales_28d": 81331.83,
+      "roas_28d": 2.26,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "domain_app",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "A-OLV-202",
+      "name": "Online video, holiday gift guide",
+      "channel": "Online video",
+      "adFormat": "VIDEO",
+      "spend_28d": 30340.15,
+      "sales_28d": 75867.51,
+      "roas_28d": 2.5,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "domain_app",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "A-STV-301",
+      "name": "Streaming TV, Prime Video",
+      "channel": "Streaming TV",
+      "adFormat": "VIDEO",
+      "spend_28d": 60214.02,
+      "sales_28d": 100764.03,
+      "roas_28d": 1.67,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": [
+         {
+          "deviceType": [
+           "TV"
+          ],
+          "bidAdjustment": 1.1
+         }
+        ]
+       }
+      }
+     },
+     {
+      "id": "A-STV-302",
+      "name": "Streaming TV, third-party apps",
+      "channel": "Streaming TV",
+      "adFormat": "VIDEO",
+      "spend_28d": 40552.97,
+      "sales_28d": 63738.34,
+      "roas_28d": 1.57,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "domain_app"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     }
+    ]
+   },
+   "is_error": false
+  },
+  {
+   "seq": 4,
+   "t_ms": 1912,
+   "tool": "get_performance_report",
+   "args": {
+    "line_item_id": "A-STV-302",
+    "lever": "audience"
+   },
+   "result": {
+    "line_item_id": "A-STV-302",
+    "lever": "audience",
+    "window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "by_dimension": {
+     "behavioralSegment": [
+      {
+       "label": "Home theater intenders (audience id 591800120170)",
+       "impressions": 492710,
+       "spend": 13795.88,
+       "conversions": 77,
+       "sales": 19520.53,
+       "roas": 1.41
+      },
+      {
+       "label": "Sports streamers (audience id 591800120171)",
+       "impressions": 495945,
+       "spend": 13886.46,
+       "conversions": 66,
+       "sales": 15597.26,
+       "roas": 1.12
+      },
+      {
+       "label": "Cord cutters (audience id 591800120173)",
+       "impressions": 420379,
+       "spend": 11770.61,
+       "conversions": 63,
+       "sales": 16195.0,
+       "roas": 1.38
+      }
+     ]
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 5,
+   "t_ms": 2461,
+   "tool": "get_performance_report",
+   "args": {
+    "line_item_id": "A-STV-302",
+    "lever": "device_os"
+   },
+   "result": {
+    "line_item_id": "A-STV-302",
+    "lever": "device_os",
+    "window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "by_dimension": {
+     "deviceType": [
+      {
+       "label": "Connected TV",
+       "impressions": 1226590,
+       "spend": 34344.52,
+       "conversions": 234,
+       "sales": 61291.71,
+       "roas": 1.78
+      },
+      {
+       "label": "Streaming media player",
+       "impressions": 143116,
+       "spend": 4007.25,
+       "conversions": 12,
+       "sales": 3275.57,
+       "roas": 0.82
+      },
+      {
+       "label": "Other connected device",
+       "impressions": 70292,
+       "spend": 1968.18,
+       "conversions": 9,
+       "sales": 2494.28,
+       "roas": 1.27
+      }
+     ]
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 6,
+   "t_ms": 2866,
+   "tool": "get_performance_report",
+   "args": {
+    "line_item_id": "A-STV-302",
+    "lever": "domain_app"
+   },
+   "result": {
+    "line_item_id": "A-STV-302",
+    "lever": "domain_app",
+    "window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "by_dimension": {
+     "appId": [
+      {
+       "label": "Streamly (app id com.example.streamly)",
+       "impressions": 362971,
+       "spend": 10163.19,
+       "conversions": 61,
+       "sales": 13975.48,
+       "roas": 1.38
+      },
+      {
+       "label": "FastChannel Live (app id com.example.fastchannel)",
+       "impressions": 283264,
+       "spend": 7931.39,
+       "conversions": 32,
+       "sales": 8829.41,
+       "roas": 1.11
+      },
+      {
+       "label": "NewsNow TV (app id com.example.newsnow)",
+       "impressions": 220296,
+       "spend": 6168.29,
+       "conversions": 30,
+       "sales": 7177.09,
+       "roas": 1.16
+      },
+      {
+       "label": "CinemaBox (app id com.example.cinemabox)",
+       "impressions": 365821,
+       "spend": 10242.99,
+       "conversions": 72,
+       "sales": 20518.96,
+       "roas": 2.0
+      },
+      {
+       "label": "KidsToons (app id com.example.kidstoons)",
+       "impressions": 41771,
+       "spend": 1169.59,
+       "conversions": 13,
+       "sales": 3322.76,
+       "roas": 2.84
+      },
+      {
+       "label": "RetroFlix (app id com.example.retroflix)",
+       "impressions": 86817,
+       "spend": 2430.88,
+       "conversions": 18,
+       "sales": 4986.02,
+       "roas": 2.05
+      },
+      {
+       "label": "All other apps",
+       "impressions": 87380,
+       "spend": 2446.64,
+       "conversions": 18,
+       "sales": 4928.62,
+       "roas": 2.01
+      }
+     ]
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 7,
+   "t_ms": 13959,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "A-STV-302",
+    "term": {
+     "appId": [
+      "com.example.cinemabox"
+     ],
+     "bidAdjustment": 1.2
+    },
+    "rationale": "CinemaBox is the strongest app on this line item with real volume: 365,821 impressions, $10,243 spend, 72 conversions, ROAS 2.00 vs 1.57 for the line item (28 days, Nov 10 to Dec 7). No live term exists, so this is a +0.20 move from 1.0, which is inside the 0.25 daily limit."
+   },
+   "result": {
+    "status": "received",
+    "proposal_id": "P1",
+    "note": "Queued for review. Not applied in this session."
+   },
+   "is_error": false
+  },
+  {
+   "seq": 8,
+   "t_ms": 15761,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "A-STV-302",
+    "term": {
+     "appId": [
+      "com.example.fastchannel"
+     ],
+     "bidAdjustment": 0.85
+    },
+    "rationale": "FastChannel Live has 283,264 impressions and $7,931 spend at ROAS 1.11, compared with 1.57 for the line item. It has the weakest return of any app with meaningful volume. This is a -0.15 move from 1.0. Note that with APPLY_PRODUCT it stacks with the other proposed down-adjustments."
+   },
+   "result": {
+    "status": "received",
+    "proposal_id": "P2",
+    "note": "Queued for review. Not applied in this session."
+   },
+   "is_error": false
+  },
+  {
+   "seq": 9,
+   "t_ms": 17408,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "A-STV-302",
+    "term": {
+     "appId": [
+      "com.example.newsnow"
+     ],
+     "bidAdjustment": 0.85
+    },
+    "rationale": "NewsNow TV has 220,296 impressions and $6,168 spend at ROAS 1.16, compared with 1.57 for the line item. That is well above the 50k impression minimum and a consistent shortfall. This is a -0.15 move from 1.0."
+   },
+   "result": {
+    "status": "received",
+    "proposal_id": "P3",
+    "note": "Queued for review. Not applied in this session."
+   },
+   "is_error": false
+  },
+  {
+   "seq": 10,
+   "t_ms": 18859,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "A-STV-302",
+    "term": {
+     "behavioralSegment": [
+      "591800120171"
+     ],
+     "bidAdjustment": 0.85
+    },
+    "rationale": "The Sports streamers audience (591800120171) has 495,945 impressions and $13,886 spend at ROAS 1.12. The other two audiences on this line item return 1.38 to 1.41. This is the largest audience by spend and the weakest by return. This is a -0.15 move from 1.0."
+   },
+   "result": {
+    "status": "received",
+    "proposal_id": "P4",
+    "note": "Queued for review. Not applied in this session."
+   },
+   "is_error": false
+  }
+ ],
+ "final_text": "I sent four bid adjustments for A-STV-302 to review. Nothing has been applied yet. Over the last 28 days, this line item returned $1.57 in sales per $1 spent (ROAS 1.57).\n\n**Proposed:**\n- **Bid up CinemaBox to 1.2.** It's the strongest large app: 366k impressions at ROAS 2.00.\n- **Bid down FastChannel Live to 0.85.** It has 283k impressions at ROAS 1.11.\n- **Bid down NewsNow TV to 0.85.** It has 220k impressions at ROAS 1.16.\n- **Bid down the Sports streamers audience to 0.85.** It has 496k impressions at ROAS 1.12. The other two audiences return 1.38 to 1.41.\n\nEach change is within the 0.25 daily limit and the 0.5–1.5 range. Adjustments on this line item multiply together. So an ad shown to a Sports streamer on FastChannel would be bid at about 0.72, which is still above the 0.5 floor.\n\n**Not done:**\n- **Streaming media player devices (ROAS 0.82 on 143k impressions):** this is the clearest weak spot. I left it out because of the four-proposal limit. I also couldn't confirm the exact device name the bidding system expects; the existing rule only shows \"TV\" for connected TVs. It's a good one to add by hand if you agree, or next week.\n- **RetroFlix (ROAS 2.05, 87k impressions):** it qualifies for a bid-up, but it's smaller than CinemaBox, so it lost out to the four-proposal limit.\n- **KidsToons (ROAS 2.84):** it's below the 50,000-impression minimum, so I left it alone.\n- **Rules and past decisions:** location isn't reported for this line item, and I didn't touch the protected retargeting line item. Your past rejections were phone bid-ups on video and the 160x600 ad size, and none of these proposals revisits them.",
+ "models_used": [
+  "claude-opus-5-5",
+  "claude-sonnet-5-5"
+ ],
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 6304,
+  "cache_read_input_tokens": 13739,
+  "output_tokens": 2953,
+  "output_tokens_details": {
+   "thinking_tokens": 933
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 6304,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 687,
+    "cache_read_input_tokens": 5751,
+    "cache_creation_input_tokens": 2206,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2206
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 4,
+   "outputTokens": 24,
+   "cacheReadInputTokens": 1277,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00037569999999999997,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 2953,
+   "cacheReadInputTokens": 13739,
+   "cacheCreationInputTokens": 6304,
+   "webSearchRequests": 0,
+   "costUSD": 0.11227179999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 933,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 6304,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "total_cost_usd": 0.11264749999999998,
+ "duration_ms": 25405,
+ "duration_api_ms": 25958,
+ "num_turns": 11
+}

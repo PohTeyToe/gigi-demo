@@ -158,7 +158,7 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "impressions": 452361,
      "spend": 2940.35,
      "conversions": 55,
@@ -168,7 +168,7 @@
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "impressions": 315190,
      "spend": 2048.74,
      "conversions": 55,
@@ -178,7 +178,7 @@
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "impressions": 282744,
      "spend": 1837.84,
      "conversions": 49,
@@ -188,7 +188,7 @@
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "impressions": 254628,
      "spend": 1655.08,
      "conversions": 40,
@@ -198,7 +198,7 @@
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "impressions": 164885,
      "spend": 1071.75,
      "conversions": 23,
@@ -706,7 +706,7 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "impressions": 136262,
      "spend": 2452.72,
      "conversions": 29,
@@ -716,7 +716,7 @@
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "impressions": 99201,
      "spend": 1785.62,
      "conversions": 21,
@@ -726,7 +726,7 @@
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "impressions": 87947,
      "spend": 1583.05,
      "conversions": 21,
@@ -736,7 +736,7 @@
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "impressions": 79608,
      "spend": 1432.94,
      "conversions": 13,
@@ -746,7 +746,7 @@
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "impressions": 48574,
      "spend": 874.33,
      "conversions": 9,
@@ -958,7 +958,7 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "impressions": 112662,
      "spend": 2140.58,
      "conversions": 28,
@@ -968,7 +968,7 @@
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "impressions": 79559,
      "spend": 1511.62,
      "conversions": 30,
@@ -978,7 +978,7 @@
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "impressions": 71357,
      "spend": 1355.78,
      "conversions": 30,
@@ -988,7 +988,7 @@
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "impressions": 61323,
      "spend": 1165.14,
      "conversions": 12,
@@ -998,7 +998,7 @@
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "impressions": 38618,
      "spend": 733.74,
      "conversions": 10,
@@ -1168,7 +1168,7 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "impressions": 129887,
      "spend": 4156.38,
      "conversions": 24,
@@ -1178,7 +1178,7 @@
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "impressions": 92628,
      "spend": 2964.1,
      "conversions": 12,
@@ -1188,7 +1188,7 @@
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "impressions": 82231,
      "spend": 2631.39,
      "conversions": 16,
@@ -1198,7 +1198,7 @@
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "impressions": 74349,
      "spend": 2379.17,
      "conversions": 18,
@@ -1208,7 +1208,7 @@
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "impressions": 47226,
      "spend": 1511.23,
      "conversions": 9,

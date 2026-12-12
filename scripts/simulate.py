@@ -52,8 +52,8 @@ def aud(name, sid, share, mult, trap=None):
 
 
 REGIONS = lambda tx=1.2, ca=1.05: [  # noqa: E731
-    seg("California", .14, ca), seg("Texas", .10, tx), seg("New York", .09, 1.0),
-    seg("Florida", .08, .9), seg("Illinois", .05, 1.0), seg("All other regions", .54, .98, value=None)]
+    seg("California", .14, ca, value="California"), seg("Texas", .10, tx, value="Texas"), seg("New York", .09, 1.0, value="New York"),
+    seg("Florida", .08, .9, value="Florida"), seg("Illinois", .05, 1.0, value="Illinois"), seg("All other regions", .54, .98, value=None)]
 
 
 def dev(rows):

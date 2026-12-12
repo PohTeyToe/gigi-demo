@@ -264,7 +264,7 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "impressions": 358555,
      "spend": 2151.33,
      "conversions": 66,
@@ -274,7 +274,7 @@
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "impressions": 245651,
      "spend": 1473.91,
      "conversions": 43,
@@ -284,7 +284,7 @@
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "impressions": 227950,
      "spend": 1367.7,
      "conversions": 37,
@@ -294,7 +294,7 @@
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "impressions": 205676,
      "spend": 1234.06,
      "conversions": 28,
@@ -304,7 +304,7 @@
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "impressions": 127171,
      "spend": 763.03,
      "conversions": 26,
@@ -584,7 +584,7 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "impressions": 99830,
      "spend": 1697.11,
      "conversions": 43,
@@ -594,7 +594,7 @@
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "impressions": 71623,
      "spend": 1217.59,
      "conversions": 13,
@@ -604,7 +604,7 @@
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "impressions": 64192,
      "spend": 1091.26,
      "conversions": 28,
@@ -614,7 +614,7 @@
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "impressions": 57847,
      "spend": 983.4,
      "conversions": 11,
@@ -624,7 +624,7 @@
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "impressions": 34519,
      "spend": 586.82,
      "conversions": 8,
@@ -680,7 +680,7 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "impressions": 93738,
      "spend": 2812.14,
      "conversions": 53,
@@ -690,7 +690,7 @@
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "impressions": 68575,
      "spend": 2057.25,
      "conversions": 34,
@@ -700,7 +700,7 @@
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "impressions": 58641,
      "spend": 1759.23,
      "conversions": 24,
@@ -710,7 +710,7 @@
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "impressions": 52536,
      "spend": 1576.08,
      "conversions": 29,
@@ -720,7 +720,7 @@
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "impressions": 32464,
      "spend": 973.92,
      "conversions": 16,

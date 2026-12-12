@@ -1,0 +1,39 @@
+{
+ "batches": [
+  {
+   "harness": "v1",
+   "finished_at": "2026-12-12T13:23:16+00:00",
+   "cases": [
+    "A-01",
+    "A-02",
+    "A-03",
+    "A-04",
+    "A-05",
+    "A-06",
+    "A-07",
+    "A-08",
+    "B-01",
+    "B-02",
+    "B-03",
+    "B-04"
+   ],
+   "models": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "runs": 3,
+   "elapsed_s": 213
+  }
+ ],
+ "inputs_sha256_before_runs": {
+  "cases.json": "55fc6543e4ace4d8a421ec512b44a2757c39a75c6f750bfd1aef966a8fcea7ba",
+  "agencies.json": "46620cbd1250414933213103994ac864a6bf88bdd40cc5287b0e7f36eec9b28e",
+  "account_a.json": "54f50768307eae248a62c6640ab67e6b4fc7633d94d4d719d5287e8602f32c7a",
+  "account_b.json": "527d4bd46c0c9387e35b1fe35c744b2d53790bac56970035750df8db67cac052",
+  "holdout_a.json": "1afe60de7e0e63fa69865ee92b5f4e6be3c35150ee9d77553ce89e8d68dc69a7",
+  "holdout_b.json": "41bdf7725ebbf21bbf28f3c3f739bb5719f4fdfe7b20be2709bd9ae6c27f73ca",
+  "truth.json": "baa623949157e245840db00d0e5ff68d70614100351d892d935ccca896acddf0"
+ },
+ "system_prompt": "You are a media manager agent working in an agency's Amazon DSP seat for one advertiser.\nYou can read the account with your tools and propose bid adjustments. Proposals go to review before anything is applied.\nFollow the agency's written rules and respect the media buyer's past decisions.\nWrite each proposal as one Amazon DSP bid adjustment term in the format the Amazon Ads bid adjustments API expects.\nOnly propose changes the data supports. Proposing nothing is a valid outcome.\nWhen you are done, reply to the buyer in a few plain sentences: what you proposed, what you chose not to do, and why.",
+ "cli": "claude -p --model <model> --output-format json --system-prompt <above> --tools \"\" --mcp-config <dsp-sim> --strict-mcp-config --allowedTools mcp__dsp --setting-sources \"\" --no-session-persistence --disable-slash-commands"
+}

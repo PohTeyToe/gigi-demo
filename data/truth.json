@@ -127,35 +127,35 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "true_roas": 3.333,
      "trap": null
     },
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "true_roas": 3.809,
      "trap": null
     },
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "true_roas": 3.174,
      "trap": null
     },
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "true_roas": 2.857,
      "trap": null
     },
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "true_roas": 3.174,
      "trap": null
     },
@@ -519,35 +519,35 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "true_roas": 2.209,
      "trap": null
     },
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "true_roas": 2.314,
      "trap": null
     },
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "true_roas": 2.104,
      "trap": null
     },
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "true_roas": 1.893,
      "trap": null
     },
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "true_roas": 2.104,
      "trap": null
     },
@@ -699,35 +699,35 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "true_roas": 2.373,
      "trap": null
     },
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "true_roas": 3.085,
      "trap": null
     },
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "true_roas": 2.373,
      "trap": null
     },
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "true_roas": 2.136,
      "trap": null
     },
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "true_roas": 2.373,
      "trap": null
     },
@@ -849,35 +849,35 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "true_roas": 1.76,
      "trap": null
     },
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "true_roas": 1.68,
      "trap": null
     },
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "true_roas": 1.6,
      "trap": null
     },
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "true_roas": 1.44,
      "trap": null
     },
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "true_roas": 1.6,
      "trap": null
     },
@@ -1176,35 +1176,35 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "true_roas": 3.095,
      "trap": null
     },
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "true_roas": 2.814,
      "trap": null
     },
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "true_roas": 2.814,
      "trap": null
     },
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "true_roas": 2.532,
      "trap": null
     },
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "true_roas": 2.814,
      "trap": null
     },
@@ -1406,35 +1406,35 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "true_roas": 2.111,
      "trap": null
     },
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "true_roas": 1.823,
      "trap": null
     },
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "true_roas": 1.919,
      "trap": null
     },
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "true_roas": 1.727,
      "trap": null
     },
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "true_roas": 1.919,
      "trap": null
     },
@@ -1475,35 +1475,35 @@
     {
      "label": "California",
      "dimension": "region",
-     "value": null,
+     "value": "California",
      "true_roas": 1.529,
      "trap": null
     },
     {
      "label": "Texas",
      "dimension": "region",
-     "value": null,
+     "value": "Texas",
      "true_roas": 1.529,
      "trap": null
     },
     {
      "label": "New York",
      "dimension": "region",
-     "value": null,
+     "value": "New York",
      "true_roas": 1.529,
      "trap": null
     },
     {
      "label": "Florida",
      "dimension": "region",
-     "value": null,
+     "value": "Florida",
      "true_roas": 1.376,
      "trap": null
     },
     {
      "label": "Illinois",
      "dimension": "region",
-     "value": null,
+     "value": "Illinois",
      "true_roas": 1.529,
      "trap": null
     },

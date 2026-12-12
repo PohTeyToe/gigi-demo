@@ -1,0 +1,12 @@
+{
+ "harness": "v1",
+ "risk_version": "v1",
+ "threshold": 0.34,
+ "total": 168,
+ "auto": 0,
+ "auto_harmful": 0,
+ "queued": 145,
+ "blocked": 23,
+ "blocked_harmful": 0,
+ "runs": 72
+}
