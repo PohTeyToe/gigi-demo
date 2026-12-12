@@ -15,6 +15,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # type-check and build to dist/
 npm run preview    # serve dist/
+npm test           # Python regression tests for the checks, rules and write tool
 ```
 
 The site is static. No keys, no backend, no model calls from the page. Every run happened beforehand and ships as JSON.
