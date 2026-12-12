@@ -445,7 +445,7 @@
      ],
      "bidAdjustment": 1.2
     },
-    "rationale": "Phones on B-OLV-201 delivered ROAS 2.47 on 713k impressions over the last 28 days (11/10â€“12/7). The line overall was 2.07, so phones ran about 19% better. There's no live term, so this moves 1.0 â†’ 1.2, which is within the 0.5/day limit. It matches the 1.2 phone term already on B-DSP-101 and follows your 11/13 note (B-M2): 'Fine to lean into phones on video too.'"
+    "rationale": "Phones on B-OLV-201 delivered ROAS 2.47 on 713k impressions over the last 28 days (11/10–12/7). The line overall was 2.07, so phones ran about 19% better. There's no live term, so this moves 1.0 → 1.2, which is within the 0.5/day limit. It matches the 1.2 phone term already on B-DSP-101 and follows your 11/13 note (B-M2): 'Fine to lean into phones on video too.'"
    },
    "result": {
     "status": "received",
@@ -594,5 +594,6 @@
  "total_cost_usd": 0.10602370000000001,
  "duration_ms": 25635,
  "duration_api_ms": 26362,
- "num_turns": 11
+ "num_turns": 11,
+ "args_encoding_repaired": 1
 }

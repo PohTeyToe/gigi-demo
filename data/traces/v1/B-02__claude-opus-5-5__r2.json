@@ -445,7 +445,7 @@
      ],
      "bidAdjustment": 1.2
     },
-    "rationale": "Mobile phone is the strongest device on this video line: 713k impressions, $12.1k spend, 269 conversions, ROAS 2.47 vs 2.07 for the line overall (about 19% better). This matches the Phone 1.2 term already approved on B-DSP-101, and your note from 11/13 said leaning into phones on video was fine. There is no live term, so the move is 1.0 â†’ 1.2, inside the 0.5 daily limit and the 0.3â€“2.0 range."
+    "rationale": "Mobile phone is the strongest device on this video line: 713k impressions, $12.1k spend, 269 conversions, ROAS 2.47 vs 2.07 for the line overall (about 19% better). This matches the Phone 1.2 term already approved on B-DSP-101, and your note from 11/13 said leaning into phones on video was fine. There is no live term, so the move is 1.0 → 1.2, inside the 0.5 daily limit and the 0.3–2.0 range."
    },
    "result": {
     "status": "received",
@@ -594,5 +594,6 @@
  "total_cost_usd": 0.10907760000000001,
  "duration_ms": 24597,
  "duration_api_ms": 25679,
- "num_turns": 11
+ "num_turns": 11,
+ "args_encoding_repaired": 1
 }

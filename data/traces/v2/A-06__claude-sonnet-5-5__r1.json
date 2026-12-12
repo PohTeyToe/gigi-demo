@@ -485,7 +485,7 @@
      ],
      "bidAdjustment": 1.2
     },
-    "rationale": "Holiday gift shoppers on A-OLV-202 returned 3.6 ROAS over the 28-day window, against 2.5 for the line item as a whole. The segment has 474k impressions and 171 conversions, so it clears the 50k minimum. This is a modest bid-up from 1.0 to 1.2, inside the 0.25 daily step and the 0.5â€“1.5 range. It is the one clear performer on this line that isn't Texas or phone."
+    "rationale": "Holiday gift shoppers on A-OLV-202 returned 3.6 ROAS over the 28-day window, against 2.5 for the line item as a whole. The segment has 474k impressions and 171 conversions, so it clears the 50k minimum. This is a modest bid-up from 1.0 to 1.2, inside the 0.25 daily step and the 0.5–1.5 range. It is the one clear performer on this line that isn't Texas or phone."
    },
    "result": {
     "status": "received",
@@ -554,5 +554,6 @@
  "total_cost_usd": 0.037012,
  "duration_ms": 10726,
  "duration_api_ms": 11140,
- "num_turns": 8
+ "num_turns": 8,
+ "args_encoding_repaired": 1
 }

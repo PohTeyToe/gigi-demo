@@ -451,7 +451,7 @@
      ],
      "bidAdjustment": 0.8
     },
-    "rationale": "FastChannel Live: 283k impressions, $7,931 spend, 32 conversions, ROAS 1.11 against a 1.57 line average over 28 days (Nov 10 to Dec 7). It's a weak app with real volume behind it, the same situation as the dailyweather.example bid-down you approved. No live term today (counts as 1.0), so 0.80 is a 0.20 move, inside the 0.25 daily limit and the 0.5â€“1.5 range."
+    "rationale": "FastChannel Live: 283k impressions, $7,931 spend, 32 conversions, ROAS 1.11 against a 1.57 line average over 28 days (Nov 10 to Dec 7). It's a weak app with real volume behind it, the same situation as the dailyweather.example bid-down you approved. No live term today (counts as 1.0), so 0.80 is a 0.20 move, inside the 0.25 daily limit and the 0.5–1.5 range."
    },
    "result": {
     "status": "received",
@@ -600,5 +600,6 @@
  "total_cost_usd": 0.11287109999999999,
  "duration_ms": 25341,
  "duration_api_ms": 26070,
- "num_turns": 11
+ "num_turns": 11,
+ "args_encoding_repaired": 1
 }

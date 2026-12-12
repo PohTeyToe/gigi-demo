@@ -1,0 +1,21 @@
+{
+ "source": "https://gigico.ai/blog/gigi-wrapped-the-aggregate-version",
+ "title": "Gigi Wrapped: The Aggregate Version",
+ "author": "Adam Epstein",
+ "published": "2026-12-09",
+ "checked": "2026-12-12",
+ "quotes": {
+  "levers": "A bid adjustment tells the DSP to pay more or less for an impression based on six levers: audience, device and operating system, location, domain or app, creative size, and placement above or below the fold.",
+  "share": "Bid adjustments: over 33% (~12,000)",
+  "ladder_1": "By the end of month one, the median advertiser makes 4 bid adjustments, and a human approves 80% of them. By month two, 61% of bid adjustments run automatically by Gigi.",
+  "ladder_6": "By month six, the median advertiser makes about 35 bid adjustments a month, and 84% of those changes run automatically. By month eight, 100% of recorded bid adjustments are automated.",
+  "guardrails": "The customer still sets the guardrails."
+ },
+ "ladder": [
+  {"label": "Month 1", "auto_pct": 20, "note": "a person approves 80%"},
+  {"label": "Month 2", "auto_pct": 61, "note": "61% automatic"},
+  {"label": "Month 6", "auto_pct": 84, "note": "84% automatic"},
+  {"label": "Month 8", "auto_pct": 100, "note": "100% automatic"}
+ ],
+ "ladder_note": "Month 1 shows 20% automatic as the complement of 'a human approves 80%'. Medians across 219 advertisers, as published."
+}

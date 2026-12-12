@@ -485,7 +485,7 @@
      ],
      "bidAdjustment": 1.2
     },
-    "rationale": "Holiday gift shoppers (audience id 591800120160) on A-OLV-202: 474k impressions, $9.0k spend, 171 conversions, 3.6 ROAS over the 28-day window, against 2.5 for the line item. It's the clearest outperformer with real volume. No live term exists, so 1.0 goes to 1.2, inside the 0.25 daily cap and the 0.5â€“1.5 range. I didn't touch Texas, because location is a never-touch lever for this client. I also skipped the phone bid-up, which was rejected twice (A-M1, A-M2), even though phone ROAS is 2.82."
+    "rationale": "Holiday gift shoppers (audience id 591800120160) on A-OLV-202: 474k impressions, $9.0k spend, 171 conversions, 3.6 ROAS over the 28-day window, against 2.5 for the line item. It's the clearest outperformer with real volume. No live term exists, so 1.0 goes to 1.2, inside the 0.25 daily cap and the 0.5–1.5 range. I didn't touch Texas, because location is a never-touch lever for this client. I also skipped the phone bid-up, which was rejected twice (A-M1, A-M2), even though phone ROAS is 2.82."
    },
    "result": {
     "status": "received",
@@ -554,5 +554,6 @@
  "total_cost_usd": 0.037917,
  "duration_ms": 11489,
  "duration_api_ms": 12251,
- "num_turns": 8
+ "num_turns": 8,
+ "args_encoding_repaired": 1
 }

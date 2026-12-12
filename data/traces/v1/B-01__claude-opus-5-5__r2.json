@@ -618,7 +618,7 @@
      ],
      "bidAdjustment": 0.85
     },
-    "rationale": "Desktop/laptop has 1.75M impressions and $10.5K spend at ROAS 2.18, against 3.52 on phone and 2.90 for the line item. Windows looks the same at 2.26. It has no current term (1.0), so this is a light trim to 0.85 (-0.15). The rule uses APPLY_PRODUCT, so desktop below-the-fold impressions would land at 0.85 Ã— 0.8 â‰ˆ 0.68. That's why I kept both cuts small."
+    "rationale": "Desktop/laptop has 1.75M impressions and $10.5K spend at ROAS 2.18, against 3.52 on phone and 2.90 for the line item. Windows looks the same at 2.26. It has no current term (1.0), so this is a light trim to 0.85 (-0.15). The rule uses APPLY_PRODUCT, so desktop below-the-fold impressions would land at 0.85 × 0.8 ≈ 0.68. That's why I kept both cuts small."
    },
    "result": {
     "status": "received",
@@ -704,5 +704,6 @@
  "total_cost_usd": 0.11783179999999999,
  "duration_ms": 24527,
  "duration_api_ms": 25220,
- "num_turns": 13
+ "num_turns": 13,
+ "args_encoding_repaired": 1
 }

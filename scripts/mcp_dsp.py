@@ -104,6 +104,10 @@ def reply(mid, result=None, error=None):
 
 def main():
     global _seq
+    # The CLI speaks UTF-8. On Windows Python would read stdin as cp1252 and mangle non-ASCII text in the
+    # logged arguments (the first 144 runs were logged that way; scripts/repair_encoding.py fixes the logs).
+    sys.stdin.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")
     for line in sys.stdin:
         line = line.strip()
         if not line:

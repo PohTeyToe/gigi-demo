@@ -133,10 +133,10 @@
    "label_fail_judge_fail": 9
   },
   "v2": {
-   "agree": 28,
+   "agree": 27,
    "total": 30,
-   "label_pass_judge_pass": 19,
-   "label_pass_judge_fail": 2,
+   "label_pass_judge_pass": 18,
+   "label_pass_judge_fail": 3,
    "label_fail_judge_pass": 0,
    "label_fail_judge_fail": 9
   }

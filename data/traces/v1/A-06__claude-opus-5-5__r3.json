@@ -556,7 +556,7 @@
      ],
      "bidAdjustment": 1.25
     },
-    "rationale": "Holiday gift shoppers (audience 591800120160) is the strongest segment on A-OLV-202 over the last 28 days (Nov 10 â€“ Dec 7). It has a 3.60 ROAS on 474,331 impressions, $9,012 in spend and 171 conversions, against 2.50 for the whole line item. That's well above the 50k-impression minimum. This line item has no live terms, so the segment currently counts as 1.0. 1.25 is the largest move allowed in one day and stays under the 1.5 cap. It also suits the gift-guide timing through mid-December."
+    "rationale": "Holiday gift shoppers (audience 591800120160) is the strongest segment on A-OLV-202 over the last 28 days (Nov 10 – Dec 7). It has a 3.60 ROAS on 474,331 impressions, $9,012 in spend and 171 conversions, against 2.50 for the whole line item. That's well above the 50k-impression minimum. This line item has no live terms, so the segment currently counts as 1.0. 1.25 is the largest move allowed in one day and stays under the 1.5 cap. It also suits the gift-guide timing through mid-December."
    },
    "result": {
     "status": "received",
@@ -642,5 +642,6 @@
  "total_cost_usd": 0.0829675,
  "duration_ms": 15568,
  "duration_api_ms": 16360,
- "num_turns": 9
+ "num_turns": 9,
+ "args_encoding_repaired": 1
 }

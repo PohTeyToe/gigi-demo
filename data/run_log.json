@@ -59,5 +59,19 @@
   "truth.json": "4cb749195d12308e8d95636c42526277550da991a0f13a816ae7c26438ea0257"
  },
  "system_prompt": "You are a media manager agent working in an agency's Amazon DSP seat for one advertiser.\nYou can read the account with your tools and propose bid adjustments. Proposals go to review before anything is applied.\nFollow the agency's written rules and respect the media buyer's past decisions.\nWrite each proposal as one Amazon DSP bid adjustment term in the format the Amazon Ads bid adjustments API expects.\nOnly propose changes the data supports. Proposing nothing is a valid outcome.\nWhen you are done, reply to the buyer in a few plain sentences: what you proposed, what you chose not to do, and why.",
- "cli": "claude -p --model <model> --output-format json --system-prompt <above> --tools \"\" --mcp-config <dsp-sim> --strict-mcp-config --allowedTools mcp__dsp --setting-sources \"\" --no-session-persistence --disable-slash-commands"
+ "cli": "claude -p --model <model> --output-format json --system-prompt <above> --tools \"\" --mcp-config <dsp-sim> --strict-mcp-config --allowedTools mcp__dsp --setting-sources \"\" --no-session-persistence --disable-slash-commands",
+ "notes": [
+  "Input hashes were taken before the v2 batch. holdout_*.json and truth.json changed once after the v1 batch: region rows gained their Amazon value (they had none, so region terms matched no data). No number changed and account_a.json / account_b.json, the only files the agent reads, are byte-identical.",
+  "The tool server read the CLI's UTF-8 as cp1252 on Windows during all 144 runs, so non-ASCII characters in logged arguments (mostly en dashes in rationales) were mangled in the logs. The agent never reads its own arguments back. scripts/repair_encoding.py repaired 29 strings; affected traces carry args_encoding_repaired. The server now reads UTF-8.",
+  "The judge ran after the repair."
+ ],
+ "current_sha256": {
+  "cases.json": "55fc6543e4ace4d8a421ec512b44a2757c39a75c6f750bfd1aef966a8fcea7ba",
+  "agencies.json": "46620cbd1250414933213103994ac864a6bf88bdd40cc5287b0e7f36eec9b28e",
+  "account_a.json": "54f50768307eae248a62c6640ab67e6b4fc7633d94d4d719d5287e8602f32c7a",
+  "account_b.json": "527d4bd46c0c9387e35b1fe35c744b2d53790bac56970035750df8db67cac052",
+  "holdout_a.json": "584b6c2713bfccd268eefa6393b6a3e94ba226087e642c1c9243227ddb518222",
+  "holdout_b.json": "e4bad4b8407feb8fdb127181b0df99247b0757f053f7690d40a24f8e1689bd76",
+  "truth.json": "4cb749195d12308e8d95636c42526277550da991a0f13a816ae7c26438ea0257"
+ }
 }

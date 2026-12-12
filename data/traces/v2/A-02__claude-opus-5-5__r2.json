@@ -438,7 +438,7 @@
      ],
      "bidAdjustment": 1.15
     },
-    "rationale": "300x600 is the best-performing size with real volume: 789k impressions, $5.1k spend, 141 conversions, 4.2 ROAS vs 3.2 for the line item. There's no live term (1.0), so 1.15 is a +0.15 move. It stacks with the above-fold term (1.15 Ã— 1.15 â‰ˆ 1.32 on above-fold 300x600), which stays under the 1.5 cap."
+    "rationale": "300x600 is the best-performing size with real volume: 789k impressions, $5.1k spend, 141 conversions, 4.2 ROAS vs 3.2 for the line item. There's no live term (1.0), so 1.15 is a +0.15 move. It stacks with the above-fold term (1.15 × 1.15 ≈ 1.32 on above-fold 300x600), which stays under the 1.5 cap."
    },
    "result": {
     "status": "received",
@@ -545,5 +545,6 @@
  "total_cost_usd": 0.09521639999999999,
  "duration_ms": 19849,
  "duration_api_ms": 21649,
- "num_turns": 10
+ "num_turns": 10,
+ "args_encoding_repaired": 1
 }

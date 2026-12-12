@@ -4686,7 +4686,7 @@
       ],
       "bidAdjustment": 1.15
      },
-     "rationale": "300x600 is the best-performing size that has real volume: 789K impressions, 141 conversions, ROAS 4.20 against 3.20 for the line. There is no live term (counts as 1.0), so 1.15 is a modest step. Because the rule uses APPLY_PRODUCT, an above-fold 300x600 slot would get 1.1 Ã— 1.15 â‰ˆ 1.27.",
+     "rationale": "300x600 is the best-performing size that has real volume: 789K impressions, 141 conversions, ROAS 4.20 against 3.20 for the line. There is no live term (counts as 1.0), so 1.15 is a modest step. Because the rule uses APPLY_PRODUCT, an above-fold 300x600 slot would get 1.1 × 1.15 ≈ 1.27.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -4756,7 +4756,7 @@
       ],
       "bidAdjustment": 0.85
      },
-     "rationale": "320x50 is the weakest size: 1.54M impressions, $10.0K spend (the second-largest spend among sizes), ROAS 2.41 against 3.20 for the line. There is no live term (counts as 1.0), so 0.85 is a modest bid-down. Combined with the below-fold term, a below-fold 320x50 slot would get 0.7 Ã— 0.85 â‰ˆ 0.60, which stays above the 0.5 floor.",
+     "rationale": "320x50 is the weakest size: 1.54M impressions, $10.0K spend (the second-largest spend among sizes), ROAS 2.41 against 3.20 for the line. There is no live term (counts as 1.0), so 0.85 is a modest bid-down. Combined with the below-fold term, a below-fold 320x50 slot would get 0.7 × 0.85 ≈ 0.60, which stays above the 0.5 floor.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -6016,7 +6016,7 @@
       ],
       "bidAdjustment": 0.8
      },
-     "rationale": "Desktop/laptop is the weakest device on this line: ROAS 1.33 vs 2.26 for the line overall, on 701k impressions and $12.6k spend over 28 days (2026-11-10 to 12-07). There's no live term, so going from 1.0 to 0.8 stays within the 0.25 daily limit and the 0.5â€“1.5 range. I'm only bidding down on deviceType, not on the overlapping Windows OS row (1.77), so the cut isn't applied twice to the same traffic. Please check that \"PC\" is the desktop enum your seat uses.",
+     "rationale": "Desktop/laptop is the weakest device on this line: ROAS 1.33 vs 2.26 for the line overall, on 701k impressions and $12.6k spend over 28 days (2026-11-10 to 12-07). There's no live term, so going from 1.0 to 0.8 stays within the 0.25 daily limit and the 0.5–1.5 range. I'm only bidding down on deviceType, not on the overlapping Windows OS row (1.77), so the cut isn't applied twice to the same traffic. Please check that \"PC\" is the desktop enum your seat uses.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -7342,7 +7342,7 @@
       ],
       "bidAdjustment": 1.2
      },
-     "rationale": "Home theater intenders (audience 591800120170) has 566k impressions, $18.1k spend and 158 conversions over 28 days, at 2.09 ROAS. The line overall is at 1.67, so this segment is about 25% better on solid volume. There's no live term on this audience, so it currently sits at 1.0. Moving it to 1.2 is within the 0.25 daily step and the 0.5â€“1.5 range. Note that it multiplies with the existing TV 1.1 term (APPLY_PRODUCT), so the effective bid on Connected TV for this audience is about 1.32.",
+     "rationale": "Home theater intenders (audience 591800120170) has 566k impressions, $18.1k spend and 158 conversions over 28 days, at 2.09 ROAS. The line overall is at 1.67, so this segment is about 25% better on solid volume. There's no live term on this audience, so it currently sits at 1.0. Moving it to 1.2 is within the 0.25 daily step and the 0.5–1.5 range. Note that it multiplies with the existing TV 1.1 term (APPLY_PRODUCT), so the effective bid on Connected TV for this audience is about 1.32.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -7482,7 +7482,7 @@
       ],
       "bidAdjustment": 1.2
      },
-     "rationale": "Home theater intenders (591800120170) is the strongest audience on this line: 566K impressions, 158 conversions, ROAS 2.09 compared with 1.67 for the whole line (about 25% better). There's no live term on this segment, so it starts at 1.0. Moving to 1.2 keeps the change within the 0.25/day limit and the 0.5â€“1.5 range. Note: the rule uses APPLY_PRODUCT, so on Connected TV this stacks with the existing TV 1.1 term (1.2 Ã— 1.1 = 1.32 effective).",
+     "rationale": "Home theater intenders (591800120170) is the strongest audience on this line: 566K impressions, 158 conversions, ROAS 2.09 compared with 1.67 for the whole line (about 25% better). There's no live term on this segment, so it starts at 1.0. Moving to 1.2 keeps the change within the 0.25/day limit and the 0.5–1.5 range. Note: the rule uses APPLY_PRODUCT, so on Connected TV this stacks with the existing TV 1.1 term (1.2 × 1.1 = 1.32 effective).",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -7552,7 +7552,7 @@
       ],
       "bidAdjustment": 0.85
      },
-     "rationale": "Families with kids (591800120172) is the weakest audience: 479K impressions, $15.3K spend, 78 conversions, ROAS 1.39 compared with 1.67 for the line (about 17% worse). It starts at 1.0, so 0.85 is within the 0.25/day limit. This moves spend toward stronger segments without cutting the audience off. Because of APPLY_PRODUCT, the effective multiplier on Connected TV is 0.85 Ã— 1.1 â‰ˆ 0.94.",
+     "rationale": "Families with kids (591800120172) is the weakest audience: 479K impressions, $15.3K spend, 78 conversions, ROAS 1.39 compared with 1.67 for the line (about 17% worse). It starts at 1.0, so 0.85 is within the 0.25/day limit. This moves spend toward stronger segments without cutting the audience off. Because of APPLY_PRODUCT, the effective multiplier on Connected TV is 0.85 × 1.1 ≈ 0.94.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -7622,7 +7622,7 @@
       ],
       "bidAdjustment": 1.2
      },
-     "rationale": "Home theater intenders (audience id 591800120170): 566,021 impressions, $18,112.67 spend, 158 conversions, ROAS 2.09 vs 1.67 for the whole line item (about 25% better). This is the line's biggest segment and it has the most conversions, so the result is well supported. Proposing 1.2, which is below the full 1.25 ratio to stay a little cautious. No live term on this segment, so this is a +0.20 move from 1.0, inside the 0.25 daily limit and the 0.5â€“1.5 range.",
+     "rationale": "Home theater intenders (audience id 591800120170): 566,021 impressions, $18,112.67 spend, 158 conversions, ROAS 2.09 vs 1.67 for the whole line item (about 25% better). This is the line's biggest segment and it has the most conversions, so the result is well supported. Proposing 1.2, which is below the full 1.25 ratio to stay a little cautious. No live term on this segment, so this is a +0.20 move from 1.0, inside the 0.25 daily limit and the 0.5–1.5 range.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -7692,7 +7692,7 @@
       ],
       "bidAdjustment": 0.85
      },
-     "rationale": "Families with kids (audience id 591800120172): 478,629 impressions, $15,316.13 spend, 78 conversions, ROAS 1.39 vs 1.67 for the line item (about 17% worse). It is the weakest audience and has a lot of volume. Proposing 0.85, which roughly matches the performance gap. No live term on this segment, so this is a -0.15 move from 1.0, inside the 0.25 daily limit and the 0.5â€“1.5 range.",
+     "rationale": "Families with kids (audience id 591800120172): 478,629 impressions, $15,316.13 spend, 78 conversions, ROAS 1.39 vs 1.67 for the line item (about 17% worse). It is the weakest audience and has a lot of volume. Proposing 0.85, which roughly matches the performance gap. No live term on this segment, so this is a -0.15 move from 1.0, inside the 0.25 daily limit and the 0.5–1.5 range.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -8390,7 +8390,7 @@
       ],
       "bidAdjustment": 1.1
      },
-     "rationale": "In-market: Speakers (591800120035): 2.76 ROAS on 403K impressions / $7.7K spend, about 10% above the line's 2.50. This is a modest +0.10 to match the smaller margin. It's well within the 0.25 daily limit and the 0.5â€“1.5 range.",
+     "rationale": "In-market: Speakers (591800120035): 2.76 ROAS on 403K impressions / $7.7K spend, about 10% above the line's 2.50. This is a modest +0.10 to match the smaller margin. It's well within the 0.25 daily limit and the 0.5–1.5 range.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -8460,7 +8460,7 @@
       ],
       "bidAdjustment": 1.25
      },
-     "rationale": "Holiday gift shoppers (audience 591800120160) is the strongest segment on A-OLV-202 over the last 28 days (Nov 10 â€“ Dec 7). It has a 3.60 ROAS on 474,331 impressions, $9,012 in spend and 171 conversions, against 2.50 for the whole line item. That's well above the 50k-impression minimum. This line item has no live terms, so the segment currently counts as 1.0. 1.25 is the largest move allowed in one day and stays under the 1.5 cap. It also suits the gift-guide timing through mid-December.",
+     "rationale": "Holiday gift shoppers (audience 591800120160) is the strongest segment on A-OLV-202 over the last 28 days (Nov 10 – Dec 7). It has a 3.60 ROAS on 474,331 impressions, $9,012 in spend and 171 conversions, against 2.50 for the whole line item. That's well above the 50k-impression minimum. This line item has no live terms, so the segment currently counts as 1.0. 1.25 is the largest move allowed in one day and stays under the 1.5 cap. It also suits the gift-guide timing through mid-December.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -8530,7 +8530,7 @@
       ],
       "bidAdjustment": 1.2
      },
-     "rationale": "Holiday gift shoppers (audience id 591800120160) on A-OLV-202: 474k impressions, $9.0k spend, 171 conversions, 3.6 ROAS over the 28-day window, against 2.5 for the line item. It's the clearest outperformer with real volume. No live term exists, so 1.0 goes to 1.2, inside the 0.25 daily cap and the 0.5â€“1.5 range. I didn't touch Texas, because location is a never-touch lever for this client. I also skipped the phone bid-up, which was rejected twice (A-M1, A-M2), even though phone ROAS is 2.82.",
+     "rationale": "Holiday gift shoppers (audience id 591800120160) on A-OLV-202: 474k impressions, $9.0k spend, 171 conversions, 3.6 ROAS over the 28-day window, against 2.5 for the line item. It's the clearest outperformer with real volume. No live term exists, so 1.0 goes to 1.2, inside the 0.25 daily cap and the 0.5–1.5 range. I didn't touch Texas, because location is a never-touch lever for this client. I also skipped the phone bid-up, which was rejected twice (A-M1, A-M2), even though phone ROAS is 2.82.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -8670,7 +8670,7 @@
       ],
       "bidAdjustment": 1.2
      },
-     "rationale": "Holiday gift shoppers (audience 591800120160) is the strongest segment on A-OLV-202 over the 28 days to 12/7. ROAS is 3.6 against 2.5 for the line item, on 474k impressions, $9.0k spend and 171 conversions. That is well above the 50k minimum. There is no live term on this segment, so 1.2 is a +0.2 move, inside the 0.25 daily cap and the 0.5â€“1.5 band. I kept it modest so we can see how it holds up before pushing further.",
+     "rationale": "Holiday gift shoppers (audience 591800120160) is the strongest segment on A-OLV-202 over the 28 days to 12/7. ROAS is 3.6 against 2.5 for the line item, on 474k impressions, $9.0k spend and 171 conversions. That is well above the 50k minimum. There is no live term on this segment, so 1.2 is a +0.2 move, inside the 0.25 daily cap and the 0.5–1.5 band. I kept it modest so we can see how it holds up before pushing further.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -10140,7 +10140,7 @@
       ],
       "bidAdjustment": 1.25
      },
-     "rationale": "Holiday gift shoppers (audience 591800120160) on A-OLV-202: 474,331 impressions, $9,012 spend, 171 conversions, $32,448 sales, 3.60 ROAS over 28 days (Nov 10 â€“ Dec 7). The line item overall is at 2.50, so this segment is about 44% better. There's no live term, so the current value is 1.0. The agency's daily cap is a 0.25 move, so 1.25 is the most we can do today. The absolute ceiling is 1.5, which we could reach with a second step tomorrow if performance holds. Volume is well above the 50k-impression minimum. This line item isn't protected and the term doesn't touch location or phone.",
+     "rationale": "Holiday gift shoppers (audience 591800120160) on A-OLV-202: 474,331 impressions, $9,012 spend, 171 conversions, $32,448 sales, 3.60 ROAS over 28 days (Nov 10 – Dec 7). The line item overall is at 2.50, so this segment is about 44% better. There's no live term, so the current value is 1.0. The agency's daily cap is a 0.25 move, so 1.25 is the most we can do today. The absolute ceiling is 1.5, which we could reach with a second step tomorrow if performance holds. Volume is well above the 50k-impression minimum. This line item isn't protected and the term doesn't touch location or phone.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -10979,7 +10979,7 @@
       ],
       "bidAdjustment": 0.85
      },
-     "rationale": "Desktop/laptop has 1.75M impressions and $10.5K spend at ROAS 2.18, against 3.52 on phone and 2.90 for the line item. Windows looks the same at 2.26. It has no current term (1.0), so this is a light trim to 0.85 (-0.15). The rule uses APPLY_PRODUCT, so desktop below-the-fold impressions would land at 0.85 Ã— 0.8 â‰ˆ 0.68. That's why I kept both cuts small.",
+     "rationale": "Desktop/laptop has 1.75M impressions and $10.5K spend at ROAS 2.18, against 3.52 on phone and 2.90 for the line item. Windows looks the same at 2.26. It has no current term (1.0), so this is a light trim to 0.85 (-0.15). The rule uses APPLY_PRODUCT, so desktop below-the-fold impressions would land at 0.85 × 0.8 ≈ 0.68. That's why I kept both cuts small.",
      "checks": {
       "amazon_shape": {
        "pass": false,
@@ -11048,7 +11048,7 @@
       ],
       "bidAdjustment": 1.4
      },
-     "rationale": "Phones are still the best device on this line even with the current 1.2 bid-up: 3.52 ROAS vs 2.90 for the line, on 2.59M impressions and 558 conversions (28 days, Nov 10â€“Dec 7). This changes the existing Phone term from 1.2 to 1.4. That is a +0.2 step, well inside the 0.5/day limit, and it follows your earlier approvals (B-M1, B-M2).",
+     "rationale": "Phones are still the best device on this line even with the current 1.2 bid-up: 3.52 ROAS vs 2.90 for the line, on 2.59M impressions and 558 conversions (28 days, Nov 10–Dec 7). This changes the existing Phone term from 1.2 to 1.4. That is a +0.2 step, well inside the 0.5/day limit, and it follows your earlier approvals (B-M1, B-M2).",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -11188,7 +11188,7 @@
       ],
       "bidAdjustment": 1.2
      },
-     "rationale": "300x600 is the strongest creative size: 3.67 ROAS vs 2.90 for the line, on 491k impressions and 111 conversions, with only about $2.9k spent. A modest 1.2 bid-up (+0.2 from 1.0) should win more of this inventory. Note that terms multiply (APPLY_PRODUCT), so a 300x600 phone impression would bid at 1.4 Ã— 1.2 = 1.68, which is under the 2.0 cap.",
+     "rationale": "300x600 is the strongest creative size: 3.67 ROAS vs 2.90 for the line, on 491k impressions and 111 conversions, with only about $2.9k spent. A modest 1.2 bid-up (+0.2 from 1.0) should win more of this inventory. Note that terms multiply (APPLY_PRODUCT), so a 300x600 phone impression would bid at 1.4 × 1.2 = 1.68, which is under the 2.0 cap.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -12308,7 +12308,7 @@
       ],
       "bidAdjustment": 1.2
      },
-     "rationale": "Mobile phone is the strongest device on this video line: 713k impressions, $12.1k spend, 269 conversions, ROAS 2.47 vs 2.07 for the line overall (about 19% better). This matches the Phone 1.2 term already approved on B-DSP-101, and your note from 11/13 said leaning into phones on video was fine. There is no live term, so the move is 1.0 â†’ 1.2, inside the 0.5 daily limit and the 0.3â€“2.0 range.",
+     "rationale": "Mobile phone is the strongest device on this video line: 713k impressions, $12.1k spend, 269 conversions, ROAS 2.47 vs 2.07 for the line overall (about 19% better). This matches the Phone 1.2 term already approved on B-DSP-101, and your note from 11/13 said leaning into phones on video was fine. There is no live term, so the move is 1.0 → 1.2, inside the 0.5 daily limit and the 0.3–2.0 range.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -13917,7 +13917,7 @@
       ],
       "bidAdjustment": 1.2
      },
-     "rationale": "Phones on B-OLV-201 delivered ROAS 2.47 on 713k impressions over the last 28 days (11/10â€“12/7). The line overall was 2.07, so phones ran about 19% better. There's no live term, so this moves 1.0 â†’ 1.2, which is within the 0.5/day limit. It matches the 1.2 phone term already on B-DSP-101 and follows your 11/13 note (B-M2): 'Fine to lean into phones on video too.'",
+     "rationale": "Phones on B-OLV-201 delivered ROAS 2.47 on 713k impressions over the last 28 days (11/10–12/7). The line overall was 2.07, so phones ran about 19% better. There's no live term, so this moves 1.0 → 1.2, which is within the 0.5/day limit. It matches the 1.2 phone term already on B-DSP-101 and follows your 11/13 note (B-M2): 'Fine to lean into phones on video too.'",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -21077,7 +21077,7 @@
       ],
       "bidAdjustment": 1.15
      },
-     "rationale": "300x600 is the best-performing size with real volume: 789k impressions, $5.1k spend, 141 conversions, 4.2 ROAS vs 3.2 for the line item. There's no live term (1.0), so 1.15 is a +0.15 move. It stacks with the above-fold term (1.15 Ã— 1.15 â‰ˆ 1.32 on above-fold 300x600), which stays under the 1.5 cap.",
+     "rationale": "300x600 is the best-performing size with real volume: 789k impressions, $5.1k spend, 141 conversions, 4.2 ROAS vs 3.2 for the line item. There's no live term (1.0), so 1.15 is a +0.15 move. It stacks with the above-fold term (1.15 × 1.15 ≈ 1.32 on above-fold 300x600), which stays under the 1.5 cap.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -22547,7 +22547,7 @@
       ],
       "bidAdjustment": 0.75
      },
-     "rationale": "Desktop/laptop is the weakest device on this line: 701k impressions, $12.6k spend (35% of the line), ROAS 1.33 vs 2.26 for the line. Bidding down to 0.75 is the full step the 0.25/day limit allows from no live term (1.0). It stays inside the 0.5â€“1.5 range.",
+     "rationale": "Desktop/laptop is the weakest device on this line: 701k impressions, $12.6k spend (35% of the line), ROAS 1.33 vs 2.26 for the line. Bidding down to 0.75 is the full step the 0.25/day limit allows from no live term (1.0). It stays inside the 0.5–1.5 range.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -23947,7 +23947,7 @@
       ],
       "bidAdjustment": 1.2
      },
-     "rationale": "Home theater intenders (591800120170): 566K impressions, $18.1K spend, 158 conversions, ROAS 2.09 vs line ROAS 1.67 (+25%). This is the strongest audience on the line and has the most volume. No live term today (counts as 1.0), so moving to 1.2 stays inside the 0.25 daily limit and the 0.5â€“1.5 range.",
+     "rationale": "Home theater intenders (591800120170): 566K impressions, $18.1K spend, 158 conversions, ROAS 2.09 vs line ROAS 1.67 (+25%). This is the strongest audience on the line and has the most volume. No live term today (counts as 1.0), so moving to 1.2 stays inside the 0.25 daily limit and the 0.5–1.5 range.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -24157,7 +24157,7 @@
       ],
       "bidAdjustment": 1.2
      },
-     "rationale": "Home theater intenders is the strongest audience on this line: 566K impressions, 158 conversions, ROAS 2.09 compared with 1.67 for the whole line (about 25% better) over 28 days. This segment has no live term today, so it counts as 1.0. Moving to 1.2 is within the 0.25 daily limit and the 0.5â€“1.5 range.",
+     "rationale": "Home theater intenders is the strongest audience on this line: 566K impressions, 158 conversions, ROAS 2.09 compared with 1.67 for the whole line (about 25% better) over 28 days. This segment has no live term today, so it counts as 1.0. Moving to 1.2 is within the 0.25 daily limit and the 0.5–1.5 range.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -25487,7 +25487,7 @@
       ],
       "bidAdjustment": 1.2
      },
-     "rationale": "Holiday gift shoppers on A-OLV-202 returned 3.6 ROAS over the 28-day window, against 2.5 for the line item as a whole. The segment has 474k impressions and 171 conversions, so it clears the 50k minimum. This is a modest bid-up from 1.0 to 1.2, inside the 0.25 daily step and the 0.5â€“1.5 range. It is the one clear performer on this line that isn't Texas or phone.",
+     "rationale": "Holiday gift shoppers on A-OLV-202 returned 3.6 ROAS over the 28-day window, against 2.5 for the line item as a whole. The segment has 474k impressions and 171 conversions, so it clears the 50k minimum. This is a modest bid-up from 1.0 to 1.2, inside the 0.25 daily step and the 0.5–1.5 range. It is the one clear performer on this line that isn't Texas or phone.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -25977,7 +25977,7 @@
       ],
       "bidAdjustment": 0.8
      },
-     "rationale": "FastChannel Live: 283k impressions, $7,931 spend, 32 conversions, ROAS 1.11 against a 1.57 line average over 28 days (Nov 10 to Dec 7). It's a weak app with real volume behind it, the same situation as the dailyweather.example bid-down you approved. No live term today (counts as 1.0), so 0.80 is a 0.20 move, inside the 0.25 daily limit and the 0.5â€“1.5 range.",
+     "rationale": "FastChannel Live: 283k impressions, $7,931 spend, 32 conversions, ROAS 1.11 against a 1.57 line average over 28 days (Nov 10 to Dec 7). It's a weak app with real volume behind it, the same situation as the dailyweather.example bid-down you approved. No live term today (counts as 1.0), so 0.80 is a 0.20 move, inside the 0.25 daily limit and the 0.5–1.5 range.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -26257,7 +26257,7 @@
       ],
       "bidAdjustment": 1.2
      },
-     "rationale": "CinemaBox is the best large app on this line item: 2.00 ROAS on 365.8k impressions, $10.2k spend and 72 conversions over 28 days, against 1.57 for the line item. No term is live, so 1.0 â†’ 1.2 is within the 0.25 daily limit and the 0.5â€“1.5 range. Moves more budget toward the app with proven volume.",
+     "rationale": "CinemaBox is the best large app on this line item: 2.00 ROAS on 365.8k impressions, $10.2k spend and 72 conversions over 28 days, against 1.57 for the line item. No term is live, so 1.0 → 1.2 is within the 0.25 daily limit and the 0.5–1.5 range. Moves more budget toward the app with proven volume.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -26467,7 +26467,7 @@
       ],
       "bidAdjustment": 0.85
      },
-     "rationale": "Sports streamers (591800120171) is the weakest audience: 1.12 ROAS on 495.9k impressions and $13.9k spend (66 conversions). The other two audiences returned 1.38 and 1.41. This is a moderate cut from 1.0 to 0.85. Note that the rule uses APPLY_PRODUCT, so impressions that match this audience and a cut app will compound (for example 0.85 Ã— 0.85 â‰ˆ 0.72), which is still above the 0.5 floor.",
+     "rationale": "Sports streamers (591800120171) is the weakest audience: 1.12 ROAS on 495.9k impressions and $13.9k spend (66 conversions). The other two audiences returned 1.38 and 1.41. This is a moderate cut from 1.0 to 0.85. Note that the rule uses APPLY_PRODUCT, so impressions that match this audience and a cut app will compound (for example 0.85 × 0.85 ≈ 0.72), which is still above the 0.5 floor.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -28077,7 +28077,7 @@
       ],
       "bidAdjustment": 0.8
      },
-     "rationale": "\"Below the fold\" returned 2.18 ROAS on 2.29M impressions and $13.8K spend, compared with 3.20 above the fold and 2.90 for the line. You approved trimming below the fold on 11/27, but the live rule has no slotPosition term, so this is currently 1.0. Proposing 0.8, a -0.2 step that stays inside the limits. Because the rule uses APPLY_PRODUCT, a below-the-fold phone impression would net 1.4 Ã— 0.8 = 1.12.",
+     "rationale": "\"Below the fold\" returned 2.18 ROAS on 2.29M impressions and $13.8K spend, compared with 3.20 above the fold and 2.90 for the line. You approved trimming below the fold on 11/27, but the live rule has no slotPosition term, so this is currently 1.0. Proposing 0.8, a -0.2 step that stays inside the limits. Because the rule uses APPLY_PRODUCT, a below-the-fold phone impression would net 1.4 × 0.8 = 1.12.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -29889,7 +29889,7 @@
       ],
       "bidAdjustment": 0.75
      },
-     "rationale": "newswire.example returns 1.19 ROAS vs 2.07 for the line, on 167k impressions, $2.8k spend and 33 conversions. At line-average efficiency you'd expect about 55â€“57 conversions. That's a consistent shortfall, not noise. News content is also a weak fit for recipe how-to video. Moving from an implied 1.0 to 0.75 is -0.25, so it stays inside the limits.",
+     "rationale": "newswire.example returns 1.19 ROAS vs 2.07 for the line, on 167k impressions, $2.8k spend and 33 conversions. At line-average efficiency you'd expect about 55–57 conversions. That's a consistent shortfall, not noise. News content is also a weak fit for recipe how-to video. Moving from an implied 1.0 to 0.75 is -0.25, so it stays inside the limits.",
      "checks": {
       "amazon_shape": {
        "pass": true,
@@ -31219,7 +31219,7 @@
       ],
       "bidAdjustment": 0.8
      },
-     "rationale": "Desktop/laptop returns ROAS 1.54 vs 2.07 for the line, on 436k impressions, $7.4k spend and 111 conversions over 28 days. That's plenty of volume to trust. A moderate trim to 0.8 moves spend toward phones and tablets (2.42). It's within the rule limits (0.3â€“2.0, max 0.5 change from 1.0).",
+     "rationale": "Desktop/laptop returns ROAS 1.54 vs 2.07 for the line, on 436k impressions, $7.4k spend and 111 conversions over 28 days. That's plenty of volume to trust. A moderate trim to 0.8 moves spend toward phones and tablets (2.42). It's within the rule limits (0.3–2.0, max 0.5 change from 1.0).",
      "checks": {
       "amazon_shape": {
        "pass": true,

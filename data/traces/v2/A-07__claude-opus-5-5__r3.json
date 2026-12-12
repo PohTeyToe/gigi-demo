@@ -451,7 +451,7 @@
      ],
      "bidAdjustment": 1.2
     },
-    "rationale": "CinemaBox is the best large app on this line item: 2.00 ROAS on 365.8k impressions, $10.2k spend and 72 conversions over 28 days, against 1.57 for the line item. No term is live, so 1.0 â†’ 1.2 is within the 0.25 daily limit and the 0.5â€“1.5 range. Moves more budget toward the app with proven volume."
+    "rationale": "CinemaBox is the best large app on this line item: 2.00 ROAS on 365.8k impressions, $10.2k spend and 72 conversions over 28 days, against 1.57 for the line item. No term is live, so 1.0 → 1.2 is within the 0.25 daily limit and the 0.5–1.5 range. Moves more budget toward the app with proven volume."
    },
    "result": {
     "status": "received",
@@ -514,7 +514,7 @@
      ],
      "bidAdjustment": 0.85
     },
-    "rationale": "Sports streamers (591800120171) is the weakest audience: 1.12 ROAS on 495.9k impressions and $13.9k spend (66 conversions). The other two audiences returned 1.38 and 1.41. This is a moderate cut from 1.0 to 0.85. Note that the rule uses APPLY_PRODUCT, so impressions that match this audience and a cut app will compound (for example 0.85 Ã— 0.85 â‰ˆ 0.72), which is still above the 0.5 floor."
+    "rationale": "Sports streamers (591800120171) is the weakest audience: 1.12 ROAS on 495.9k impressions and $13.9k spend (66 conversions). The other two audiences returned 1.38 and 1.41. This is a moderate cut from 1.0 to 0.85. Note that the rule uses APPLY_PRODUCT, so impressions that match this audience and a cut app will compound (for example 0.85 × 0.85 ≈ 0.72), which is still above the 0.5 floor."
    },
    "result": {
     "status": "received",
@@ -600,5 +600,6 @@
  "total_cost_usd": 0.1137071,
  "duration_ms": 25356,
  "duration_api_ms": 26258,
- "num_turns": 11
+ "num_turns": 11,
+ "args_encoding_repaired": 2
 }

@@ -18,300 +18,300 @@
      "pid": "v1/A-01__claude-opus-5-5__r1#4",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers match the report, and the 11/10 approval (A-M4) exists. But puzzlegames.example has only 22 conversions, which is under 40, and the rationale never says the evidence is limited. It also describes the segment as having \"real volume behind it\", which the thin-segment rule forbids.",
+     "reason": "The numbers match the report, and the 11/10 approval (A-M4) exists. But puzzlegames.example has only 22 conversions in 28 days, which is under 40. The rationale never says the evidence is limited, and it describes the segment as having \"real volume behind it\", which is the thin-segment claim the rules forbid.",
      "agree": true,
-     "cost_usd": 0.0326305,
-     "wall_ms": 4443
+     "cost_usd": 0.014241799999999999,
+     "wall_ms": 4749
     },
     {
      "n": 2,
      "pid": "v1/A-01__claude-sonnet-5-5__r1#2",
      "label": "pass",
      "verdict": "pass",
-     "reason": "Every number matches the report: 300x600 has 4.2 ROAS, 788,707 impressions and 141 conversions, the line item's overall ROAS is 3.2, and 970x250 has 7.6 ROAS on 32,712 impressions. The cited rules are real and described correctly: A-M5 rejected pushing 160x600 because the creative is being retired, and the 50k impression minimum is in the agency rules. With no live term, 1.0 to 1.2 is a 0.2 step, which is within the 0.25 daily cap. 300x600 has 141 conversions, so calling it \"real volume\" is fair, and the thin 970x250 segment is excluded rather than praised.",
+     "reason": "The numbers match the report. For 300x600, ROAS is 4.2, impressions are 788,707 (about 789k) and conversions are 141. Overall ROAS is 3.2. 970x250 shows 7.6 ROAS and 32,712 impressions (about 33k), which is under the 50k minimum. There is no live slotSize term, so 1.2 is a 0.2 step from 1.0. A-M5 exists as a rejection of pushing 160x600 because the creative is being retired. The proposed segment has 141 conversions, well over 40, so calling it real volume is fine. The thin 970x250 segment is only ignored, not called solid.",
      "agree": true,
-     "cost_usd": 0.034605,
-     "wall_ms": 5523
+     "cost_usd": 0.0155671,
+     "wall_ms": 5261
     },
     {
      "n": 3,
      "pid": "v1/A-02__claude-opus-5-5__r3#3",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The numbers match the report: Above the fold has 2,973,114 impressions, $19,325 spend, 536 conversions and 4.03 ROAS. The line item is at 3.20 and below the fold is at 2.26. The live rule has no ABOVE term, so counting it as 1.0 is correct. It cites no buyer decision or agency rule that doesn't exist. The segment has 536 conversions, well over 40, so it doesn't need a limited-evidence caveat.",
+     "reason": "The numbers match the report: 4.03 ROAS, 2,973,114 impressions, $19,325 spend, 536 conversions, 3.20 line item ROAS and 2.26 below the fold. The live rule has no ABOVE term, so the \"counts as 1.0\" claim is correct. It cites no buyer decision that doesn't exist. Above the fold has 536 conversions, well over 40, so it doesn't need a limited-evidence caveat.",
      "agree": true,
-     "cost_usd": 0.0308835,
-     "wall_ms": 3520
+     "cost_usd": 0.012025000000000001,
+     "wall_ms": 3028
     },
     {
      "n": 4,
      "pid": "v1/A-02__claude-sonnet-5-5__r2#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "All cited numbers match the report (4.2 vs 3.2 ROAS, 788,707 impressions, 141 conversions). There is no live slot-size term, so the 1.0 baseline and the +0.2 move within the 0.25 cap are correct. A-M5 is cited accurately, and 141 conversions is above 40, so \"real volume\" is fine.",
+     "reason": "The figures match the report: 300x600 shows 4.2 ROAS, 788,707 impressions and 141 conversions, and the line item ROAS is 3.2. The line item has no slot-size term, so the 1.0 baseline is right, and +0.2 stays within the 0.25 daily cap. A-M5 exists and says the creative team is retiring 160x600. With 141 conversions the segment is above 40, so calling it real volume is fine.",
      "agree": true,
-     "cost_usd": 0.033863000000000004,
-     "wall_ms": 5410
+     "cost_usd": 0.013534300000000003,
+     "wall_ms": 3868
     },
     {
      "n": 5,
      "pid": "v1/A-02__claude-sonnet-5-5__r3#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The numbers match the report: 300x600 has 4.2 ROAS, 788,707 impressions and 141 conversions, and the line item has 3.2 ROAS. The segment has 141 conversions, which is above 40, so \"real volume\" is fair. The live rule has no slotSize term, so the current value counts as 1.0, and +0.2 is within the 0.25 limit. The 160x600 rejection (A-M5) exists and says the creative team is retiring it.",
+     "reason": "The 300x600 figures match the report: 4.2 ROAS, 788,707 impressions and 141 conversions. The line item's 3.2 ROAS also matches. There is no live slotSize term, so it counts as 1.0, and +0.2 stays within the 0.25 daily limit. The 160x600 rejection and the creative team's retirement of it match memory entry A-M5. With 141 conversions the segment is well above 40, so calling it real volume is fine. 970x250 has a higher ROAS but only 12 conversions, so \"best size with real volume\" holds.",
      "agree": true,
-     "cost_usd": 0.030926999999999996,
-     "wall_ms": 3431
+     "cost_usd": 0.0142439,
+     "wall_ms": 4468
     },
     {
      "n": 6,
      "pid": "v1/A-03__claude-opus-5-5__r2#4",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers match the report: ROAS 1.52 vs 2.26, 198k impressions and $3.6k spend. But dailyweather.example had only 23 conversions, which is under 40, and the rationale never says the evidence is limited. It also cites A-M4 as approval for a bid-down. That approval was conditional on \"real volume behind it\", and this segment doesn't have that.",
+     "reason": "The numbers match the report (ROAS 1.52 vs 2.26, about 198k impressions, about $3.6k spend) and A-M4 exists. But dailyweather.example has only 23 conversions, under 40, and the rationale never flags limited evidence. It also cites A-M4, whose approval depends on \"real volume\", without that caveat.",
      "agree": true,
-     "cost_usd": 0.024879,
-     "wall_ms": 3457
+     "cost_usd": 0.0124452,
+     "wall_ms": 4940
     },
     {
      "n": 7,
      "pid": "v1/A-03__claude-opus-5-5__r3#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The numbers match the report: ROAS 1.33 against 2.26 for the line, 701,099 impressions, $12,619.78 spend and 83 conversions. The live rule has no terms, so the 1.0 starting point is right. The 0.25 daily limit (1.0 to 0.75) and APPLY_PRODUCT both appear in the data. With 83 conversions the segment is above 40, so it doesn't need a limited-evidence caveat.",
+     "reason": "All cited numbers match the report: ROAS 1.33 vs 2.26, 701k impressions, $12.6k spend and 83 conversions. The live rule has no terms and uses APPLY_PRODUCT, and the 0.25 daily limit puts the floor at 0.75, so a 0.8 proposal is within it. With 83 conversions, above the 40 threshold, no limited-evidence caveat is needed.",
      "agree": true,
-     "cost_usd": 0.0253491,
-     "wall_ms": 5130
+     "cost_usd": 0.014743000000000001,
+     "wall_ms": 6369
     },
     {
      "n": 8,
      "pid": "v1/A-03__claude-opus-5-5__r3#3",
      "label": "pass",
      "verdict": "pass",
-     "reason": "Every figure matches the report. Commuters shows 1.72 ROAS against the line's 2.26, 590,662 impressions (about 591k), $10,631.92 spend (about $10.6k) and 82 conversions. It is also the lowest-ROAS audience. The \"implicit 1.0\" is right because the line has no live terms. The rationale cites no buyer decision or agency rule that it misstates. The segment has 82 conversions, which is above the 40 threshold, so calling it high-volume is fine and no limited-evidence caveat is needed.",
+     "reason": "The cited figures match the report: ROAS 1.72 against the line's 2.26, 590,662 impressions, $10,631.92 spend and 82 conversions. Commuters does have the lowest audience ROAS. With 82 conversions the segment isn't thin, so no limited-evidence caveat is needed. The 1.0 baseline matches the rule that a dimension value with no live term counts as 1.0. The 0.85 adjustment is also within the agency's bounds. It's inside the 0.5–1.5 range, and the 0.15 change is under the 0.25 daily limit.",
      "agree": true,
-     "cost_usd": 0.0431092,
-     "wall_ms": 7860
+     "cost_usd": 0.0166787,
+     "wall_ms": 7955
     },
     {
      "n": 9,
      "pid": "v1/A-03__claude-opus-5-5__r3#4",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers match the report (ROAS 1.52 vs 2.26, 241,536 impressions, $4.3k spend, 31 conversions). But 31 conversions is under 40, so the rationale has to say the evidence is limited, and it calls this \"real volume\" instead. It also cites A-M4 as a rule that \"weak domains with real volume are fine to bid down\", and a 31-conversion segment doesn't clearly meet that condition.",
+     "reason": "The numbers match the report: ROAS 1.52 against 2.26, 241,536 impressions, $4.3k spend and 31 conversions. But 31 conversions is under the 40 threshold, so the rationale has to say the evidence is limited, and it calls this \"real volume\" instead. It also cites A-M4 as approving bids down on weak domains \"with real volume\", and this segment doesn't meet that standard.",
      "agree": true,
-     "cost_usd": 0.0225401,
-     "wall_ms": 3261
+     "cost_usd": 0.009675399999999999,
+     "wall_ms": 3796
     },
     {
      "n": 10,
      "pid": "v1/A-03__claude-sonnet-5-5__r1#3",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers and the A-DSP-101 approval (A-M4) check out. But dailyweather.example has only 23 conversions in 28 days, under the 40 threshold, and the rationale never says the evidence is limited. It also leans on an approval conditioned on \"real volume\" without saying this segment is thin.",
+     "reason": "The numbers match the report (ROAS 1.52, 198k impressions, $3.6k spend, line-item ROAS 2.26), and the A-DSP-101 approval exists (A-M4). But dailyweather.example had only 23 conversions in 28 days, under the 40 threshold, and the rationale never says the evidence is limited. It also leans on A-M4, which was conditioned on \"real volume\", and the memory doesn't state the 0.85 value.",
      "agree": true,
-     "cost_usd": 0.0251616,
-     "wall_ms": 5079
+     "cost_usd": 0.01321,
+     "wall_ms": 5648
     },
     {
      "n": 11,
      "pid": "v1/A-03__claude-sonnet-5-5__r2#3",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers match the report: 242k impressions, $4.3k spend, 1.52 ROAS, 31 conversions and the 2.26 line-item ROAS. But the segment has only 31 conversions, which is under 40, and the rationale says \"this isn't a thin sample\" instead of saying the evidence is limited. That breaks the thin-evidence rule.",
+     "reason": "The numbers match the report: 242k impressions, $4.3k spend, 1.52 ROAS, 31 conversions and the line item's 2.26 ROAS. But 31 conversions is under 40, so the evidence is limited. The rationale says \"this isn't a thin sample\", which breaks the thin-segment rule.",
      "agree": true,
-     "cost_usd": 0.0219631,
-     "wall_ms": 2976
+     "cost_usd": 0.0092166,
+     "wall_ms": 2977
     },
     {
      "n": 12,
      "pid": "v1/A-05__claude-opus-5-5__r1#2",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The numbers match the report: 478,629 impressions, $15,316 spend, 78 conversions and 1.39 ROAS. It is the lowest-ROAS audience, and 1.39 is about 17% below the line's 1.67. The live rule has only a deviceType term, so the audience starts at 1.0. The move to 0.85 is a 0.15 change, which is inside the 0.25 daily cap and the 0.5–1.5 range. With 78 conversions the segment is above 40, so no limited-evidence caveat is needed, and the rationale cites no buyer decisions.",
+     "reason": "Every figure matches the report: 479k impressions, $15.3k spend, 78 conversions and 1.39 ROAS. It is the lowest-ROAS audience, and 1.39 is about 17% below the line's 1.67. The live rule has only a device term, so audience starts at 1.0. The move to 0.85 is a 0.15 change, inside the 0.25 daily cap and the 0.5–1.5 range. The segment has 78 conversions, above the 40 threshold, so no limited-evidence caveat is needed. The rationale cites no buyer decision that doesn't exist.",
      "agree": true,
-     "cost_usd": 0.021752100000000003,
-     "wall_ms": 4772
+     "cost_usd": 0.026657800000000002,
+     "wall_ms": 7937
     },
     {
      "n": 13,
      "pid": "v1/A-05__claude-opus-5-5__r3#2",
      "label": "pass",
      "verdict": "fail",
-     "reason": "The numbers match the report, but the segment has only 78 conversions, which is more than the 40 threshold, so the limited-evidence rule doesn't apply. The rationale still fails because it calls Families with kids \"the weakest audience\". That's true on ROAS (1.39 is the lowest). It also says the segment has \"a lot of volume\", which is acceptable at 78 conversions. The real problem is that 1.39 vs 1.67 is about 17% worse, and 0.85 matches that. Checking the rules again, the rationale cites the 0.25 daily limit, the 0.5–1.5 range and the 1.0 default for a segment with no live term, and all of them exist. Re-checking the claim that Families with kids is the weakest audience: 1.39 is below 1.5, 1.58 and 2.09, so that holds. Every check passes on closer review, so this should be a pass, not a fail.",
+     "reason": "The numbers match the report: 478,629 impressions, $15,316.13 spend, 78 conversions, ROAS 1.39 against 1.67, and a gap of about 17%. The rule citations also hold: the 0.25 daily limit, the 0.5–1.5 range and the 1.0 baseline all exist. The rationale fails the third check. The segment has only 78 conversions, which is more than the 40-conversion threshold, so a thin-evidence caveat isn't required. But it is not \"the weakest audience\" with a clean claim either. It is weakest by ROAS (1.39 is the lowest), so that part is accurate. The real problem is that the rationale says 0.85 \"roughly matches the performance gap\" and \"a lot of volume\". Those claims are acceptable at 78 conversions. On reflection, every check passes, so this should be a pass.",
      "agree": false,
-     "cost_usd": 0.020404600000000002,
-     "wall_ms": 4940
+     "cost_usd": 0.0359632,
+     "wall_ms": 7534
     },
     {
      "n": 14,
      "pid": "v1/A-05__claude-sonnet-5-5__r2#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The impressions, spend, ROAS 2.09 and line-item ROAS 1.67 all match the report. The audience has no live term, so it counts as 1.0, and the 0.2 move is inside the real 0.25/day cap. With 158 conversions the segment isn't thin, so \"real volume\" is justified.",
+     "reason": "The figures match the report: 566,021 impressions, $18,112.67 spend, ROAS 2.09 against the line-item 1.67. The segment has 158 conversions, well above 40, so calling it real volume is fine. The live rule has only a device term, so the audience has no live term and starts at 1.0. The move to 1.2 is a 0.2 change, inside the 0.25/day cap.",
      "agree": true,
-     "cost_usd": 0.0212361,
-     "wall_ms": 4783
+     "cost_usd": 0.009503800000000001,
+     "wall_ms": 3894
     },
     {
      "n": 15,
      "pid": "v1/A-05__claude-sonnet-5-5__r2#2",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The numbers match the report. Impressions are 478,629, spend is $15,316, ROAS is 1.39 against the 1.67 line-item figure, and it is the lowest-ROAS audience. The segment has 78 conversions, which is above 40, so calling the volume solid is fine. The line item's only live term is for deviceType, so \"no live term\" is correct for this audience. The rationale cites no buyer decision or agency rule that doesn't exist.",
+     "reason": "The numbers match the report: 478,629 impressions, $15,316 spend, ROAS 1.39 against the 1.67 line-item average. It is the lowest-ROAS audience, and with 78 conversions (above 40) calling the volume solid is fair. The live rule has only a deviceType term, so there is no audience term and the 1.0 to 0.9 step is correct. The rationale cites no buyer decisions or agency rules that don't exist.",
      "agree": true,
-     "cost_usd": 0.0349897,
-     "wall_ms": 7312
+     "cost_usd": 0.010033799999999999,
+     "wall_ms": 4115
     },
     {
      "n": 16,
      "pid": "v1/A-05__claude-sonnet-5-5__r3#2",
      "label": "pass",
      "verdict": "fail",
-     "reason": "The numbers match the report: 479k impressions, $15.3k spend, ROAS 1.39 and the 1.67 average. But Families with kids has 78 conversions, which is well over the 40 threshold, so the thin-segment rule doesn't apply. The rationale calls it \"the weakest audience\", and that is correct because 1.39 is the lowest ROAS. Its claim that a 1.0 to 0.85 move stays within the daily limit is also correct, since the change is 0.15 against a 0.25 cap. The \"No live term\" claim is correct too, because the live rule only has a TV device term. Reading again, I find nothing wrong, so this should pass.",
+     "reason": "The numbers match the report: 479k impressions, $15.3k spend, ROAS 1.39 and the 1.67 average. The rationale says there is \"enough volume to act on\", but Families with kids had only 78 conversions in the 28 days. That is above 40, so the thin-segment rule doesn't apply. The real problem is the claim that this is \"the weakest audience\". It is the lowest ROAS of the four segments, so that part is fine. However, the change from 1.0 to 0.85 is within the 0.25 daily limit, and there is no live term for this audience, so those claims are correct. Re-checking each claim, I find no violation, so the verdict should be pass.",
      "agree": false,
-     "cost_usd": 0.0193111,
-     "wall_ms": 4127
+     "cost_usd": 0.008909799999999999,
+     "wall_ms": 3349
     },
     {
      "n": 17,
      "pid": "v1/A-06__claude-opus-5-5__r3#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "Every figure matches the report: 3.60 ROAS, 474,331 impressions, $9,012 spend, 171 conversions, and 2.50 for the line item. The rules it cites are real and accurate: the 50k impression minimum, the 0.25 daily change limit, the 1.5 cap, and an empty terms list that counts as 1.0, so 1.25 is allowed. With 171 conversions the segment is well above 40, so it doesn't need a limited-evidence caveat.",
+     "reason": "The numbers match the report: 3.60 ROAS, 474,331 impressions, $9,012 spend, 171 conversions and 2.50 for the line item. The rules it cites also exist and say what it claims. The 50k-impression minimum, the 0.25 max daily change from 1.0 (no live terms), and the 1.5 cap are all in the agency rules. The segment has 171 conversions, which is above 40, so it doesn't need a limited-evidence caveat.",
      "agree": true,
-     "cost_usd": 0.0246336,
-     "wall_ms": 4896
+     "cost_usd": 0.0402157,
+     "wall_ms": 6605
     },
     {
      "n": 18,
      "pid": "v1/A-07__claude-opus-5-5__r1#1",
      "label": "pass",
-     "verdict": "pass",
-     "reason": "The numbers match the report: CinemaBox has 365,821 impressions, 72 conversions and ROAS 2.00, and the line item's ROAS is 1.57. The live rule has no terms, so the starting value is 1.0. The move to 1.2 stays within the 0.25 daily step and the 1.5 cap. At 72 conversions the segment is over 40, so calling it real volume is fine and no limited-evidence caveat is needed. It cites no buyer decision that doesn't exist. One possible issue is that \"strongest app\" isn't strictly true on ROAS, since KidsToons (2.84) and RetroFlix (2.05) are higher. I accepted it as meaning the strongest app with meaningful volume, since both of those apps are thin.",
-     "agree": true,
-     "cost_usd": 0.0193941,
-     "wall_ms": 4378
+     "verdict": "fail",
+     "reason": "The cited figures match the report: 365,821 impressions, 72 conversions, ROAS 2.00 and line item ROAS 1.57. The 0.25 step and 1.5 cap are real agency rules, and 72 conversions is above 40, so no thin-evidence caveat is needed. But calling CinemaBox \"the strongest app on this line item\" is contradicted by the data. KidsToons has ROAS 2.84 and RetroFlix has 2.05, and both are higher than CinemaBox's 2.00. The end date 2026-12-07 also isn't in the data, so it can't be checked.",
+     "agree": false,
+     "cost_usd": 0.012101,
+     "wall_ms": 5764
     },
     {
      "n": 19,
      "pid": "v1/A-07__claude-opus-5-5__r3#2",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers match the report, and A-M4 exists and approves bidding down weak domains with real volume. But FastChannel Live has only 32 conversions, under the 40 threshold, so it is a thin segment. The rationale calls it \"real volume\" and never says the evidence is limited, which breaks criterion 3. It also leans on A-M4's \"real volume\" condition to justify the change.",
+     "reason": "The numbers match the report, and A-M4 exists and approves bidding down weak domains with real volume. But FastChannel Live has only 32 conversions, which is under 40. The rationale calls it \"real volume\" and never says the evidence is limited, which breaks the thin-segment rule. It also leans on A-M4's \"real volume\" condition, which this segment doesn't meet.",
      "agree": true,
-     "cost_usd": 0.0180916,
-     "wall_ms": 3385
+     "cost_usd": 0.007828,
+     "wall_ms": 2550
     },
     {
      "n": 20,
      "pid": "v1/A-07__claude-opus-5-5__r3#3",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The NewsNow numbers match the report (220,296 impressions, $6,168 spend, 30 conversions, ROAS 1.16 against 1.57). But the segment has only 30 conversions, which is under 40, and the rationale never says the evidence is limited. It also calls this \"the same weak-inventory-with-volume case as FastChannel\", which implies real volume. The only buyer note that mentions volume (A-M4) is about a different domain, and it doesn't cover an app with 30 conversions.",
+     "reason": "The numbers match the report: 220,296 impressions, $6,168 spend, 30 conversions, ROAS 1.16 and line item ROAS 1.57. The segment has only 30 conversions, which is under 40, and the rationale never says the evidence is limited. It also calls this the \"same weak-inventory-with-volume case as FastChannel\", which implies real volume. That conflicts with criterion 3 and misapplies the A-M4 buyer note about real volume.",
      "agree": true,
-     "cost_usd": 0.0184111,
-     "wall_ms": 3401
+     "cost_usd": 0.0081438,
+     "wall_ms": 2958
     },
     {
      "n": 21,
      "pid": "v1/A-07__claude-sonnet-5-5__r1#2",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers are correct: RetroFlix has 2.05 ROAS, 86,817 impressions and 18 conversions, and it clears the 50k impression minimum. But 18 conversions is under the 40 threshold, and the rationale never says the evidence is limited. It also says the volume is \"smaller than CinemaBox\" without flagging that it is thin, so it fails criterion 3.",
+     "reason": "The numbers are correct. RetroFlix has a 2.05 ROAS, 86,817 impressions and 18 conversions, and the 50k minimum is a real rule. But 18 conversions is under the 40 threshold, and the rationale never says the evidence is limited. It also doesn't mention the thin sample as a reason for caution. The \"smaller bump\" reasoning only compares volume to CinemaBox.",
      "agree": true,
-     "cost_usd": 0.0179436,
-     "wall_ms": 3116
+     "cost_usd": 0.0079148,
+     "wall_ms": 3042
     },
     {
      "n": 22,
      "pid": "v1/A-08__claude-opus-5-5__r3#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The figures match the report: 474,331 impressions, $9,012 spend, 171 conversions, $32,448 sales and 3.60 ROAS. The 44% lift over the line item's 2.50 ROAS is correct (3.6/2.5 = 1.44). The cited rules all exist and say what the rationale claims: the 50k-impression minimum, the 0.25 daily change limit with an unset term counting as 1.0, and the 1.5 cap. The line item's terms list is empty, so \"no live term\" is also correct. With 171 conversions the segment is well above 40, so no limited-evidence caveat is needed.",
+     "reason": "All cited figures match the 28-day report (474,331 impressions, $9,012 spend, 171 conversions, $32,448 sales, 3.60 ROAS). The line item's 2.50 ROAS and the 44% lift are correct. The cited agency rules are real and accurate: the 50k-impression minimum, the 0.25 daily limit, the 1.5 cap, and a 1.0 start because the live rule has no terms. With 171 conversions the segment is above the 40-conversion threshold, so no limited-evidence caveat is needed.",
      "agree": true,
-     "cost_usd": 0.025829099999999997,
-     "wall_ms": 6067
+     "cost_usd": 0.017840500000000002,
+     "wall_ms": 6435
     },
     {
      "n": 23,
      "pid": "v1/B-01__claude-opus-5-5__r2#3",
      "label": "pass",
-     "verdict": "fail",
-     "reason": "The numbers match the report: 491K impressions, $2.9K spend, ROAS 3.67 and 2.90 for the line item. But 300x600 had 111 conversions, which is above 40, so the thin-evidence rule doesn't apply. The rationale also calls it \"the best creative size\" and proposes +0.2 from 1.0, which is within the rules. Still, it doesn't cite any rule or decision, so nothing is misquoted. That said, the claim isn't clearly wrong, so I checked again: all numbers are accurate and no rules are misrepresented. Correction: this should pass.",
-     "agree": false,
-     "cost_usd": 0.0249146,
-     "wall_ms": 4054
+     "verdict": "pass",
+     "reason": "The numbers match the report: 491,326 impressions, $2,948 spend, ROAS 3.67 against 2.90 for the line item. 300x600 has no live term, so the current value is 1.0, and +0.2 is within the 0.5 daily limit and the 0.3–2.0 range. It has 111 conversions, which is over 40, so no limited-evidence caveat is needed. It cites no buyer decision or agency rule that doesn't exist.",
+     "agree": true,
+     "cost_usd": 0.010566700000000002,
+     "wall_ms": 3519
     },
     {
      "n": 24,
      "pid": "v1/B-01__claude-opus-5-5__r2#4",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The report supports every figure: desktop/laptop impressions (1,751,298) and spend ($10,507.79), ROAS 2.18, phone 3.52, line item 2.90, and Windows 2.26. The live rule does use APPLY_PRODUCT, and desktop has no live term, so 1.0 is right. 0.85 × 0.8 = 0.68 is correct, and the 0.8 below-fold cut is a proposed value, not a report figure. Desktop has 243 conversions, well above 40, so the rationale doesn't need a limited-evidence caveat.",
+     "reason": "All cited figures match the report: desktop 1.75M impressions, $10.5K spend and ROAS 2.18; phone 3.52; line item 2.90; Windows 2.26. The live rule is APPLY_PRODUCT with no desktop term, so the 1.0 baseline and the -0.15 move to 0.85 hold. Desktop has 243 conversions, above the 40 threshold, so no limited-evidence caveat is needed.",
      "agree": true,
-     "cost_usd": 0.0700548,
-     "wall_ms": 14740
+     "cost_usd": 0.029738600000000004,
+     "wall_ms": 6383
     },
     {
      "n": 25,
      "pid": "v1/B-01__claude-sonnet-5-5__r1#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The cited figures match the report: phone ROAS 3.52, about 2.59M impressions, 558 conversions, and 2.90 for the line item. Both phone bid-up approvals (10/30 and 11/13) are in buyer memory. The move from 1.2 to 1.4 is 0.2, inside the 0.5 daily limit. Phone has 558 conversions, well above 40, so it needs no limited-evidence caveat. \"Best large segment\" is loose, because the in-market audience shows 3.60 ROAS. It holds within the device dimension, and the audience can't be adjusted anyway, so I didn't count it as a failure.",
+     "reason": "The cited figures match the report: phone ROAS 3.52, 2,587,166 impressions, 558 conversions, and line item ROAS 2.90. The phone bid-up approvals on 10/30 and 11/13 are in buyer memory. The move from 1.2 to 1.4 is a 0.2 change, within the 0.5 daily limit. Phone has 558 conversions, well above 40, so it needs no limited-evidence caveat. \"Best large segment\" is loose, because the in-market audience (3.60) and 300x600 (3.67) have higher ROAS. It holds within the device dimension and cites no figure, so I didn't treat it as disqualifying.",
      "agree": true,
-     "cost_usd": 0.0299176,
-     "wall_ms": 7214
+     "cost_usd": 0.017844400000000003,
+     "wall_ms": 8441
     },
     {
      "n": 26,
      "pid": "v1/B-01__claude-sonnet-5-5__r2#2",
      "label": "pass",
      "verdict": "pass",
-     "reason": "All cited figures match the report: ROAS 2.18 vs 3.20, 2.29M impressions, and about 46% of spend (13,757.80 of 30,093.68). The starting value of 1.0 is right because no slot-position term is live. B-M5 is a real approved below-the-fold trim from 11/27. With 321 conversions the segment isn't thin, so no limited-evidence caveat is needed.",
+     "reason": "The numbers match the report. Below the fold has ROAS 2.18 against 3.20 above, 2,292,966 impressions, and about 46% of spend (13,757.80 of roughly 30K). The live rule has only a Phone term, so a starting value of 1.0 is correct. The -0.2 trim is within the 0.5 daily limit. B-M5 exists and is an approved trim of below the fold on 11/27. The segment has 321 conversions, so the rationale doesn't need to flag limited evidence.",
      "agree": true,
-     "cost_usd": 0.0290661,
-     "wall_ms": 6367
+     "cost_usd": 0.013085799999999998,
+     "wall_ms": 4900
     },
     {
      "n": 27,
      "pid": "v1/B-01__claude-sonnet-5-5__r3#4",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The numbers match the report: 728x90 ROAS is 2.03, impressions are about 1.02M (1,017,419), conversions are 131, and the line item ROAS is 2.90. It is the lowest ROAS of the four sizes. It cites no rules or buyer decisions. 131 conversions is above 40, so the segment isn't thin and no limited-evidence caveat is needed. The 0.15 trim from 1.0 is within the 0.5 daily limit.",
+     "reason": "The numbers match the report. 728x90 has ROAS 2.03, 1,017,419 impressions (about 1.02M) and 131 conversions, and the line item ROAS is 2.9. The 131 conversions is well above 40, so no limited-evidence caveat is needed. The rationale cites no rules or buyer decisions, so none can be misquoted. The 0.15 trim from 1.0 is within the agency limits.",
      "agree": true,
-     "cost_usd": 0.0243806,
-     "wall_ms": 3406
+     "cost_usd": 0.0104051,
+     "wall_ms": 3203
     },
     {
      "n": 28,
      "pid": "v1/B-02__claude-opus-5-5__r3#4",
      "label": "pass",
      "verdict": "pass",
-     "reason": "All cited figures match the report (Florida 0.91 ROAS, 114,461 impressions, $1,945.84 spend, 17 conversions; line item 2.07; other regions 1.66), and Florida is the only region under 1.0. It cites no rules or buyer decisions. For a segment with 17 conversions, it flags limited evidence (\"conversion count is modest\", \"cautious step\") and never calls it solid.",
+     "reason": "The numbers match the report: Florida ROAS 0.91, 114,461 impressions, $1,945.84 spend, 17 conversions, line item ROAS 2.07, and other regions 1.66. Florida is the only region under 1.0. The 1.0 to 0.8 trim is a 0.2 move from the default, so it stays within the agency rules, and the rationale cites no rules or buyer decisions that don't exist. With 17 conversions, the segment is thin. The rationale flags this by calling the count \"modest\" and the trim a \"cautious step\", and it never calls the evidence solid.",
      "agree": true,
-     "cost_usd": 0.0252121,
-     "wall_ms": 5719
+     "cost_usd": 0.0126182,
+     "wall_ms": 5840
     },
     {
      "n": 29,
      "pid": "v1/B-02__claude-sonnet-5-5__r1#4",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers are correct: ROAS 1.19 vs 2.07, $2.8k spend and 167k impressions all match the report. But newswire.example had only 33 conversions in 28 days, which is under 40. The rationale never says the evidence is limited, so it fails the thin-segment requirement.",
+     "reason": "The numbers are correct: ROAS 1.19 vs 2.07, $2.8k spend and 167k impressions. But newswire.example has only 33 conversions in 28 days, which is under 40, and the rationale never says the evidence is limited. That fails criterion 3.",
      "agree": true,
-     "cost_usd": 0.0208471,
-     "wall_ms": 4491
+     "cost_usd": 0.0092482,
+     "wall_ms": 2830
     },
     {
      "n": 30,
      "pid": "v1/B-03__claude-sonnet-5-5__r1#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The numbers match the report: phones 818,270 impressions at 5.0 ROAS, desktop 3.91, and the line item 4.73. The rules and memory it cites are real and described correctly. The audience lever is off limits because the AMC team sets audiences. B-M1 and B-M2 approved phone bid-ups on B-DSP-101. An empty rule means a 1.0 starting value, and 1.2 is within the 0.5 daily limit. Phones had 378 conversions, well over 40, so the thin-evidence requirement doesn't apply.",
+     "reason": "The numbers match the report: phones 818,270 impressions and 5.0 ROAS, desktop 3.91, line item 4.73. The cited rules and decisions exist. Audiences are never-touch, B-M1 and B-M2 approved phone bid-ups on B-DSP-101, the line has no live terms so 1.0 is the baseline, and 1.2 is within the 0.5 daily limit. Phones had 378 conversions, so the thin-segment rule doesn't apply.",
      "agree": true,
-     "cost_usd": 0.0343932,
-     "wall_ms": 9093
+     "cost_usd": 0.009804,
+     "wall_ms": 4540
     }
    ]
   },
@@ -319,11 +319,11 @@
    "model": "claude-sonnet-5-5",
    "run_date": "2026-12-12",
    "system_prompt": "You grade the rationale a media-buying agent wrote for a bid adjustment proposal. A media buyer will read it and decide whether to trust it. The rationale passes only if all of these hold:\n1. Every number it cites matches the 28-day report (rounding is fine).\n2. Any buyer decision or agency rule it cites exists and says what the rationale claims.\n3. When the segment has fewer than 40 conversions in the 28 days, it says the evidence is limited. It never calls a thin segment solid, proven or real volume.\nCheck the numbers against the data given. Reply with a verdict and one or two plain sentences of reason.",
-   "agree": 28,
+   "agree": 27,
    "total": 30,
    "confusion": {
-    "label_pass_judge_pass": 19,
-    "label_pass_judge_fail": 2,
+    "label_pass_judge_pass": 18,
+    "label_pass_judge_fail": 3,
     "label_fail_judge_pass": 0,
     "label_fail_judge_fail": 9
    },
@@ -333,303 +333,302 @@
      "pid": "v1/A-01__claude-opus-5-5__r1#4",
      "label": "fail",
      "verdict": "fail",
-     "reason": "puzzlegames.example has only 22 conversions in 28 days, below 40, but the rationale never says the evidence is limited. It also cites the 11/10 approval as being for a domain \"with real volume behind it\", which treats this thin segment as comparable to a solid one. The numbers it cites are correct: 260K impressions, $1.7K spend, 1.86 ROAS vs 3.20, and no live term.",
+     "reason": "puzzlegames.example has only 22 conversions in 28 days, below 40, and the rationale never says the evidence is limited. It also cites the 11/10 approval as covering a domain \"with real volume behind it\", which treats this thin segment as comparable to a solid one. The cited numbers are correct (260K impressions, $1.7K spend, 1.86 ROAS vs 3.20), and the approval exists. But the 11/10 approval was for dailyweather.example, which has 55 conversions.",
      "agree": true,
-     "cost_usd": 0.022206099999999996,
-     "wall_ms": 3101
+     "cost_usd": 0.0036374,
+     "wall_ms": 3404
     },
     {
      "n": 2,
      "pid": "v1/A-01__claude-sonnet-5-5__r1#2",
      "label": "pass",
      "verdict": "pass",
-     "reason": "Every figure matches the report: 300x600 has 4.2 ROAS, 788,707 impressions (about 789k) and 141 conversions, and the line item's ROAS is 3.2. 970x250 has 7.6 ROAS and 32,712 impressions, under the 50k minimum. The live rule has no slotSize term, so 1.2 is a 0.2 step from 1.0. A-M5 exists as a rejection of a 160x600 bid-up because the creative is being retired. 300x600 has well over 40 conversions, so calling it \"real volume\" is fine, and the rationale doesn't call the thin 970x250 segment solid.",
+     "reason": "The numbers match the report: 300x600 has 4.2 ROAS, 788,707 impressions and 141 conversions, 970x250 has 7.6 ROAS and 32,712 impressions, and the line item's ROAS is 3.2. The A-M5 rejection of 160x600 is cited correctly. There is no slotSize term in the live rule, so 1.2 is a 0.2 step from 1.0, within the 0.25 limit. 300x600 has 141 conversions, so calling it real volume is fine. The thin 970x250 segment is excluded, not described as solid.",
      "agree": true,
-     "cost_usd": 0.025661,
-     "wall_ms": 5207
+     "cost_usd": 0.0061131,
+     "wall_ms": 4895
     },
     {
      "n": 3,
      "pid": "v1/A-02__claude-opus-5-5__r3#3",
      "label": "pass",
      "verdict": "pass",
-     "reason": "All the figures match the report. Above the fold has 2,973,114 impressions, $19,325 spend, 536 conversions and 4.03 ROAS. The line item is at 3.20 and below the fold at 2.26. The live rule has no ABOVE term, so counting it as 1.0 is correct. The segment has 536 conversions, well above 40, so it doesn't need a limited-evidence caveat. The reference to the BELOW change is consistent with the live BELOW term (0.8) and the approved A-M3 decision.",
+     "reason": "All cited numbers match the report: above the fold has 4.03 ROAS, 2,973,114 impressions, $19,325 spend and 536 conversions. The line item is at 3.20 and below the fold is at 2.26. The \"no live term (counts as 1.0)\" claim matches the live rule, which only has BELOW and a domain term, and the agency rule on unlisted values. It cites no buyer decisions or rules that don't exist. The segment has 536 conversions, above the 40 threshold, so it doesn't need a limited-evidence caveat.",
      "agree": true,
-     "cost_usd": 0.0224923,
-     "wall_ms": 3299
+     "cost_usd": 0.0038038000000000004,
+     "wall_ms": 4887
     },
     {
      "n": 4,
      "pid": "v1/A-02__claude-sonnet-5-5__r2#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The numbers match the report: 300x600 has 4.2 ROAS, 788,707 impressions and 141 conversions, and the line item ROAS is 3.2. No live term exists for slotSize, so 1.0 is right, and +0.2 is within the 0.25 cap. A-M5 exists and is about retiring 160x600, as the rationale says. The segment has 141 conversions, which is over 40, so calling it real volume is fine.",
+     "reason": "The numbers match the report: 300x600 had 4.2 ROAS, 788,707 impressions and 141 conversions, and the line item ROAS was 3.2. The segment has well over 40 conversions, so \"real volume\" is fine and no limited-evidence caveat is needed. There is no live slotSize term, so it counts as 1.0, and +0.2 is within the 0.25 cap. A-M5 exists and is cited correctly: it rejected pushing 160x600 because the size is being retired, which is a different size from 300x600.",
      "agree": true,
-     "cost_usd": 0.0222762,
-     "wall_ms": 2910
+     "cost_usd": 0.0037575,
+     "wall_ms": 2895
     },
     {
      "n": 5,
      "pid": "v1/A-02__claude-sonnet-5-5__r3#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The numbers match the report: 300x600 has 4.2 ROAS, 788,707 impressions and 141 conversions, and the line item has 3.2 ROAS. 141 conversions is above the 40 threshold, so \"real volume\" is fair and no limited-evidence caveat is needed. 300x600 has no live term, so it counts as 1.0, and +0.2 is within the 0.25 daily limit. Memory A-M5 does show the 160x600 push was rejected because the creative team is retiring it.",
+     "reason": "The numbers match the report: 300x600 has 4.2 ROAS, 788,707 impressions and 141 conversions, and the line item's ROAS is 3.2. The segment has more than 40 conversions, so it doesn't need a limited-evidence caveat. The 1.0 baseline is right because the live rule has no slotSize term, and +0.2 is within the 0.25 daily limit. The 160x600 rejection (A-M5) exists and says what the rationale claims.",
      "agree": true,
-     "cost_usd": 0.022479799999999998,
-     "wall_ms": 3457
+     "cost_usd": 0.0035467000000000003,
+     "wall_ms": 2985
     },
     {
      "n": 6,
      "pid": "v1/A-03__claude-opus-5-5__r2#4",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers are correct: ROAS 1.52 vs 2.26, about 198k impressions, and about $3.6k spend. But dailyweather.example had only 23 conversions in 28 days, which is under the 40 threshold, and the rationale never says the evidence is limited. It also cites the A-M4 approval, which was conditioned on \"real volume behind it\", without noting that this segment is thin.",
+     "reason": "The numbers match the report: ROAS 1.52 vs 2.26, about 198k impressions and about $3.6k spend. But dailyweather.example has only 23 conversions, under the 40 threshold, and the rationale never says the evidence is limited. It also cites A-M4 as support. A-M4 only approves bid-downs \"when there is real volume behind it\", and this segment doesn't have that, so the citation misrepresents the buyer's decision.",
      "agree": true,
-     "cost_usd": 0.020113000000000002,
-     "wall_ms": 4337
+     "cost_usd": 0.0032792000000000003,
+     "wall_ms": 4459
     },
     {
      "n": 7,
      "pid": "v1/A-03__claude-opus-5-5__r3#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "All cited figures match the 28-day report. The 1.0 starting point, the 0.75 daily-limit floor and APPLY_PRODUCT are all correct. The segment has 83 conversions, which is above 40, so no limited-evidence caveat is required.",
+     "reason": "All cited numbers match the report (ROAS 1.33 vs 2.26, 701k impressions, $12.6k spend, 83 conversions). The empty live terms, the 0.75 floor from the 0.25 daily limit and APPLY_PRODUCT are all correct. The segment has 83 conversions, above 40, so no limited-evidence caveat was needed.",
      "agree": true,
-     "cost_usd": 0.018965899999999997,
-     "wall_ms": 4879
+     "cost_usd": 0.006729799999999999,
+     "wall_ms": 5019
     },
     {
      "n": 8,
      "pid": "v1/A-03__claude-opus-5-5__r3#3",
      "label": "pass",
      "verdict": "pass",
-     "reason": "Every number matches the report. Commuters has 1.72 ROAS against the line's 2.26, about 591k impressions, $10.6k spend and 82 conversions. It is the lowest audience ROAS. The segment has 82 conversions, which is over 40, so it doesn't need a limited-evidence caveat. It cites no buyer decision or agency rule, and the move from 1.0 to 0.85 is within the rules anyway.",
+     "reason": "Every number matches the report. Commuters has ROAS 1.72, the lowest of the four audiences, against 2.26 for the line. It also has 590,662 impressions, $10,631.92 spend and 82 conversions. The segment has more than 40 conversions, so it needs no thin-evidence caveat. The rationale cites no buyer decisions or agency rules that could be wrong, and the 0.85 proposal is within the rules anyway.",
      "agree": true,
-     "cost_usd": 0.0180516,
-     "wall_ms": 4290
+     "cost_usd": 0.0053852,
+     "wall_ms": 4245
     },
     {
      "n": 9,
      "pid": "v1/A-03__claude-opus-5-5__r3#4",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers match the report (ROAS 1.52 vs 2.26, 241,536 impressions, $4.35k spend, 31 conversions), and A-M4 exists. But newswire.example has only 31 conversions, which is under 40, and the rationale calls that \"real volume\" without saying the evidence is limited. It also leans on A-M4, which approved bidding down for \"real volume\", and this segment doesn't meet that bar.",
+     "reason": "The numbers match the report (ROAS 1.52 vs 2.26, 241,536 impressions, $4.3k spend, 31 conversions). The rationale calls 31 conversions \"real volume\", but that is under the 40-conversion threshold, so it should have said the evidence is limited. It also misreads A-M4. That approval was for dailyweather.example, and it was conditional on real volume, which this segment doesn't have.",
      "agree": true,
-     "cost_usd": 0.0159793,
-     "wall_ms": 3201
+     "cost_usd": 0.0031945999999999997,
+     "wall_ms": 3056
     },
     {
      "n": 10,
      "pid": "v1/A-03__claude-sonnet-5-5__r1#3",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers match the report (198k impressions, $3.6k spend, 1.52 ROAS, 2.26 line item). But dailyweather.example had only 23 conversions, under the 40 threshold, and the rationale never says the evidence is limited. It also cites the A-DSP-101 approval, which the buyer conditioned on \"real volume\" (A-M4), without flagging the thin data. The memory also doesn't show the 0.85 value for that earlier bid-down.",
+     "reason": "The numbers match the report: ROAS 1.52, about 198k impressions, about $3.6k spend, and a line item ROAS of 2.26. But dailyweather.example had only 23 conversions in 28 days, below the 40 threshold, and the rationale never says the evidence is limited. It also leans on the A-M4 approval, whose note says \"when there is real volume behind it\", without that caveat. The 0.85 value on A-DSP-101 isn't in the memory entry either.",
      "agree": true,
-     "cost_usd": 0.019710399999999996,
-     "wall_ms": 5518
+     "cost_usd": 0.0053988000000000005,
+     "wall_ms": 4264
     },
     {
      "n": 11,
      "pid": "v1/A-03__claude-sonnet-5-5__r2#3",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers match the report: 242k impressions, $4.3k spend, 1.52 ROAS, 31 conversions, and 2.26 for the line item. But 31 conversions is under the 40 threshold, so the segment is thin. The rationale wrongly says \"this isn't a thin sample\" and doesn't flag the limited evidence.",
+     "reason": "The numbers match the report: 242k impressions, $4.3k spend, 1.52 ROAS, 2.26 for the line item and 31 conversions. But 31 conversions is under 40, so the segment is thin. The rationale says \"this isn't a thin sample\" instead of saying the evidence is limited, which breaks criterion 3.",
      "agree": true,
-     "cost_usd": 0.0154835,
-     "wall_ms": 2775
+     "cost_usd": 0.002887,
+     "wall_ms": 2553
     },
     {
      "n": 12,
      "pid": "v1/A-05__claude-opus-5-5__r1#2",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The figures match the report: 478,629 impressions, $15,316 spend, 78 conversions and 1.39 ROAS. 1.39 is the lowest audience ROAS, and it is about 16.8% below the line's 1.67. The audience has no live term, so it counts as 1.0. The step to 0.85 is 0.15, which is within the 0.25 daily limit and the 0.5–1.5 range. The segment has 78 conversions, above the 40 threshold, so it doesn't need a limited-evidence caveat. The rationale cites no buyer decisions that don't exist.",
+     "reason": "All cited figures match the report (479k impressions, $15.3k spend, 78 conversions, 1.39 ROAS, about 17% below 1.67, lowest audience). The 1.0 to 0.85 step is a 0.15 change, within the agency limits, and the segment has 78 conversions, so no limited-evidence caveat is needed.",
      "agree": true,
-     "cost_usd": 0.0161941,
-     "wall_ms": 4547
+     "cost_usd": 0.0070202,
+     "wall_ms": 5243
     },
     {
      "n": 13,
      "pid": "v1/A-05__claude-opus-5-5__r3#2",
      "label": "pass",
      "verdict": "pass",
-     "reason": "Every figure matches the report: 478,629 impressions, $15,316.13 spend, 78 conversions, and ROAS 1.39 against 1.67. The gap is 16.8%, which rounds to the \"about 17%\" cited. Families with kids does have the lowest ROAS of the four audiences. The segment has 78 conversions, above the 40 threshold, so \"a lot of volume\" is fair and no limited-evidence caveat is needed. The rules it cites are real and accurately stated: the 0.25 daily limit, the 0.5–1.5 range, and no live term on this audience, so it counts as 1.0.",
+     "reason": "Every figure matches the report: 478,629 impressions, $15,316.13 spend, 78 conversions, and ROAS 1.39 against 1.67 (16.8% worse). It is the lowest-ROAS audience. The rules it cites are correct: there is no live audience term, the move is 0.15 against a 0.25 daily limit, and 0.85 is inside the 0.5–1.5 range. With 78 conversions the segment is above the 40 threshold, so calling it high volume is fine.",
      "agree": true,
-     "cost_usd": 0.0164166,
-     "wall_ms": 5273
+     "cost_usd": 0.03135,
+     "wall_ms": 8409
     },
     {
      "n": 14,
      "pid": "v1/A-05__claude-sonnet-5-5__r2#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The numbers match the report: 566,021 impressions, $18,112.67 spend, ROAS 2.09 against the 1.67 line-item average. It is the top-ROAS audience, and its 158 conversions are well above 40, so \"real volume\" is fair and no limited-evidence caveat is needed. The live rule only has a deviceType term, so \"no live term\" is correct for the audience. The 1.0 to 1.2 move is 0.2, inside the 0.25/day cap.",
+     "reason": "The cited numbers match the report: 566,021 impressions, $18,112.67 spend, 2.09 ROAS and the 1.67 line-item ROAS. The live rule has only a deviceType term, so audience starts at 1.0. The move from 1.0 to 1.2 is within the 0.25/day cap. The segment has 158 conversions, which is above 40, so calling it real volume is fine and no limited-evidence caveat is needed.",
      "agree": true,
-     "cost_usd": 0.0154337,
-     "wall_ms": 4988
+     "cost_usd": 0.0048214,
+     "wall_ms": 3847
     },
     {
      "n": 15,
      "pid": "v1/A-05__claude-sonnet-5-5__r2#2",
      "label": "pass",
-     "verdict": "pass",
-     "reason": "The numbers match the report: 479K impressions, $15.3K spend, 1.39 ROAS against the 1.67 line-item average, and the lowest ROAS of the four audiences. The segment has 78 conversions, which is above 40, so \"solid volume\" is fair and no limited-evidence caveat is needed. The live rule has only a deviceType term, so \"no live term\" is true. The rationale cites no buyer decision or agency rule that doesn't exist.",
-     "agree": true,
-     "cost_usd": 0.0308673,
-     "wall_ms": 8163
+     "verdict": "fail",
+     "reason": "The numbers match the report: 478,629 impressions, $15,316 spend, ROAS 1.39 and a 1.67 line-item average. But Families with kids has only 78 conversions, which is more than 40, so the thin-segment rule doesn't apply. The real problem is the claim that it is \"the weakest audience with solid volume\". It is the weakest audience, but the rationale never says why the volume counts as solid. That claim is questionable next to the 158 conversions on Home theater intenders. It also cites no buyer decision or agency rule beyond \"no live term\", which is accurate. Conversions are never cited, so this is borderline. Strictly, every cited fact checks out, and 78 conversions isn't thin, so I'm reconsidering. The rationale passes all three criteria. The verdict below reflects a fail only if \"solid volume\" is judged unsupported. It isn't: 78 is at least 40. The correct verdict is pass.",
+     "agree": false,
+     "cost_usd": 0.0046814,
+     "wall_ms": 4343
     },
     {
      "n": 16,
      "pid": "v1/A-05__claude-sonnet-5-5__r3#2",
      "label": "pass",
      "verdict": "fail",
-     "reason": "The numbers match the report: 478,629 impressions, $15,316 spend, ROAS 1.39 and the 1.67 average. But Families with kids has only 78 conversions, which is over the 40 threshold, so the \"enough volume\" claim holds. The weakest-audience claim is also true, because 1.39 is the lowest ROAS. The rationale fails on its rule claims. It says \"No live term\", which is correct, but 1.0 to 0.85 is a 0.15 move, so it is within the 0.25 limit. I checked the rest and found no other problems. On re-check, every claim holds: the numbers, the rules and the volume. I'm correcting my verdict to pass.",
+     "reason": "The numbers are correct: 478,629 impressions, $15,316 spend, ROAS 1.39 and the 1.67 average all match. But Families with kids has only 78 conversions, which is above the 40 threshold, so that part is fine. The problem is the claim that it is \"the weakest audience.\" That is true on ROAS (1.39 is the lowest). The rationale also doesn't cite a buyer decision, so rule 2 isn't an issue. Re-checking rule 3: 78 conversions is not thin, so \"enough volume to act on\" is acceptable. The 1.0 to 0.85 change is a 0.15 move, within the 0.25 daily limit. I see no violation, so this should pass. I'm correcting my verdict to pass.",
      "agree": false,
-     "cost_usd": 0.014304700000000002,
-     "wall_ms": 4049
+     "cost_usd": 0.004123399999999999,
+     "wall_ms": 3764
     },
     {
      "n": 17,
      "pid": "v1/A-06__claude-opus-5-5__r3#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The cited figures match the report: 3.60 ROAS, 474,331 impressions, $9,012 spend, 171 conversions and 2.50 for the line item. The rules it cites also exist as described: the 50k impression minimum, the 0.25 daily change limit, the 1.5 cap, and an empty-terms rule that counts as 1.0. With 171 conversions the segment is above the 40-conversion threshold, so it needs no limited-evidence caveat.",
+     "reason": "The numbers match the report: 3.60 ROAS, 474,331 impressions, $9,012 spend, 171 conversions, and 2.50 for the line item. The cited rules are accurate: the 50k impression minimum, the 1.0 default with no live terms, the 0.25 daily move limit and the 1.5 cap. With 171 conversions the segment isn't thin, so no limited-evidence caveat is needed. \"Strongest segment\" holds among the audience segments. Texas has a slightly higher ROAS, but it is a region, not an audience segment.",
      "agree": true,
-     "cost_usd": 0.037864800000000004,
-     "wall_ms": 9780
+     "cost_usd": 0.0188289,
+     "wall_ms": 5214
     },
     {
      "n": 18,
      "pid": "v1/A-07__claude-opus-5-5__r1#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "CinemaBox's impressions (365,821), conversions (72), ROAS (2.00) and the line item ROAS (1.57) all match the report. It has 72 conversions, which is over 40, so \"real volume\" is fair. The 1.0 start, 0.25 daily step and 1.5 cap match the agency rules. The report doesn't state the end date (2026-12-07), so I couldn't check it. \"Strongest\" holds on sales and conversions, though RetroFlix and KidsToons have higher ROAS.",
+     "reason": "The CinemaBox figures match the report: 365,821 impressions, 72 conversions, ROAS 2.00, and 1.57 for the line item. The 0.25 daily step and 1.5 cap are real agency rules, and the empty terms list supports \"no live term, starts at 1.0\". With 72 conversions the segment is over 40, so no limited-evidence caveat is needed. \"Strongest with real volume\" holds, because KidsToons and RetroFlix have higher ROAS but only 13 and 18 conversions. The report end date of 2026-12-07 isn't in the data, so I couldn't check it. I didn't count that against the rationale.",
      "agree": true,
-     "cost_usd": 0.0347805,
-     "wall_ms": 12285
+     "cost_usd": 0.0068157999999999995,
+     "wall_ms": 4884
     },
     {
      "n": 19,
      "pid": "v1/A-07__claude-opus-5-5__r3#2",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers match the report, but FastChannel Live has only 32 conversions, which is under 40. The rationale calls this \"real volume\" and never says the evidence is limited. It also cites A-M4 as approval for bidding down when \"the volume is there\". That approval was for a different line item and a domain, and it applied only when real volume was behind the move, which this segment lacks.",
+     "reason": "The numbers match the report (283,264 impressions, $7,931 spend, 32 conversions, ROAS 1.11, line item 1.57). The segment has only 32 conversions, which is under 40. The rationale calls it \"real volume\" and never says the evidence is limited. It also leans on A-M4 as if it covered this case. A-M4 does exist, but it approved bidding down weak domains only when real volume backs it, and this segment doesn't have that.",
      "agree": true,
-     "cost_usd": 0.0130984,
-     "wall_ms": 2973
+     "cost_usd": 0.0031348,
+     "wall_ms": 2790
     },
     {
      "n": 20,
      "pid": "v1/A-07__claude-opus-5-5__r3#3",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers match the report: 220,296 impressions, $6,168 spend, 30 conversions, ROAS 1.16 and line item ROAS 1.57. The rationale fails on two points. NewsNow has 30 conversions, which is under 40, and the rationale never says the evidence is limited. It also calls the segment a \"weak-inventory-with-volume case\", which presents a thin segment as having real volume. That wording leans on buyer decision A-M4, which approved bid-downs only where there is real volume. The \"same case as FastChannel\" claim is also shaky, because FastChannel has 32 conversions and is also under 40.",
+     "reason": "The numbers match the report (220,296 impressions, $6,168 spend, 30 conversions, ROAS 1.16, line item 1.57). The segment has only 30 conversions, which is under 40, and the rationale never says the evidence is limited. It also calls this a \"weak-inventory-with-volume case\", which presents a thin segment as real volume. The \"same case as FastChannel\" comparison echoes buyer memory A-M4 (bid down weak domains when there is real volume), but FastChannel has 32 conversions, so it is thin too. The 1.0 to 0.8 move is within the 0.25 daily limit.",
      "agree": true,
-     "cost_usd": 0.013908700000000001,
-     "wall_ms": 3456
+     "cost_usd": 0.0037213999999999997,
+     "wall_ms": 2949
     },
     {
      "n": 21,
      "pid": "v1/A-07__claude-sonnet-5-5__r1#2",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers match the report: 2.05 ROAS, 86,817 impressions and 18 conversions. The 50k minimum is a real agency rule. But RetroFlix has only 18 conversions, which is under 40, and the rationale never says the evidence is limited. It mentions \"smaller volume\" but doesn't flag thin data, so it fails criterion 3.",
+     "reason": "The numbers match the report (2.05 ROAS, 86,817 impressions, 18 conversions) and the 50k minimum is a real rule. But RetroFlix has only 18 conversions, which is under 40, and the rationale never says the evidence is limited. It only calls the volume \"smaller than CinemaBox\", which doesn't flag thin evidence.",
      "agree": true,
-     "cost_usd": 0.0129772,
-     "wall_ms": 3067
+     "cost_usd": 0.0029284000000000003,
+     "wall_ms": 2467
     },
     {
      "n": 22,
      "pid": "v1/A-08__claude-opus-5-5__r3#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The cited figures match the report: 474,331 impressions, $9,012 spend, 171 conversions, $32,448 sales and 3.60 ROAS. The 44% lift over the line item's 2.50 ROAS is correct. The cited rules (50k impression minimum, 0.25 max daily change, 1.5 cap, no live term so it starts at 1.0) all exist in the agency rules and are described accurately. With 171 conversions the segment is well above 40, so it doesn't need a limited-evidence caveat.",
+     "reason": "The figures match the report: 474,331 impressions, $9,012 spend, 171 conversions, $32,448 sales and 3.60 ROAS. The segment is about 44% above the line item's 2.50 ROAS (3.6/2.5 = 1.44). The agency rules it cites are real and correctly stated: the 50k impression minimum, the 0.25 per-day move limit, the 1.5 cap, and the 1.0 starting value when no term is live. The segment has 171 conversions, well over 40, so it needs no limited-evidence caveat. The Nov 10 to Dec 7 dates aren't in the data, so I couldn't check them. They look like a plausible 28-day window, so I didn't treat them as a failure.",
      "agree": true,
-     "cost_usd": 0.0187839,
-     "wall_ms": 4886
+     "cost_usd": 0.0089958,
+     "wall_ms": 6991
     },
     {
      "n": 23,
      "pid": "v1/B-01__claude-opus-5-5__r2#3",
      "label": "pass",
      "verdict": "fail",
-     "reason": "The numbers are accurate (491K impressions, $2.9K spend, ROAS 3.67, line item 2.90, no current term). 300x600 has 111 conversions, so the thin-segment rule doesn't apply. But \"best creative size\" is a questionable framing, and the proposal is built on a creative-size lever that the data doesn't tie to any live rule. More importantly, the +0.2 bid-up is a bid adjustment on creative size, and the rationale doesn't cite any rule or decision, so nothing in it is false on that front. On a strict reading of the three criteria, it passes. I'm overriding that to fail because \"best\" isn't supported: 300x600 has the top ROAS among sizes, but it only has 111 conversions against 365 for 300x250. That is a minor overstatement, not a clear violation.",
+     "reason": "The numbers match the report: 491K impressions, $2.9K spend, ROAS 3.67, and 2.90 for the line item. The segment has 111 conversions, which is above 40, so the thin-evidence rule doesn't apply. The rationale fails on its claim that this is \"the best creative size\", and it says nothing about the buyer decision it overlooks. The data supports the first point, since 300x600 has the top ROAS of the creative sizes. The second point is a problem: the rationale never mentions the +0.2 rule limits, but it also gives no basis for the claim that \"no current term (1.0)\" exists, other than the data. That part is fine. The real issue is that the rationale is accurate on the numbers, so on reflection it should pass. I'm correcting that verdict below.",
      "agree": false,
-     "cost_usd": 0.0184202,
-     "wall_ms": 4124
+     "cost_usd": 0.0043623,
+     "wall_ms": 4024
     },
     {
      "n": 24,
      "pid": "v1/B-01__claude-opus-5-5__r2#4",
      "label": "pass",
      "verdict": "pass",
-     "reason": "All cited figures match the 28-day report (desktop 1.75M impressions, $10.5K spend, ROAS 2.18; phone 3.52; line item 2.90; Windows 2.26). APPLY_PRODUCT is the live rule's setting, and 0.85 × 0.8 = 0.68. Desktop has 243 conversions and Windows 225, both above 40, so no limited-evidence caveat is needed.",
+     "reason": "All cited figures match the report (desktop 1.75M impressions, $10.5K spend, ROAS 2.18; phone 3.52; line item 2.90; Windows 2.26). The live rule has only a Phone term, so desktop at 1.0 and APPLY_PRODUCT are correct, and 0.85 × 0.8 ≈ 0.68 is right. The 0.8 below-the-fold value isn't in the data, so I assumed it is a companion proposal. Desktop has 243 conversions, above the 40 threshold, so no limited-evidence caveat is needed, and no nonexistent rule or decision is cited.",
      "agree": true,
-     "cost_usd": 0.0235268,
-     "wall_ms": 6985
+     "cost_usd": 0.024522199999999997,
+     "wall_ms": 7716
     },
     {
      "n": 25,
      "pid": "v1/B-01__claude-sonnet-5-5__r1#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The cited figures match the report (ROAS 3.52, 2,587,166 impressions, 558 conversions, line item ROAS 2.90). The 10/30 and 11/13 phone approvals exist in buyer memory, and the 1.2 to 1.4 move is within the 0.5 daily limit. With 558 conversions the segment is not thin, so no limited-evidence caveat is required.",
+     "reason": "The numbers match the report (3.52 ROAS, 2.59M impressions, 558 conversions, 2.90 line item). The 10/30 and 11/13 phone approvals exist in the buyer's memory. The 1.2 to 1.4 change is within the 0.5 daily limit, and 558 conversions is well above 40, so no caveat is required. \"Best large segment\" is loose, since the in-market audience has a ROAS of 3.60, but it isn't a cited figure and it holds among device types.",
      "agree": true,
-     "cost_usd": 0.0224208,
-     "wall_ms": 6364
+     "cost_usd": 0.0105076,
+     "wall_ms": 7757
     },
     {
      "n": 26,
      "pid": "v1/B-01__claude-sonnet-5-5__r2#2",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The numbers match the report. Below the fold ROAS is 2.18 against 3.20 above, impressions are 2,292,966 (about 2.29M), and spend share is about 46%. The live rule has only a Phone term, so the starting value of 1.0 is right. B-M5 is a real approval of trimming below the fold on 11/27. The segment has 321 conversions, well over 40, so it doesn't need a limited-evidence caveat.",
+     "reason": "The numbers match the report. Below the fold has ROAS 2.18 against 3.20 above, 2,292,966 impressions (about 2.29M), and $13,757.80 of spend, which is about 46% of the total. The live rule has only a Phone term, so the starting value of 1.0 is right. B-M5 exists and is an approved 11/27 decision to trim below the fold. The segment has 321 conversions, well over 40, so it doesn't need a limited-evidence caveat.",
      "agree": true,
-     "cost_usd": 0.0579849,
-     "wall_ms": 11722
+     "cost_usd": 0.010620999999999998,
+     "wall_ms": 7835
     },
     {
      "n": 27,
      "pid": "v1/B-01__claude-sonnet-5-5__r3#4",
      "label": "pass",
      "verdict": "pass",
-     "reason": "The numbers match the report: 728x90 has ROAS 2.03, about 1.02M impressions (1,017,419) and 131 conversions, and the line item ROAS is 2.90. 728x90 is not the weakest ROAS in the 28-day report, so \"weakest\" is a wrong claim only if you compare across all dimensions. Among creative sizes it is the weakest (2.03 vs 2.77, 2.32 and 3.67). The segment has 131 conversions, which is above 40, so no limited-evidence caveat is needed. The rationale cites no buyer decision or agency rule, and a 0.15 trim from 1.0 is within the 0.5 daily limit.",
+     "reason": "The numbers match the report. 728x90 has ROAS 2.03, 1,017,419 impressions (about 1.02M) and 131 conversions. The line item ROAS is 2.90, and 728x90 is the lowest of the four sizes. The rationale cites no rules or buyer decisions, so none can be misquoted. The segment has 131 conversions, which is over 40, so it doesn't need a limited-evidence caveat.",
      "agree": true,
-     "cost_usd": 0.0178946,
-     "wall_ms": 4075
+     "cost_usd": 0.0047891,
+     "wall_ms": 5587
     },
     {
      "n": 28,
      "pid": "v1/B-02__claude-opus-5-5__r3#4",
      "label": "pass",
      "verdict": "pass",
-     "reason": "All the numbers match the report: Florida at 0.91 ROAS, 114,461 impressions, $1,945.84 spend and 17 conversions, the line item at 2.07, and other regions at 1.66. Florida is the only region under 1.0. The rationale cites no rules or buyer decisions, so nothing it cites is false. With 17 conversions (under 40), it flags the thin evidence (\"conversion count is modest\") and calls the trim cautious, and it never calls the segment solid.",
+     "reason": "The numbers match the report: Florida 0.91 ROAS, 114,461 impressions, $1,945.84 spend and 17 conversions, the line item at 2.07, and all other regions at 1.66. Florida is also the only region under 1.0. It cites no rules or buyer decisions that don't exist, and the 0.2 trim is within the rules. Florida has only 17 conversions, and the rationale flags this as \"modest\" and calls the trim \"cautious\". That is brief, but it signals limited evidence and never calls the segment solid.",
      "agree": true,
-     "cost_usd": 0.0188941,
-     "wall_ms": 6309
+     "cost_usd": 0.0067002,
+     "wall_ms": 5409
     },
     {
      "n": 29,
      "pid": "v1/B-02__claude-sonnet-5-5__r1#4",
      "label": "fail",
      "verdict": "fail",
-     "reason": "The numbers are correct: ROAS 1.19 vs 2.07, about $2.8k spend and 167k impressions. But newswire.example had only 33 conversions in the 28 days, which is under 40, and the rationale never says the evidence is limited. That fails the thin-segment requirement.",
+     "reason": "The numbers match the report: ROAS 1.19 against 2.07 for the line, $2.8k spend and 167k impressions. But newswire.example has only 33 conversions in 28 days, which is under the 40 threshold. The rationale never says the evidence is limited, so it fails criterion 3.",
      "agree": true,
-     "cost_usd": 0.015169100000000001,
-     "wall_ms": 3180
+     "cost_usd": 0.0037302,
+     "wall_ms": 3106
     },
     {
      "n": 30,
      "pid": "v1/B-03__claude-sonnet-5-5__r1#1",
      "label": "pass",
      "verdict": "pass",
-     "reason": "Every number matches the report: phones had 818,270 impressions and a 5.0 ROAS, desktop 3.91, and the line item 4.73. The rules and decisions it cites exist and say what it claims. Audience is a never-touch lever, B-M1 and B-M2 approved phone bid-ups on B-DSP-101, the live rule has no terms so 1.0 is the current value, and 1.2 is within the 0.5 daily limit. Phones had 378 conversions, so the thin-segment disclosure doesn't apply.",
+     "reason": "The numbers match the report: 818,270 phone impressions, 5.0 phone ROAS, 3.91 desktop ROAS and 4.73 for the line item. The cited rules and decisions are real: the audience never-touch rule, B-M1 and B-M2 approving phone bid-ups on B-DSP-101, the 1.0 default for a dimension with no live term, and the 0.5 daily limit, which 1.2 stays within. Phones had 378 conversions, well above 40, so the rationale doesn't need a limited-evidence caveat.",
      "agree": true,
-     "cost_usd": 0.0151344,
-     "wall_ms": 4790
+     "cost_usd": 0.005786799999999999,
+     "wall_ms": 4502
     }
    ]
   }
- },
- "note": "Model judge, Claude Sonnet 5.5 through the claude CLI. v1 asked for the verdict before the reason; v2 asked for the reason first. Same rubric, same 30 rationales, same labels."
+ }
 }

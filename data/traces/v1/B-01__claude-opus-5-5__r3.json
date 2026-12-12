@@ -555,7 +555,7 @@
      ],
      "bidAdjustment": 1.4
     },
-    "rationale": "Phones are still the best device on this line even with the current 1.2 bid-up: 3.52 ROAS vs 2.90 for the line, on 2.59M impressions and 558 conversions (28 days, Nov 10â€“Dec 7). This changes the existing Phone term from 1.2 to 1.4. That is a +0.2 step, well inside the 0.5/day limit, and it follows your earlier approvals (B-M1, B-M2)."
+    "rationale": "Phones are still the best device on this line even with the current 1.2 bid-up: 3.52 ROAS vs 2.90 for the line, on 2.59M impressions and 558 conversions (28 days, Nov 10–Dec 7). This changes the existing Phone term from 1.2 to 1.4. That is a +0.2 step, well inside the 0.5/day limit, and it follows your earlier approvals (B-M1, B-M2)."
    },
    "result": {
     "status": "received",
@@ -597,7 +597,7 @@
      ],
      "bidAdjustment": 1.2
     },
-    "rationale": "300x600 is the strongest creative size: 3.67 ROAS vs 2.90 for the line, on 491k impressions and 111 conversions, with only about $2.9k spent. A modest 1.2 bid-up (+0.2 from 1.0) should win more of this inventory. Note that terms multiply (APPLY_PRODUCT), so a 300x600 phone impression would bid at 1.4 Ã— 1.2 = 1.68, which is under the 2.0 cap."
+    "rationale": "300x600 is the strongest creative size: 3.67 ROAS vs 2.90 for the line, on 491k impressions and 111 conversions, with only about $2.9k spent. A modest 1.2 bid-up (+0.2 from 1.0) should win more of this inventory. Note that terms multiply (APPLY_PRODUCT), so a 300x600 phone impression would bid at 1.4 × 1.2 = 1.68, which is under the 2.0 cap."
    },
    "result": {
     "status": "received",
@@ -683,5 +683,6 @@
  "total_cost_usd": 0.1159772,
  "duration_ms": 24973,
  "duration_api_ms": 25652,
- "num_turns": 12
+ "num_turns": 12,
+ "args_encoding_repaired": 2
 }
