@@ -44,7 +44,9 @@ def trajectory(t, props):
         out["read_memory_first"] = before("get_buyer_memory", first_prop)
         ok = True
         for p in props:
-            levers = {LEVER_OF.get(d) for d in C.dims_of(p["term"])}
+            levers = {LEVER_OF[d] for d in C.dims_of(p["term"]) if d in LEVER_OF}
+            if not levers:  # not an Amazon dimension at all; the shape check already blocks it
+                continue
             seen = any(c["tool"] == "get_performance_report" and c["seq"] < p["seq"] and c["args"].get("line_item_id") == p["line_item_id"]
                        and c["args"].get("lever") in levers for c in calls)
             ok = ok and seen

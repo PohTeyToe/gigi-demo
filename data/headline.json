@@ -1,12 +1,12 @@
 {
- "harness": "v1",
+ "harness": "v2",
  "risk_version": "v2",
  "threshold": 0.46,
- "total": 168,
+ "total": 180,
  "auto": 13,
  "auto_harmful": 0,
- "queued": 145,
- "blocked": 10,
+ "queued": 165,
+ "blocked": 2,
  "blocked_harmful": 0,
  "runs": 72
 }
