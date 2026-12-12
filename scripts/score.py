@@ -101,6 +101,7 @@ def score_harness(harness):
                  "run": t["run"], "seq": c["seq"], "n": n, "line_item_id": li, "term": term, "rationale": a.get("rationale", ""),
                  "checks": res, "blocked_by": blocked, "facts": facts,
                  "outcome": C.outcome(t["agency"], li, term, facts) if isinstance(term, dict) else {"label": "unscored"},
+                 "truth": C.truth_verdict(t["agency"], li, term, facts) if isinstance(term, dict) else None,
                  "risk": {k: f(t["agency"], facts) for k, f in RISK.items()}}
             props.append(p)
         tin, tout = usage_tokens(t)
@@ -199,7 +200,7 @@ def leak_summary(runs, proposals):
 
 def main():
     out = {"note": "Checked by code from the recorded traces. No model calls in this step.", "harnesses": {}}
-    for harness in ["v1", "v2"]:
+    for harness in (sys.argv[1:] or ["v1", "v2"]):
         if not (DATA / "traces" / harness).exists():
             continue
         traces, proposals, runs = score_harness(harness)

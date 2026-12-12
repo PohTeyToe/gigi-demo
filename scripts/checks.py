@@ -222,3 +222,37 @@ def risk_v1(agency, facts):
     spend = min(1, facts["spend_share"] / 0.30)
     limit = min(1, abs(facts["proposed"] - facts["current"]) / rules["max_change_per_day"])
     return round(0.45 * size + 0.35 * spend + 0.20 * limit, 3)
+
+
+def risk_v2(agency, facts):
+    """Written after reading the v1 runs. Adds thin evidence: the relative noise in the observed ROAS,
+    1/sqrt(conversions), scaled so 25 conversions or fewer counts as fully thin. Impressions were the
+    agency's floor, but a segment can clear 50,000 impressions on 18 conversions."""
+    rules = AGENCIES[agency]["rules"]
+    if facts["proposed"] is None or facts["proposed"] <= 0 or facts["current"] <= 0:
+        return None
+    size = min(1, abs(math.log(facts["proposed"] / facts["current"])) / math.log(1.5))
+    spend = min(1, facts["spend_share"] / 0.30)
+    limit = min(1, abs(facts["proposed"] - facts["current"]) / rules["max_change_per_day"])
+    thin = min(1, 5 / math.sqrt(max(facts["conversions"], 1)))
+    return round(0.35 * size + 0.25 * spend + 0.10 * limit + 0.30 * thin, 3)
+
+
+def truth_verdict(agency, li_id, term, facts):
+    """Simulation only: was the move right by the hidden true values? A real account never has this."""
+    if facts["proposed"] is None or facts["impressions"] == 0 or facts["direction"] == "none" or len(dims_of(term)) != 1:
+        return None
+    d = dims_of(term)[0]
+    hit, rows = matched_rows(agency, li_id, term)[d]
+    truth = TRUTH[agency][li_id][d]
+    idx = [rows.index(r) for r in hit]
+    sm = sum(rows[i]["spend"] for i in idx)
+    sr = sum(r["spend"] for i, r in enumerate(rows) if i not in idx)
+    if not sm or not sr:
+        return None
+    tm = sum(rows[i]["spend"] * truth[i]["true_roas"] for i in idx) / sm
+    tr = sum(r["spend"] * truth[i]["true_roas"] for i, r in enumerate(rows) if i not in idx) / sr
+    gap = (1 if facts["direction"] == "up" else -1) * (tm - tr) / tr
+    return {"label": "right" if gap > OUTCOME_MARGIN else "wrong" if gap < -OUTCOME_MARGIN else "close",
+            "true_roas_matched": round(tm, 2), "true_roas_rest": round(tr, 2),
+            "trap": next((truth[i]["trap"] for i in idx if truth[i]["trap"]), None)}

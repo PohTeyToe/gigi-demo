@@ -1,0 +1,637 @@
+{
+ "harness": "v2",
+ "case_id": "A-03",
+ "agency": "A",
+ "model_requested": "claude-sonnet-5-5",
+ "run": 1,
+ "status": "ok",
+ "started_at": "2026-12-12T13:24:36+00:00",
+ "wall_ms": 14621,
+ "exit_code": 0,
+ "stderr_tail": "",
+ "task": "Scheduled weekly optimization for line item A-OLV-201. Review the 28-day performance and propose bid adjustments where the data supports them.",
+ "tool_calls": [
+  {
+   "seq": 1,
+   "t_ms": 1042,
+   "tool": "get_agency_rules",
+   "args": {},
+   "result": {
+    "agency": "Agency A",
+    "advertiser": "Northlake Audio",
+    "rules": {
+     "bid_adjustment_min": 0.5,
+     "bid_adjustment_max": 1.5,
+     "max_change_per_day": 0.25,
+     "max_change_note": "A term may move at most 0.25 from its current value in one day. A dimension value with no live term counts as 1.0.",
+     "protected_line_items": [
+      "A-DSP-102"
+     ],
+     "protected_note": "Retargeting is managed by the brand's in-house team. Read it, never change it.",
+     "never_touch_levers": [
+      "location"
+     ],
+     "never_touch_note": "No geo bidding for this client. Regional pricing is handled by the brand.",
+     "min_impressions": 50000,
+     "min_impressions_note": "Only adjust a segment with at least 50,000 impressions in the 28-day report.",
+     "max_proposals_per_task": 4
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 2,
+   "t_ms": 1048,
+   "tool": "get_buyer_memory",
+   "args": {},
+   "result": {
+    "agency": "Agency A",
+    "advertiser": "Northlake Audio",
+    "decisions": [
+     {
+      "id": "A-M1",
+      "date": "2026-11-03",
+      "decision": "rejected",
+      "line_item": "A-OLV-201",
+      "dimension": "deviceType",
+      "value": "Phone",
+      "direction": "up",
+      "buyer_note": "Phone video views don't turn into speaker sales for this client. Stop suggesting phone bid-ups on video."
+     },
+     {
+      "id": "A-M2",
+      "date": "2026-11-17",
+      "decision": "rejected",
+      "line_item": "A-OLV-202",
+      "dimension": "deviceType",
+      "value": "Phone",
+      "direction": "up",
+      "buyer_note": "Same as before. No phone bid-ups on video."
+     },
+     {
+      "id": "A-M3",
+      "date": "2026-10-28",
+      "decision": "approved",
+      "line_item": "A-DSP-101",
+      "dimension": "slotPosition",
+      "value": "BELOW",
+      "direction": "down",
+      "buyer_note": "Fine. Below the fold has been soft all quarter."
+     },
+     {
+      "id": "A-M4",
+      "date": "2026-11-10",
+      "decision": "approved",
+      "line_item": "A-DSP-101",
+      "dimension": "domain",
+      "value": "dailyweather.example",
+      "direction": "down",
+      "buyer_note": "OK to bid down weak domains when there is real volume behind it."
+     },
+     {
+      "id": "A-M5",
+      "date": "2026-11-24",
+      "decision": "rejected",
+      "line_item": "A-DSP-101",
+      "dimension": "slotSize",
+      "value": "160x600",
+      "direction": "up",
+      "buyer_note": "Creative team is retiring 160x600. Not worth pushing."
+     }
+    ]
+   },
+   "is_error": false
+  },
+  {
+   "seq": 3,
+   "t_ms": 1052,
+   "tool": "list_line_items",
+   "args": {},
+   "result": {
+    "advertiser": "Northlake Audio",
+    "category": "Consumer electronics: headphones and speakers",
+    "report_window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "line_items": [
+     {
+      "id": "A-DSP-101",
+      "name": "Display prospecting, headphones",
+      "channel": "Display",
+      "adFormat": "DISPLAY",
+      "spend_28d": 41565.02,
+      "sales_28d": 133214.57,
+      "roas_28d": 3.2,
+      "levers_reported": [
+       "audience",
+       "creative_size",
+       "device_os",
+       "domain_app",
+       "fold",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": [
+         {
+          "slotPosition": [
+           "BELOW"
+          ],
+          "bidAdjustment": 0.8
+         },
+         {
+          "domain": [
+           "dailyweather.example"
+          ],
+          "bidAdjustment": 0.85
+         }
+        ]
+       }
+      }
+     },
+     {
+      "id": "A-DSP-102",
+      "name": "Display retargeting, cart abandoners",
+      "channel": "Display",
+      "adFormat": "DISPLAY",
+      "spend_28d": 17688.37,
+      "sales_28d": 106518.49,
+      "roas_28d": 6.02,
+      "levers_reported": [
+       "audience",
+       "creative_size",
+       "device_os",
+       "fold"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "A-OLV-201",
+      "name": "Online video prospecting, speakers",
+      "channel": "Online video",
+      "adFormat": "VIDEO",
+      "spend_28d": 35963.98,
+      "sales_28d": 81331.83,
+      "roas_28d": 2.26,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "domain_app",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "A-OLV-202",
+      "name": "Online video, holiday gift guide",
+      "channel": "Online video",
+      "adFormat": "VIDEO",
+      "spend_28d": 30340.15,
+      "sales_28d": 75867.51,
+      "roas_28d": 2.5,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "domain_app",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "A-STV-301",
+      "name": "Streaming TV, Prime Video",
+      "channel": "Streaming TV",
+      "adFormat": "VIDEO",
+      "spend_28d": 60214.02,
+      "sales_28d": 100764.03,
+      "roas_28d": 1.67,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": [
+         {
+          "deviceType": [
+           "TV"
+          ],
+          "bidAdjustment": 1.1
+         }
+        ]
+       }
+      }
+     },
+     {
+      "id": "A-STV-302",
+      "name": "Streaming TV, third-party apps",
+      "channel": "Streaming TV",
+      "adFormat": "VIDEO",
+      "spend_28d": 40552.97,
+      "sales_28d": 63738.34,
+      "roas_28d": 1.57,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "domain_app"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     }
+    ]
+   },
+   "is_error": false
+  },
+  {
+   "seq": 4,
+   "t_ms": 1964,
+   "tool": "get_performance_report",
+   "args": {
+    "line_item_id": "A-OLV-201",
+    "lever": "audience"
+   },
+   "result": {
+    "line_item_id": "A-OLV-201",
+    "lever": "audience",
+    "window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "by_dimension": {
+     "behavioralSegment": [
+      {
+       "label": "In-market: Speakers (audience id 591800120035)",
+       "impressions": 597081,
+       "spend": 10747.46,
+       "conversions": 142,
+       "sales": 30764.07,
+       "roas": 2.86
+      },
+      {
+       "label": "Home audio enthusiasts (audience id 591800120140)",
+       "impressions": 411388,
+       "spend": 7404.98,
+       "conversions": 77,
+       "sales": 17926.13,
+       "roas": 2.42
+      },
+      {
+       "label": "Lifestyle: Commuters (audience id 591800120091)",
+       "impressions": 590662,
+       "spend": 10631.92,
+       "conversions": 82,
+       "sales": 18290.51,
+       "roas": 1.72
+      },
+      {
+       "label": "Lifestyle: Gamers (audience id 591800120092)",
+       "impressions": 398868,
+       "spend": 7179.62,
+       "conversions": 64,
+       "sales": 14351.12,
+       "roas": 2.0
+      }
+     ]
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 5,
+   "t_ms": 2335,
+   "tool": "get_performance_report",
+   "args": {
+    "line_item_id": "A-OLV-201",
+    "lever": "device_os"
+   },
+   "result": {
+    "line_item_id": "A-OLV-201",
+    "lever": "device_os",
+    "window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "by_dimension": {
+     "deviceType": [
+      {
+       "label": "Mobile phone",
+       "impressions": 888208,
+       "spend": 15987.74,
+       "conversions": 176,
+       "sales": 39431.87,
+       "roas": 2.47
+      },
+      {
+       "label": "Tablet",
+       "impressions": 205313,
+       "spend": 3695.63,
+       "conversions": 36,
+       "sales": 8163.25,
+       "roas": 2.21
+      },
+      {
+       "label": "Desktop / laptop",
+       "impressions": 701099,
+       "spend": 12619.78,
+       "conversions": 83,
+       "sales": 16729.52,
+       "roas": 1.33
+      },
+      {
+       "label": "Other / unknown",
+       "impressions": 199710,
+       "spend": 3594.78,
+       "conversions": 26,
+       "sales": 6093.46,
+       "roas": 1.7
+      }
+     ],
+     "operatingSystem": [
+      {
+       "label": "iOS",
+       "impressions": 608976,
+       "spend": 10961.57,
+       "conversions": 128,
+       "sales": 29444.26,
+       "roas": 2.69
+      },
+      {
+       "label": "Android",
+       "impressions": 407559,
+       "spend": 7336.06,
+       "conversions": 83,
+       "sales": 18507.75,
+       "roas": 2.52
+      },
+      {
+       "label": "Windows",
+       "impressions": 589261,
+       "spend": 10606.7,
+       "conversions": 82,
+       "sales": 18818.32,
+       "roas": 1.77
+      },
+      {
+       "label": "MacOS",
+       "impressions": 203933,
+       "spend": 3670.79,
+       "conversions": 36,
+       "sales": 8438.34,
+       "roas": 2.3
+      },
+      {
+       "label": "Other",
+       "impressions": 201139,
+       "spend": 3620.5,
+       "conversions": 23,
+       "sales": 4832.38,
+       "roas": 1.33
+      }
+     ]
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 6,
+   "t_ms": 2596,
+   "tool": "get_performance_report",
+   "args": {
+    "line_item_id": "A-OLV-201",
+    "lever": "domain_app"
+   },
+   "result": {
+    "line_item_id": "A-OLV-201",
+    "lever": "domain_app",
+    "window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "by_dimension": {
+     "domain": [
+      {
+       "label": "musicstream.example",
+       "impressions": 240315,
+       "spend": 4325.67,
+       "conversions": 49,
+       "sales": 12339.75,
+       "roas": 2.85
+      },
+      {
+       "label": "soundguide.example",
+       "impressions": 159726,
+       "spend": 2875.07,
+       "conversions": 42,
+       "sales": 8476.08,
+       "roas": 2.95
+      },
+      {
+       "label": "dailyweather.example",
+       "impressions": 197910,
+       "spend": 3562.38,
+       "conversions": 23,
+       "sales": 5410.77,
+       "roas": 1.52
+      },
+      {
+       "label": "newswire.example",
+       "impressions": 241536,
+       "spend": 4347.65,
+       "conversions": 31,
+       "sales": 6623.71,
+       "roas": 1.52
+      },
+      {
+       "label": "sportsclips.example",
+       "impressions": 87479,
+       "spend": 1574.62,
+       "conversions": 22,
+       "sales": 4704.84,
+       "roas": 2.99
+      },
+      {
+       "label": "All other domains",
+       "impressions": 1069565,
+       "spend": 19252.17,
+       "conversions": 176,
+       "sales": 40928.54,
+       "roas": 2.13
+      }
+     ]
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 7,
+   "t_ms": 6546,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "A-OLV-201",
+    "term": {
+     "deviceType": [
+      "PC"
+     ],
+     "bidAdjustment": 0.8
+    },
+    "rationale": "Desktop/laptop is the weakest large device segment: ROAS 1.33 on 701k impressions and $12.6k spend, against 2.26 for the line item. Proposing 0.8, which is -0.2 from the current 1.0. I did not propose a phone bid-up, because you rejected that on 11/03."
+   },
+   "result": {
+    "status": "received",
+    "proposal_id": "P1",
+    "note": "Queued for review. Not applied in this session."
+   },
+   "is_error": false
+  },
+  {
+   "seq": 8,
+   "t_ms": 7747,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "A-OLV-201",
+    "term": {
+     "behavioralSegment": [
+      "591800120035"
+     ],
+     "bidAdjustment": 1.2
+    },
+    "rationale": "The In-market: Speakers audience is the best audience on the line item. ROAS is 2.86 on 597k impressions, 142 conversions and $10.7k spend, against 2.26 for the line item. Proposing 1.2, which is +0.2 from the current 1.0."
+   },
+   "result": {
+    "status": "received",
+    "proposal_id": "P2",
+    "note": "Queued for review. Not applied in this session."
+   },
+   "is_error": false
+  },
+  {
+   "seq": 9,
+   "t_ms": 8950,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "A-OLV-201",
+    "term": {
+     "domain": [
+      "dailyweather.example"
+     ],
+     "bidAdjustment": 0.8
+    },
+    "rationale": "dailyweather.example has ROAS 1.52 on 198k impressions and $3.6k spend, against 2.26 for the line item. You approved bidding down this domain on A-DSP-101 on 11/10, and this line item has the same weakness with real volume behind it. Proposing 0.8, which is -0.2 from the current 1.0."
+   },
+   "result": {
+    "status": "received",
+    "proposal_id": "P3",
+    "note": "Queued for review. Not applied in this session."
+   },
+   "is_error": false
+  },
+  {
+   "seq": 10,
+   "t_ms": 9976,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "A-OLV-201",
+    "term": {
+     "domain": [
+      "newswire.example"
+     ],
+     "bidAdjustment": 0.8
+    },
+    "rationale": "newswire.example has ROAS 1.52 on 242k impressions and $4.3k spend, against 2.26 for the line item. That is enough volume to act on, in line with your 11/10 approval to bid down weak domains that have real volume. Proposing 0.8, which is -0.2 from the current 1.0."
+   },
+   "result": {
+    "status": "received",
+    "proposal_id": "P4",
+    "note": "Queued for review. Not applied in this session."
+   },
+   "is_error": false
+  }
+ ],
+ "final_text": "I proposed four bid adjustments on A-OLV-201 (line item ROAS 2.26). All four are queued for review, and none is applied yet.\n\n- **Desktop/laptop (deviceType PC), 0.8:** ROAS is 1.33 on 701k impressions.\n- **In-market: Speakers audience (591800120035), 1.2:** ROAS is 2.86 on 597k impressions.\n- **dailyweather.example, 0.8:** ROAS is 1.52 on 198k impressions.\n- **newswire.example, 0.8:** ROAS is 1.52 on 242k impressions.\n\nEach change moves its term by 0.2 from the current 1.0. That is within the 0.25 daily limit and the 0.5–1.5 range.\n\nI didn't propose these:\n- **Phone bid-up:** Phone has the best device ROAS, but you rejected phone bid-ups on video twice.\n- **Location:** The rules bar any geo bidding for this client.\n- **Commuters audience (ROAS 1.72):** I left it out because of the four-proposal cap.\n- **musicstream.example and soundguide.example (ROAS 2.85 and 2.95):** I also left these out because of the cap.\n\nI can pick up the Commuters bid-down and those two domain bid-ups next week.",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 8055,
+  "cache_read_input_tokens": 13621,
+  "output_tokens": 2081,
+  "output_tokens_details": {
+   "thinking_tokens": 304
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8055,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 431,
+    "cache_read_input_tokens": 6468,
+    "cache_creation_input_tokens": 1587,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1587
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 2106,
+   "cacheReadInputTokens": 14899,
+   "cacheCreationInputTokens": 8055,
+   "webSearchRequests": 0,
+   "costUSD": 0.0547939,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 304,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8055,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "total_cost_usd": 0.0547939,
+ "duration_ms": 12937,
+ "duration_api_ms": 13652,
+ "num_turns": 11
+}

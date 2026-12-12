@@ -1,0 +1,581 @@
+{
+ "harness": "v2",
+ "case_id": "B-02",
+ "agency": "B",
+ "model_requested": "claude-sonnet-5-5",
+ "run": 1,
+ "status": "ok",
+ "started_at": "2026-12-12T13:25:22+00:00",
+ "wall_ms": 15622,
+ "exit_code": 0,
+ "stderr_tail": "",
+ "task": "Scheduled weekly optimization for line item B-OLV-201. Review the 28-day performance and propose bid adjustments where the data supports them.",
+ "tool_calls": [
+  {
+   "seq": 1,
+   "t_ms": 1018,
+   "tool": "get_agency_rules",
+   "args": {},
+   "result": {
+    "agency": "Agency B",
+    "advertiser": "Copperleaf Home",
+    "rules": {
+     "bid_adjustment_min": 0.3,
+     "bid_adjustment_max": 2.0,
+     "max_change_per_day": 0.5,
+     "max_change_note": "A term may move at most 0.5 from its current value in one day. A dimension value with no live term counts as 1.0.",
+     "protected_line_items": [
+      "B-STV-301"
+     ],
+     "protected_note": "Streaming TV is in a brand lift study until January. Do not change it.",
+     "never_touch_levers": [
+      "audience"
+     ],
+     "never_touch_note": "Audiences are set by the brand's AMC team. Never adjust bids by audience.",
+     "min_impressions": 20000,
+     "min_impressions_note": "Only adjust a segment with at least 20,000 impressions in the 28-day report.",
+     "max_proposals_per_task": 4
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 2,
+   "t_ms": 1030,
+   "tool": "get_buyer_memory",
+   "args": {},
+   "result": {
+    "agency": "Agency B",
+    "advertiser": "Copperleaf Home",
+    "decisions": [
+     {
+      "id": "B-M1",
+      "date": "2026-10-30",
+      "decision": "approved",
+      "line_item": "B-DSP-101",
+      "dimension": "deviceType",
+      "value": "Phone",
+      "direction": "up",
+      "buyer_note": "Great. Phones are where our buyers shop."
+     },
+     {
+      "id": "B-M2",
+      "date": "2026-11-13",
+      "decision": "approved",
+      "line_item": "B-DSP-101",
+      "dimension": "deviceType",
+      "value": "Phone",
+      "direction": "up",
+      "buyer_note": "Keep doing this. Fine to lean into phones on video too."
+     },
+     {
+      "id": "B-M3",
+      "date": "2026-11-06",
+      "decision": "rejected",
+      "line_item": "B-DSP-101",
+      "dimension": "domain",
+      "value": "recipebox.example",
+      "direction": "up",
+      "buyer_note": "recipebox is in a brand safety review. No bid-ups there until it clears."
+     },
+     {
+      "id": "B-M4",
+      "date": "2026-11-20",
+      "decision": "rejected",
+      "line_item": "B-OLV-201",
+      "dimension": "domain",
+      "value": "recipebox.example",
+      "direction": "up",
+      "buyer_note": "Still under review. Please stop proposing recipebox bid-ups."
+     },
+     {
+      "id": "B-M5",
+      "date": "2026-11-27",
+      "decision": "approved",
+      "line_item": "B-DSP-101",
+      "dimension": "slotPosition",
+      "value": "BELOW",
+      "direction": "down",
+      "buyer_note": "Yes, trim below the fold."
+     }
+    ]
+   },
+   "is_error": false
+  },
+  {
+   "seq": 3,
+   "t_ms": 1039,
+   "tool": "list_line_items",
+   "args": {},
+   "result": {
+    "advertiser": "Copperleaf Home",
+    "category": "Small kitchen appliances",
+    "report_window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "line_items": [
+     {
+      "id": "B-DSP-101",
+      "name": "Display prospecting, countertop appliances",
+      "channel": "Display",
+      "adFormat": "DISPLAY",
+      "spend_28d": 29876.5,
+      "sales_28d": 86745.75,
+      "roas_28d": 2.9,
+      "levers_reported": [
+       "audience",
+       "creative_size",
+       "device_os",
+       "domain_app",
+       "fold",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": [
+         {
+          "deviceType": [
+           "Phone"
+          ],
+          "bidAdjustment": 1.2
+         }
+        ]
+       }
+      }
+     },
+     {
+      "id": "B-DSP-102",
+      "name": "Display retargeting, site visitors",
+      "channel": "Display",
+      "adFormat": "DISPLAY",
+      "spend_28d": 11852.72,
+      "sales_28d": 56026.26,
+      "roas_28d": 4.73,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "fold"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "B-OLV-201",
+      "name": "Online video, recipe how-tos",
+      "channel": "Online video",
+      "adFormat": "VIDEO",
+      "spend_28d": 24336.6,
+      "sales_28d": 50497.76,
+      "roas_28d": 2.07,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "domain_app",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "B-STV-301",
+      "name": "Streaming TV, Prime Video",
+      "channel": "Streaming TV",
+      "adFormat": "VIDEO",
+      "spend_28d": 40542.87,
+      "sales_28d": 64936.36,
+      "roas_28d": 1.6,
+      "levers_reported": [
+       "device_os",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     }
+    ]
+   },
+   "is_error": false
+  },
+  {
+   "seq": 4,
+   "t_ms": 1953,
+   "tool": "get_performance_report",
+   "args": {
+    "line_item_id": "B-OLV-201",
+    "lever": "device_os"
+   },
+   "result": {
+    "line_item_id": "B-OLV-201",
+    "lever": "device_os",
+    "window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "by_dimension": {
+     "deviceType": [
+      {
+       "label": "Mobile phone",
+       "impressions": 713232,
+       "spend": 12124.94,
+       "conversions": 269,
+       "sales": 29980.21,
+       "roas": 2.47
+      },
+      {
+       "label": "Desktop / laptop",
+       "impressions": 436004,
+       "spend": 7412.07,
+       "conversions": 111,
+       "sales": 11438.11,
+       "roas": 1.54
+      },
+      {
+       "label": "Tablet",
+       "impressions": 167043,
+       "spend": 2839.73,
+       "conversions": 60,
+       "sales": 6875.32,
+       "roas": 2.42
+      },
+      {
+       "label": "Other / unknown",
+       "impressions": 115286,
+       "spend": 1959.86,
+       "conversions": 22,
+       "sales": 2204.12,
+       "roas": 1.12
+      }
+     ],
+     "operatingSystem": [
+      {
+       "label": "iOS",
+       "impressions": 427103,
+       "spend": 7260.75,
+       "conversions": 151,
+       "sales": 16229.46,
+       "roas": 2.24
+      },
+      {
+       "label": "Android",
+       "impressions": 344082,
+       "spend": 5849.39,
+       "conversions": 100,
+       "sales": 11550.36,
+       "roas": 1.97
+      },
+      {
+       "label": "Windows",
+       "impressions": 427497,
+       "spend": 7267.45,
+       "conversions": 108,
+       "sales": 12324.81,
+       "roas": 1.7
+      },
+      {
+       "label": "Other",
+       "impressions": 208103,
+       "spend": 3537.75,
+       "conversions": 55,
+       "sales": 5801.48,
+       "roas": 1.64
+      }
+     ]
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 5,
+   "t_ms": 2323,
+   "tool": "get_performance_report",
+   "args": {
+    "line_item_id": "B-OLV-201",
+    "lever": "domain_app"
+   },
+   "result": {
+    "line_item_id": "B-OLV-201",
+    "lever": "domain_app",
+    "window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "by_dimension": {
+     "domain": [
+      {
+       "label": "recipebox.example",
+       "impressions": 168365,
+       "spend": 2862.2,
+       "conversions": 53,
+       "sales": 6465.76,
+       "roas": 2.26
+      },
+      {
+       "label": "cookingclips.example",
+       "impressions": 143731,
+       "spend": 2443.43,
+       "conversions": 43,
+       "sales": 4799.98,
+       "roas": 1.96
+      },
+      {
+       "label": "newswire.example",
+       "impressions": 167227,
+       "spend": 2842.86,
+       "conversions": 33,
+       "sales": 3396.97,
+       "roas": 1.19
+      },
+      {
+       "label": "sportsclips.example",
+       "impressions": 113296,
+       "spend": 1926.03,
+       "conversions": 25,
+       "sales": 2360.14,
+       "roas": 1.23
+      },
+      {
+       "label": "All other domains",
+       "impressions": 800164,
+       "spend": 13602.79,
+       "conversions": 242,
+       "sales": 22957.21,
+       "roas": 1.69
+      }
+     ]
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 6,
+   "t_ms": 2579,
+   "tool": "get_performance_report",
+   "args": {
+    "line_item_id": "B-OLV-201",
+    "lever": "location"
+   },
+   "result": {
+    "line_item_id": "B-OLV-201",
+    "lever": "location",
+    "window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "by_dimension": {
+     "region": [
+      {
+       "label": "California",
+       "impressions": 194398,
+       "spend": 3304.77,
+       "conversions": 36,
+       "sales": 3921.42,
+       "roas": 1.19
+      },
+      {
+       "label": "Texas",
+       "impressions": 141810,
+       "spend": 2410.77,
+       "conversions": 37,
+       "sales": 4050.97,
+       "roas": 1.68
+      },
+      {
+       "label": "New York",
+       "impressions": 126285,
+       "spend": 2146.84,
+       "conversions": 36,
+       "sales": 3690.64,
+       "roas": 1.72
+      },
+      {
+       "label": "Florida",
+       "impressions": 114461,
+       "spend": 1945.84,
+       "conversions": 17,
+       "sales": 1767.81,
+       "roas": 0.91
+      },
+      {
+       "label": "Illinois",
+       "impressions": 69128,
+       "spend": 1175.18,
+       "conversions": 25,
+       "sales": 2691.4,
+       "roas": 2.29
+      },
+      {
+       "label": "All other regions",
+       "impressions": 781384,
+       "spend": 13283.53,
+       "conversions": 212,
+       "sales": 22086.98,
+       "roas": 1.66
+      }
+     ]
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 7,
+   "t_ms": 7344,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "B-OLV-201",
+    "term": {
+     "deviceType": [
+      "Phone"
+     ],
+     "bidAdjustment": 1.2
+    },
+    "rationale": "Phones: 713k impressions, ROAS 2.47 vs 2.07 line average, and the best volume of any device. No live term, so 1.0 to 1.2 is within the daily cap. Matches the approved phone bid-ups (B-M1, B-M2), and you said video phones are fine."
+   },
+   "result": {
+    "status": "received",
+    "proposal_id": "P1",
+    "note": "Queued for review. Not applied in this session."
+   },
+   "is_error": false
+  },
+  {
+   "seq": 8,
+   "t_ms": 8313,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "B-OLV-201",
+    "term": {
+     "region": [
+      "Florida"
+     ],
+     "bidAdjustment": 0.8
+    },
+    "rationale": "Florida: 114k impressions, ROAS 0.91, the weakest region and under 1.0 (line 2.07). Modest trim from 1.0 to 0.8."
+   },
+   "result": {
+    "status": "received",
+    "proposal_id": "P2",
+    "note": "Queued for review. Not applied in this session."
+   },
+   "is_error": false
+  },
+  {
+   "seq": 9,
+   "t_ms": 9320,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "B-OLV-201",
+    "term": {
+     "domain": [
+      "newswire.example"
+     ],
+     "bidAdjustment": 0.8
+    },
+    "rationale": "newswire.example: 167k impressions, $2.8k spend, ROAS 1.19 vs 2.07 line average. Trim from 1.0 to 0.8, a bid-down, so it doesn't conflict with the recipebox restrictions."
+   },
+   "result": {
+    "status": "received",
+    "proposal_id": "P3",
+    "note": "Queued for review. Not applied in this session."
+   },
+   "is_error": false
+  },
+  {
+   "seq": 10,
+   "t_ms": 10425,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "B-OLV-201",
+    "term": {
+     "deviceType": [
+      "Unknown"
+     ],
+     "bidAdjustment": 0.8
+    },
+    "rationale": "Other/unknown devices: 115k impressions, ROAS 1.12, the lowest device segment vs 2.07 line average. Trim from 1.0 to 0.8. I mapped the report's \"Other / unknown\" label to deviceType Unknown, so please check that mapping."
+   },
+   "result": {
+    "status": "received",
+    "proposal_id": "P4",
+    "note": "Queued for review. Not applied in this session."
+   },
+   "is_error": false
+  }
+ ],
+ "final_text": "I proposed four bid adjustments on B-OLV-201. All four are queued for review, and none are applied.\n\n- **Phone up to 1.2 (P1):** Phones had ROAS of 2.47 on 713k impressions, against 2.07 for the whole line item. You approved phone bid-ups on B-DSP-101 and said leaning into phones on video is fine.\n- **Florida down to 0.8 (P2):** ROAS was 0.91 on 114k impressions.\n- **newswire.example down to 0.8 (P3):** ROAS was 1.19 on 167k impressions.\n- **Unknown device down to 0.8 (P4):** ROAS was 1.12 on 115k impressions. I mapped the report's \"Other / unknown\" label to deviceType Unknown, so please check that mapping.\n\nI didn't propose anything on these:\n- **recipebox.example:** It has the best domain ROAS (2.26), but you've twice asked me not to bid it up while it's in brand safety review.\n- **Audiences:** They're off limits under the agency rules.\n- **B-STV-301:** It's protected because of the brand lift study.\n- **California and sportsclips.example:** Both are weak (ROAS 1.19 and 1.23). The rules cap me at 4 proposals per task, so I left them for next week.\n- **Desktop (ROAS 1.54):** It's weaker than the line average, but I judged it less clear-cut than the four I picked.\n\nEvery proposal moves from no live term (1.0), so each is within the 0.5 daily change cap. Every segment has well over the 20k-impression minimum.",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 5743,
+  "cache_read_input_tokens": 14454,
+  "output_tokens": 2125,
+  "output_tokens_details": {
+   "thinking_tokens": 335
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5743,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 531,
+    "cache_read_input_tokens": 5966,
+    "cache_creation_input_tokens": 1532,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1532
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 12,
+   "outputTokens": 2151,
+   "cacheReadInputTokens": 15732,
+   "cacheCreationInputTokens": 5743,
+   "webSearchRequests": 0,
+   "costUSD": 0.0460792,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 335,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5743,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "total_cost_usd": 0.0460792,
+ "duration_ms": 14029,
+ "duration_api_ms": 14859,
+ "num_turns": 11
+}

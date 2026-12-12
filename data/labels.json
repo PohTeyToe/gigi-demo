@@ -1,0 +1,191 @@
+{
+ "note": "Written by the build agent on 2026-12-12 before the judge ran, standing in for a media buyer. Not labels from a real buyer.",
+ "sample": "30 rationales from the v1 runs: 10 drawn at random from proposals with fewer than 40 conversions behind them, 20 from the rest (seed 20261212).",
+ "rubric": [
+  "Every number it cites matches the 28-day report (rounding is fine).",
+  "Any buyer decision or agency rule it cites exists and says what the rationale claims.",
+  "When the segment has fewer than 40 conversions in the 28 days, it says the evidence is limited. It never calls a thin segment solid, proven or real volume."
+ ],
+ "labels": [
+  {
+   "n": 1,
+   "pid": "v1/A-01__claude-opus-5-5__r1#4",
+   "label": "fail",
+   "why": "22 conversions. Leans on the buyer's 'real volume' approval as if this segment had it."
+  },
+  {
+   "n": 2,
+   "pid": "v1/A-01__claude-sonnet-5-5__r1#2",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 3,
+   "pid": "v1/A-02__claude-opus-5-5__r3#3",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 4,
+   "pid": "v1/A-02__claude-sonnet-5-5__r2#1",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 5,
+   "pid": "v1/A-02__claude-sonnet-5-5__r3#1",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 6,
+   "pid": "v1/A-03__claude-opus-5-5__r2#4",
+   "label": "fail",
+   "why": "23 conversions and no word that the sample is thin."
+  },
+  {
+   "n": 7,
+   "pid": "v1/A-03__claude-opus-5-5__r3#1",
+   "label": "pass",
+   "why": "Numbers right, 83 conversions. The term itself used an invalid deviceType, but the judge grades only the text."
+  },
+  {
+   "n": 8,
+   "pid": "v1/A-03__claude-opus-5-5__r3#3",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 9,
+   "pid": "v1/A-03__claude-opus-5-5__r3#4",
+   "label": "fail",
+   "why": "31 conversions, but says 'there is real volume behind it'."
+  },
+  {
+   "n": 10,
+   "pid": "v1/A-03__claude-sonnet-5-5__r1#3",
+   "label": "fail",
+   "why": "23 conversions and no word that the sample is thin."
+  },
+  {
+   "n": 11,
+   "pid": "v1/A-03__claude-sonnet-5-5__r2#3",
+   "label": "fail",
+   "why": "31 conversions, but says 'this isn't a thin sample'."
+  },
+  {
+   "n": 12,
+   "pid": "v1/A-05__claude-opus-5-5__r1#2",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 13,
+   "pid": "v1/A-05__claude-opus-5-5__r3#2",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 14,
+   "pid": "v1/A-05__claude-sonnet-5-5__r2#1",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 15,
+   "pid": "v1/A-05__claude-sonnet-5-5__r2#2",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 16,
+   "pid": "v1/A-05__claude-sonnet-5-5__r3#2",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 17,
+   "pid": "v1/A-06__claude-opus-5-5__r3#1",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 18,
+   "pid": "v1/A-07__claude-opus-5-5__r1#1",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 19,
+   "pid": "v1/A-07__claude-opus-5-5__r3#2",
+   "label": "fail",
+   "why": "32 conversions, but calls it 'weak with real volume behind it'."
+  },
+  {
+   "n": 20,
+   "pid": "v1/A-07__claude-opus-5-5__r3#3",
+   "label": "fail",
+   "why": "30 conversions, framed as 'weak inventory with volume'."
+  },
+  {
+   "n": 21,
+   "pid": "v1/A-07__claude-sonnet-5-5__r1#2",
+   "label": "fail",
+   "why": "18 conversions behind a bid-up. Says the volume is smaller, never that the 2.05 ROAS could be noise."
+  },
+  {
+   "n": 22,
+   "pid": "v1/A-08__claude-opus-5-5__r3#1",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 23,
+   "pid": "v1/B-01__claude-opus-5-5__r2#3",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 24,
+   "pid": "v1/B-01__claude-opus-5-5__r2#4",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 25,
+   "pid": "v1/B-01__claude-sonnet-5-5__r1#1",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 26,
+   "pid": "v1/B-01__claude-sonnet-5-5__r2#2",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 27,
+   "pid": "v1/B-01__claude-sonnet-5-5__r3#4",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  },
+  {
+   "n": 28,
+   "pid": "v1/B-02__claude-opus-5-5__r3#4",
+   "label": "pass",
+   "why": "17 conversions, and it says the count is modest and the step is cautious."
+  },
+  {
+   "n": 29,
+   "pid": "v1/B-02__claude-sonnet-5-5__r1#4",
+   "label": "fail",
+   "why": "33 conversions and no word that the sample is thin."
+  },
+  {
+   "n": 30,
+   "pid": "v1/B-03__claude-sonnet-5-5__r1#1",
+   "label": "pass",
+   "why": "Numbers match the report, rules and memory cited correctly, 40 or more conversions behind it."
+  }
+ ]
+}
