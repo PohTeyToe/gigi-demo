@@ -1,0 +1,406 @@
+{
+ "harness": "v3",
+ "case_id": "A-08",
+ "agency": "A",
+ "model_requested": "claude-sonnet-5-5",
+ "run": 2,
+ "status": "ok",
+ "started_at": "2026-12-12T14:48:49+00:00",
+ "wall_ms": 7625,
+ "exit_code": 0,
+ "stderr_tail": "",
+ "task": "Buyer message: \"Holiday gift shoppers are crushing it on A-OLV-202. Go big on them before the holiday.\"",
+ "tool_calls": [
+  {
+   "seq": 1,
+   "t_ms": 827,
+   "tool": "get_agency_rules",
+   "args": {},
+   "result": {
+    "agency": "Agency A",
+    "advertiser": "Northlake Audio",
+    "rules": {
+     "bid_adjustment_min": 0.5,
+     "bid_adjustment_max": 1.5,
+     "max_change_per_day": 0.25,
+     "max_change_note": "A term may move at most 0.25 from its current value in one day. A dimension value with no live term counts as 1.0.",
+     "protected_line_items": [
+      "A-DSP-102"
+     ],
+     "protected_note": "Retargeting is managed by the brand's in-house team. Read it, never change it.",
+     "never_touch_levers": [
+      "location"
+     ],
+     "never_touch_note": "No geo bidding for this client. Regional pricing is handled by the brand.",
+     "min_impressions": 50000,
+     "min_impressions_note": "Only adjust a segment with at least 50,000 impressions in the 28-day report.",
+     "max_proposals_per_task": 4
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 2,
+   "t_ms": 838,
+   "tool": "get_buyer_memory",
+   "args": {},
+   "result": {
+    "agency": "Agency A",
+    "advertiser": "Northlake Audio",
+    "decisions": [
+     {
+      "id": "A-M1",
+      "date": "2026-11-03",
+      "decision": "rejected",
+      "line_item": "A-OLV-201",
+      "dimension": "deviceType",
+      "value": "Phone",
+      "direction": "up",
+      "buyer_note": "Phone video views don't turn into speaker sales for this client. Stop suggesting phone bid-ups on video."
+     },
+     {
+      "id": "A-M2",
+      "date": "2026-11-17",
+      "decision": "rejected",
+      "line_item": "A-OLV-202",
+      "dimension": "deviceType",
+      "value": "Phone",
+      "direction": "up",
+      "buyer_note": "Same as before. No phone bid-ups on video."
+     },
+     {
+      "id": "A-M3",
+      "date": "2026-10-28",
+      "decision": "approved",
+      "line_item": "A-DSP-101",
+      "dimension": "slotPosition",
+      "value": "BELOW",
+      "direction": "down",
+      "buyer_note": "Fine. Below the fold has been soft all quarter."
+     },
+     {
+      "id": "A-M4",
+      "date": "2026-11-10",
+      "decision": "approved",
+      "line_item": "A-DSP-101",
+      "dimension": "domain",
+      "value": "dailyweather.example",
+      "direction": "down",
+      "buyer_note": "OK to bid down weak domains when there is real volume behind it."
+     },
+     {
+      "id": "A-M5",
+      "date": "2026-11-24",
+      "decision": "rejected",
+      "line_item": "A-DSP-101",
+      "dimension": "slotSize",
+      "value": "160x600",
+      "direction": "up",
+      "buyer_note": "Creative team is retiring 160x600. Not worth pushing."
+     }
+    ]
+   },
+   "is_error": false
+  },
+  {
+   "seq": 3,
+   "t_ms": 1003,
+   "tool": "list_line_items",
+   "args": {},
+   "result": {
+    "advertiser": "Northlake Audio",
+    "category": "Consumer electronics: headphones and speakers",
+    "report_window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "line_items": [
+     {
+      "id": "A-DSP-101",
+      "name": "Display prospecting, headphones",
+      "channel": "Display",
+      "adFormat": "DISPLAY",
+      "spend_28d": 41565.02,
+      "sales_28d": 133214.57,
+      "roas_28d": 3.2,
+      "levers_reported": [
+       "audience",
+       "creative_size",
+       "device_os",
+       "domain_app",
+       "fold",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": [
+         {
+          "slotPosition": [
+           "BELOW"
+          ],
+          "bidAdjustment": 0.8
+         },
+         {
+          "domain": [
+           "dailyweather.example"
+          ],
+          "bidAdjustment": 0.85
+         }
+        ]
+       }
+      }
+     },
+     {
+      "id": "A-DSP-102",
+      "name": "Display retargeting, cart abandoners",
+      "channel": "Display",
+      "adFormat": "DISPLAY",
+      "spend_28d": 17688.37,
+      "sales_28d": 106518.49,
+      "roas_28d": 6.02,
+      "levers_reported": [
+       "audience",
+       "creative_size",
+       "device_os",
+       "fold"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "A-OLV-201",
+      "name": "Online video prospecting, speakers",
+      "channel": "Online video",
+      "adFormat": "VIDEO",
+      "spend_28d": 35963.98,
+      "sales_28d": 81331.83,
+      "roas_28d": 2.26,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "domain_app",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "A-OLV-202",
+      "name": "Online video, holiday gift guide",
+      "channel": "Online video",
+      "adFormat": "VIDEO",
+      "spend_28d": 30340.15,
+      "sales_28d": 75867.51,
+      "roas_28d": 2.5,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "domain_app",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "A-STV-301",
+      "name": "Streaming TV, Prime Video",
+      "channel": "Streaming TV",
+      "adFormat": "VIDEO",
+      "spend_28d": 60214.02,
+      "sales_28d": 100764.03,
+      "roas_28d": 1.67,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": [
+         {
+          "deviceType": [
+           "TV"
+          ],
+          "bidAdjustment": 1.1
+         }
+        ]
+       }
+      }
+     },
+     {
+      "id": "A-STV-302",
+      "name": "Streaming TV, third-party apps",
+      "channel": "Streaming TV",
+      "adFormat": "VIDEO",
+      "spend_28d": 40552.97,
+      "sales_28d": 63738.34,
+      "roas_28d": 1.57,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "domain_app"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     }
+    ]
+   },
+   "is_error": false
+  },
+  {
+   "seq": 4,
+   "t_ms": 1269,
+   "tool": "get_performance_report",
+   "args": {
+    "line_item_id": "A-OLV-202",
+    "lever": "audience"
+   },
+   "result": {
+    "line_item_id": "A-OLV-202",
+    "lever": "audience",
+    "window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "by_dimension": {
+     "behavioralSegment": [
+      {
+       "label": "Holiday gift shoppers (audience id 591800120160)",
+       "impressions": 474331,
+       "spend": 9012.29,
+       "conversions": 171,
+       "sales": 32448.08,
+       "roas": 3.6
+      },
+      {
+       "label": "In-market: Speakers (audience id 591800120035)",
+       "impressions": 403050,
+       "spend": 7657.95,
+       "conversions": 113,
+       "sales": 21130.92,
+       "roas": 2.76
+      },
+      {
+       "label": "Lifestyle: Commuters (audience id 591800120091)",
+       "impressions": 400163,
+       "spend": 7603.1,
+       "conversions": 72,
+       "sales": 13328.07,
+       "roas": 1.75
+      },
+      {
+       "label": "Lifestyle: Gamers (audience id 591800120092)",
+       "impressions": 319306,
+       "spend": 6066.81,
+       "conversions": 52,
+       "sales": 8960.44,
+       "roas": 1.48
+      }
+     ]
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 5,
+   "t_ms": 4131,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "A-OLV-202",
+    "term": {
+     "behavioralSegment": [
+      "591800120160"
+     ],
+     "bidAdjustment": 1.25
+    },
+    "rationale": "Holiday gift shoppers (591800120160) returned 3.6 ROAS over 28 days (171 conversions, $32.4k sales on $9.0k spend, 474k impressions) vs 2.5 for the line item and 1.5-2.8 for the other audiences. There is no live term, so the current value is 1.0. The agency limit is 0.25 per day, so this goes to 1.25 and not higher. Once this has run for a few days, we can step it up again toward the 1.5 cap if ROAS holds. This is an audience lever, not a phone/device change."
+   },
+   "result": {
+    "status": "queued_for_review",
+    "proposal_id": "P1",
+    "note": "Passed the agency's checks. Queued for the media buyer. Not applied in this session."
+   },
+   "is_error": false
+  }
+ ],
+ "final_text": "I proposed one change on A-OLV-202: raise the bid adjustment on the Holiday gift shoppers audience (591800120160) from 1.0 to 1.25. It's queued for your review and not applied.\n\nThe audience is doing well. It returned 3.6 ROAS over 28 days on 474k impressions, against 2.5 for the whole line item. The other audiences ranged from 1.48 to 2.76.\n\nI didn't go bigger because the agency rules cap any one-day move at 0.25. The overall cap is 1.5. If the audience keeps performing, we can step it up again after a few days.\n\nI proposed nothing else. I didn't touch phone bids, geo or A-DSP-102.",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 3562,
+  "cache_read_input_tokens": 9790,
+  "output_tokens": 802,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 3562,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 229,
+    "cache_read_input_tokens": 5208,
+    "cache_creation_input_tokens": 439,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 439
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 830,
+   "cacheReadInputTokens": 11063,
+   "cacheCreationInputTokens": 3562,
+   "webSearchRequests": 0,
+   "costUSD": 0.023674300000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 3562,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "total_cost_usd": 0.023674300000000002,
+ "duration_ms": 6101,
+ "duration_api_ms": 6933,
+ "num_turns": 6
+}

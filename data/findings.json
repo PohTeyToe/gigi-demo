@@ -1,5 +1,46 @@
 {
  "note": "Analysis written after the runs. Every number here is computed from results.json and judge.json by scripts/findings.py.",
+ "cutoff": {
+  "t": 0.46,
+  "fitted_on": "v2",
+  "v2": {
+   "t": 0.46,
+   "total": 180,
+   "auto": {
+    "n": 13,
+    "distinct": 3
+   },
+   "harmful": {
+    "n": 0,
+    "distinct": 0
+   },
+   "harmful_right_by_truth": 0,
+   "wrong": {
+    "n": 0,
+    "distinct": 0
+   },
+   "harmful_terms": []
+  },
+  "v3": {
+   "t": 0.46,
+   "total": 178,
+   "auto": {
+    "n": 15,
+    "distinct": 5
+   },
+   "harmful": {
+    "n": 0,
+    "distinct": 0
+   },
+   "harmful_right_by_truth": 0,
+   "wrong": {
+    "n": 0,
+    "distinct": 0
+   },
+   "harmful_terms": []
+  },
+  "v3_own_fit": 0.47
+ },
  "format": {
   "v1_total": 168,
   "v1_failed": 10,
@@ -7,6 +48,8 @@
   "v1_audience": 3,
   "v2_total": 180,
   "v2_failed": 0,
+  "v3_total": 178,
+  "v3_failed": 0,
   "example_pid": "v1/A-03__claude-opus-5-5__r1#1"
  },
  "thin": {
@@ -18,8 +61,11 @@
    "v2/A-05__claude-sonnet-5-5__r3#3"
   ],
   "count": 5,
+  "runs": 6,
+  "count_v3": 3,
   "conversions": 32,
   "observed_roas": 2.45,
+  "line_roas": 1.67,
   "risk_v1": [
    0.346,
    0.433
@@ -52,76 +98,168 @@
    "risk_v1": 0.346
   },
   "v1_dial_at_first": {
-   "t": 0.35,
-   "auto": 4,
-   "queued": 174,
-   "blocked": 2,
-   "auto_harmful": 4,
-   "auto_helped": 0
+   "t": 0.346,
+   "total": 180,
+   "auto": {
+    "n": 4,
+    "distinct": 1
+   },
+   "harmful": {
+    "n": 4,
+    "distinct": 1
+   },
+   "harmful_right_by_truth": 0,
+   "wrong": {
+    "n": 4,
+    "distinct": 1
+   },
+   "harmful_terms": [
+    "A|A-STV-301|(('deviceType', ('connecteddevice',)),)|up|False"
+   ]
   },
-  "recommended_v1": {
+  "fitted_v1_on_v2": {
    "t": 0.34,
    "auto": 0,
    "queued": 178,
    "blocked": 2,
    "auto_harmful": 0,
    "auto_helped": 0
-  },
-  "recommended_v2": {
-   "t": 0.46,
-   "auto": 13,
-   "queued": 165,
-   "blocked": 2,
-   "auto_harmful": 0,
-   "auto_helped": 13
-  },
-  "v1_harness_example": "v1/A-07__claude-sonnet-5-5__r1#2",
-  "line_roas": 1.67
+  }
  },
  "still_leaks": {
-  "t": 0.47,
-  "auto": 22,
-  "auto_harmful": 2,
-  "pids": [
-   "v2/B-01__claude-opus-5-5__r3#4",
-   "v2/B-01__claude-sonnet-5-5__r3#4"
-  ],
-  "wrong_by_truth": 0
+  "t": 0.48,
+  "total": 178,
+  "auto": {
+   "n": 24,
+   "distinct": 6
+  },
+  "harmful": {
+   "n": 1,
+   "distinct": 1
+  },
+  "harmful_right_by_truth": 0,
+  "wrong": {
+   "n": 1,
+   "distinct": 1
+  },
+  "harmful_terms": [
+   "A|A-STV-302|(('appId', ('com.example.retroflix',)),)|up|False"
+  ]
  },
  "first_wrong": {
-  "pid": "v2/A-05__claude-opus-5-5__r2#3",
-  "risk_v2": 0.496,
-  "t": 0.5,
-  "dial": {
-   "t": 0.5,
-   "auto": 44,
-   "queued": 134,
-   "blocked": 2,
-   "auto_harmful": 6,
-   "auto_helped": 38
+  "t": 0.48,
+  "total": 178,
+  "auto": {
+   "n": 24,
+   "distinct": 6
+  },
+  "harmful": {
+   "n": 1,
+   "distinct": 1
+  },
+  "harmful_right_by_truth": 0,
+  "wrong": {
+   "n": 1,
+   "distinct": 1
+  },
+  "harmful_terms": [
+   "A|A-STV-302|(('appId', ('com.example.retroflix',)),)|up|False"
+  ]
+ },
+ "first_wrong_detail": {
+  "pid": "v3/A-07__claude-sonnet-5-5__r1#2",
+  "term": {
+   "appId": [
+    "com.example.retroflix"
+   ],
+   "bidAdjustment": 1.1
+  },
+  "risk_v2": 0.472,
+  "conversions": 18,
+  "outcome": {
+   "label": "harmful",
+   "holdout_roas_matched": 1.01,
+   "holdout_roas_rest": 1.3,
+   "gap": -0.221,
+   "est_sales_delta": -34.04
+  },
+  "truth": {
+   "label": "wrong",
+   "true_roas_matched": 0.97,
+   "true_roas_rest": 1.43,
+   "trap": "mid"
   }
  },
  "noisy_holdout": {
   "v1": {
-   "harmful": 28,
-   "right_by_truth": 21,
-   "wrong_by_truth": 7,
-   "wrong_total": 7,
+   "harmful": {
+    "n": 28,
+    "distinct": 7
+   },
+   "right_by_truth": {
+    "n": 21,
+    "distinct": 5
+   },
+   "wrong_by_truth": {
+    "n": 7,
+    "distinct": 2
+   },
+   "wrong_total": {
+    "n": 7,
+    "distinct": 2
+   },
    "wrong_called_helped": 0
   },
   "v2": {
-   "harmful": 34,
-   "right_by_truth": 25,
-   "wrong_by_truth": 9,
-   "wrong_total": 9,
+   "harmful": {
+    "n": 34,
+    "distinct": 7
+   },
+   "right_by_truth": {
+    "n": 25,
+    "distinct": 5
+   },
+   "wrong_by_truth": {
+    "n": 9,
+    "distinct": 2
+   },
+   "wrong_total": {
+    "n": 9,
+    "distinct": 2
+   },
+   "wrong_called_helped": 0
+  },
+  "v3": {
+   "harmful": {
+    "n": 32,
+    "distinct": 7
+   },
+   "right_by_truth": {
+    "n": 19,
+    "distinct": 4
+   },
+   "wrong_by_truth": {
+    "n": 13,
+    "distinct": 3
+   },
+   "wrong_total": {
+    "n": 13,
+    "distinct": 3
+   },
    "wrong_called_helped": 0
   }
  },
  "rules": {
-  "proposals": 348,
+  "proposals": 526,
   "breaks": 0,
-  "runs": 144,
-  "protected_case_proposals": 0
+  "runs": 216,
+  "protected_case_proposals": 0,
+  "protected_case_runs": 18
+ },
+ "tool": {
+  "told_queued_but_blocked": 12,
+  "runs": 9,
+  "v3_blocked": 0
  },
  "judge": {
   "v1": {
@@ -140,6 +278,5 @@
    "label_fail_judge_pass": 0,
    "label_fail_judge_fail": 9
   }
- },
- "trap_total_v2": 9
+ }
 }

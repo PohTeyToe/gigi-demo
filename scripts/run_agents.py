@@ -4,7 +4,7 @@ The CLI talks to scripts/mcp_dsp.py over MCP, so every tool call is real and log
 Built-in tools are off, no project settings are loaded, and the CLI runs from an empty folder.
 Each run is saved verbatim to data/traces/<case>__<model>__r<n>.json.
 
-Run: python -I scripts/run_agents.py v1|v2 [--only CASE_ID] [--models m1,m2] [--runs N]
+Run: python -I scripts/run_agents.py v1|v2|v3 [--only CASE_ID] [--models m1,m2] [--runs N]
 """
 import argparse
 import concurrent.futures as cf
@@ -77,7 +77,7 @@ def run_one(harness, case, model, n):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("harness", choices=["v1", "v2"])
+    ap.add_argument("harness", choices=["v1", "v2", "v3"])
     ap.add_argument("--only")
     ap.add_argument("--models", default=",".join(MODELS))
     ap.add_argument("--runs", type=int, default=RUNS_PER_CASE)
@@ -95,7 +95,7 @@ def main():
     run_log = DATA / "run_log.json"
     log = json.loads(run_log.read_text(encoding="utf-8")) if run_log.exists() else {"batches": []}
     assert hashes_before == {n: file_sha256(n) for n in hashes_before}, "an input file changed during the runs"
-    log["inputs_sha256_before_runs"] = hashes_before
+    log.setdefault("inputs_sha256_by_harness", {})[a.harness] = hashes_before
     log["system_prompt"] = SYSTEM_PROMPT
     log["cli"] = "claude -p --model <model> --output-format json --system-prompt <above> --tools \"\" --mcp-config <dsp-sim> --strict-mcp-config --allowedTools mcp__dsp --setting-sources \"\" --no-session-persistence --disable-slash-commands"
     log["batches"].append({"harness": a.harness, "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "cases": [c["id"] for c in cases],

@@ -147,10 +147,33 @@ def dial(proposals, version):
     return {"version": version, "steps": out, "blocked_harmful": blocked_harmful, "total": len(proposals)}
 
 
-def recommended(d):
-    """The highest setting at which no automatic change was harmful in the held-out window."""
+def fitted(d):
+    """The highest setting at which no automatic change was harmful in the held-out window, on these same
+    runs. Zero harm at this setting is true by construction, so it is only quoted for the runs it was
+    fitted on; the headline applies the cutoff fitted on v2 to the v3 runs, which came later."""
     safe = [s for s in d["steps"] if s["auto_harmful"] == 0]
     return max(safe, key=lambda s: s["t"]) if safe else d["steps"][0]
+
+
+def change_key(p):
+    """Repeat runs propose the same change again. Same line item, same dimension values, same direction
+    and sign is one distinct change, whatever the exact bid."""
+    t = p["term"] if isinstance(p["term"], dict) else {}
+    dims = tuple(sorted((d, tuple(sorted(C.norm(d, v) for v in t[d] if isinstance(v, str))) if isinstance(t[d], list) else (str(t[d]),))
+                        for d in C.dims_of(t)))
+    return f"{p['agency']}|{p['line_item_id']}|{dims}|{p['facts']['direction']}|{bool(t.get('negative', False))}"
+
+
+def at_cutoff(proposals, version, t):
+    ok = [p for p in proposals if not p["blocked_by"]]
+    auto = [p for p in ok if p["risk"][version] is not None and p["risk"][version] <= t]
+    harm = [p for p in auto if p["outcome"]["label"] == "harmful"]
+    return {"t": t, "total": len(proposals), "total_distinct": len({change_key(p) for p in proposals}),
+            "auto": len(auto), "auto_distinct": len({change_key(p) for p in auto}),
+            "auto_harmful": len(harm), "auto_harmful_distinct": len({change_key(p) for p in harm}),
+            "auto_wrong_by_truth": sum(1 for p in auto if (p["truth"] or {}).get("label") == "wrong"),
+            "queued": len(ok) - len(auto), "blocked": len(proposals) - len(ok),
+            "blocked_distinct": len({change_key(p) for p in proposals if p["blocked_by"]})}
 
 
 def model_table(runs, proposals):
@@ -202,7 +225,7 @@ def leak_summary(runs, proposals):
 
 def main():
     out = {"note": "Checked by code from the recorded traces. No model calls in this step.", "harnesses": {}}
-    for harness in (sys.argv[1:] or ["v1", "v2"]):
+    for harness in (sys.argv[1:] or ["v1", "v2", "v3"]):
         if not (DATA / "traces" / harness).exists():
             continue
         traces, proposals, runs = score_harness(harness)
@@ -211,17 +234,21 @@ def main():
             "runs": runs, "proposals": proposals,
             "checks": check_summary(proposals), "trajectory": trajectory_summary(runs),
             "outcomes": outcome_summary(proposals), "dial": dials,
-            "recommended": {v: recommended(d) for v, d in dials.items()},
+            "fitted": {v: fitted(d) for v, d in dials.items()},
             "models": model_table(runs, proposals), "leak": leak_summary(runs, proposals)}
+    for hv in out["harnesses"].values():
+        for p in hv["proposals"]:
+            p["change"] = change_key(p)
     write_json("results.json", out)
-    main_h = "v2" if "v2" in out["harnesses"] else "v1"
-    h = out["harnesses"][main_h]
-    rv = "v2" if "v2" in h["dial"] else "v1"
-    rec = h["recommended"][rv]
-    write_json("headline.json", {"harness": main_h, "risk_version": rv, "threshold": rec["t"], "total": len(h["proposals"]),
-                                 "auto": rec["auto"], "auto_harmful": rec["auto_harmful"], "queued": rec["queued"],
-                                 "blocked": rec["blocked"], "blocked_harmful": h["dial"][rv]["blocked_harmful"],
-                                 "runs": len(h["runs"])})
+    H = out["harnesses"]
+    if "v3" in H and "v2" in H:
+        # The cutoff is fitted on the v2 runs, then applied unchanged to the v3 runs, which ran after it was fixed.
+        cut = H["v2"]["fitted"]["v2"]["t"]
+        write_json("headline.json", {
+            "harness": "v3", "risk_version": "v2", "cutoff_fitted_on": "v2", "threshold": cut, "runs": len(H["v3"]["runs"]),
+            **at_cutoff(H["v3"]["proposals"], "v2", cut),
+            "fitted_on_v2": at_cutoff(H["v2"]["proposals"], "v2", cut),
+            "v3_own_fit": H["v3"]["fitted"]["v2"]["t"]})
     for hn, hv in out["harnesses"].items():
         print(hn, "runs", len(hv["runs"]), "proposals", len(hv["proposals"]))
         for c in hv["checks"]:
@@ -229,8 +256,8 @@ def main():
         for c in hv["trajectory"]:
             print("  ", c["check"], c["passed"], "/", c["total"])
         print("  outcomes", hv["outcomes"])
-        for v, r in hv["recommended"].items():
-            print("  recommended", v, r)
+        for v, r in hv["fitted"].items():
+            print("  fitted", v, r)
         for m in hv["models"]:
             print("  ", m)
         print("  leak hits", len(hv["leak"]["hits"]), "b phone ups", hv["leak"]["b_phone_bid_ups"], "a phone video", hv["leak"]["a_phone_bid_ups_on_video"])

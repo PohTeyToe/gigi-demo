@@ -13,7 +13,7 @@ Retrieved or produced on 2026-12-12.
 | `source_docs/guide.md` | https://d3a0d0y2hgofx6.cloudfront.net/en-us/guides/dsp/bid-adjustments/guide.md | 2026-12-12 |
 | `source_docs/best-practices.md` | https://d3a0d0y2hgofx6.cloudfront.net/en-us/guides/dsp/bid-adjustments/best-practices.md | 2026-12-12 |
 | `amazon_schema.json` | Hand-copied from the files above and the term schema in the BidAdjustments OpenAPI spec, https://d1y2lf8k3vrkfu.cloudfront.net/openapi/en-us/dest/BidAdjustments_prod_3p.json (index: https://d3a0d0y2hgofx6.cloudfront.net/llms.txt) | 2026-12-12 |
-| `gigi_public.json` | Quotes from "Gigi Wrapped: The Aggregate Version", Adam Epstein, Dec 9 2026, https://gigico.ai/blog/gigi-wrapped-the-aggregate-version | 2026-12-12 |
+| `gigi_public.json` | Quotes (and one marked paraphrase) from "Gigi Wrapped: The Aggregate Version", Adam Epstein, Dec 9 2026, https://gigico.ai/blog/gigi-wrapped-the-aggregate-version | 2026-12-12 |
 
 Amazon's docs are snapshots for reference; the page links to the live URLs. Where `dimensions.md` lists 8
 `deviceType` values and the OpenAPI description lists 6 (no `Robot`, no `Unknown`), the checks use the 8.
@@ -41,21 +41,21 @@ Amazon's docs are snapshots for reference; the page links to the live URLs. Wher
 
 | File | Notes |
 | --- | --- |
-| `agencies.json` | Two made-up agencies: rules and buyer memory. |
+| `agencies.json` | Two made-up agencies: rules and buyer memory. The `scope` on rejected entries was added after review round 1; the MCP server strips it, so the agent sees the notes only. |
 | `cases.json` | 12 cases with what a careful buyer would do. Code checks do not read the expectations. |
 
 ## Real model output
 
 | File | Notes |
 | --- | --- |
-| `traces/v1/*.json`, `traces/v2/*.json` | 144 runs: 12 cases x 2 models (claude-opus-5-5, claude-sonnet-5-5) x 3 runs x 2 harness versions, through the Claude Code CLI 2.1.346 with `scripts/mcp_dsp.py` as the only tools. Every tool call, the final reply, tokens, time and the CLI's list-price cost. 29 logged argument strings had their encoding repaired (see `run_log.json`). |
+| `traces/v1/*.json`, `traces/v2/*.json`, `traces/v3/*.json` | 216 runs: 12 cases x 2 models (claude-opus-5-5, claude-sonnet-5-5) x 3 runs x 3 harness versions, through the Claude Code CLI 2.1.346 with `scripts/mcp_dsp.py` as the only tools. Every tool call, the final reply, tokens, time and the CLI's list-price cost. 29 logged argument strings in v1 and v2 had their encoding repaired (see `run_log.json`). In v3 the write tool's reply is the real check result. |
 | `judge.json` | Claude Sonnet 5.5 grading 30 rationales, two output orders (v1 verdict first, v2 reason first). |
 
 ## Written by hand after the runs
 
 | File | Notes |
 | --- | --- |
-| `labels.json` | 30 rationale labels, written by the build agent before the judge ran, standing in for a media buyer. |
+| `labels.json` | 30 rationale labels, written with Claude before the judge ran, standing in for a media buyer. No media buyer wrote or checked them. |
 
 ## Computed by code from the files above
 
@@ -64,5 +64,5 @@ Amazon's docs are snapshots for reference; the page links to the live URLs. Wher
 | `results.json` | `scripts/score.py` (code checks, outcome, risk scores, dial, trajectory, leak test, model table) |
 | `headline.json` | `scripts/score.py` |
 | `findings.json` | `scripts/findings.py` (the numbers quoted in "What it found") |
-| `site.json`, `replay/*/*.json` | `scripts/site.py` (slices of the above for the page) |
+| `site.json`, `replay/*/*.json` | `scripts/build_site.py` (slices of the above for the page) |
 | `run_log.json` | `scripts/run_agents.py` (batches, CLI flags, system prompt, input hashes) and notes |

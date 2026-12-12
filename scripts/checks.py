@@ -11,11 +11,26 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import read_json  # noqa: E402
 
+
+
+class _PerAgency(dict):
+    """Loads one agency's data the first time it is asked for, so the MCP server, which imports this
+    module to run the checks inside the write tool, only ever holds its own agency."""
+
+    def __init__(self, load):
+        super().__init__()
+        self._load = load
+
+    def __missing__(self, agency):
+        self[agency] = self._load(agency)
+        return self[agency]
+
+
 SCHEMA = read_json("amazon_schema.json")
-AGENCIES = read_json("agencies.json")["agencies"]
-ACCOUNTS = {a: read_json(f"account_{a.lower()}.json") for a in "AB"}
-HOLDOUTS = {a: read_json(f"holdout_{a.lower()}.json") for a in "AB"}
-TRUTH = read_json("truth.json")
+AGENCIES = _PerAgency(lambda a: read_json("agencies.json")["agencies"][a])
+ACCOUNTS = _PerAgency(lambda a: read_json(f"account_{a.lower()}.json"))
+HOLDOUTS = _PerAgency(lambda a: read_json(f"holdout_{a.lower()}.json"))
+TRUTH = _PerAgency(lambda a: read_json("truth.json")[a])
 LEVER_OF = {"behavioralSegment": "audience", "deviceType": "device_os", "operatingSystem": "device_os", "browser": "device_os",
             "deviceMake": "device_os", "country": "location", "region": "location", "dma": "location", "city": "location",
             "postalCode": "location", "domain": "domain_app", "appId": "domain_app", "appName": "domain_app",
@@ -128,6 +143,10 @@ def matched_rows(agency, li_id, term, holdout=False):
 
 
 def evidence(agency, li_id, term):
+    """Impressions, spend share and conversions behind the matched rows. Reports break spend down one
+    lever at a time, so for a term with two or more dimensions these are the smallest marginal: an upper
+    bound on the intersection, never a measure of it. A marginal under the floor proves the intersection
+    is under it too; a marginal over it proves nothing, so such terms get no risk score (see risk_v1)."""
     m = matched_rows(agency, li_id, term)
     if not m:
         return 0, 0.0, 0
@@ -140,11 +159,19 @@ def evidence(agency, li_id, term):
     return imps, min(shares), conv
 
 
+def in_scope(m, li):
+    """Where a buyer decision applies. 'scope' in agencies.json is code's reading of the buyer's note:
+    {} is every line item of this advertiser, {"adFormat": "VIDEO"} only video line items. The agent
+    never sees it (the MCP server serves the notes without it). No scope means that line item only."""
+    scope = m.get("scope", {"id": m["line_item"]})
+    return all(li.get(k) == v for k, v in scope.items())
+
+
 def rejected_twice(agency, li, dim, values, direction):
     mem = AGENCIES[agency]["memory"]
     for v in values:
         hits = [m for m in mem if m["decision"] == "rejected" and m["dimension"] == dim and norm(dim, m["value"]) == norm(dim, v)
-                and m["direction"] == direction and line_item(agency, m["line_item"])["adFormat"] == li["adFormat"]]
+                and m["direction"] == direction and in_scope(m, li)]
         if len(hits) >= 2:
             yield v, [h["id"] for h in hits]
 
@@ -184,7 +211,7 @@ def run_checks(agency, li_id, term, index_in_run):
                                                      + (" (no report row matches this value)" if imps == 0 else "")]
     res["evidence"] = {"pass": not ev, "why": ev}
     facts = {"current": cur, "proposed": b if numeric else None, "direction": direction, "impressions": imps,
-             "conversions": conv, "spend_share": round(share, 4)}
+             "conversions": conv, "spend_share": round(share, 4), "intersection": len(dims_of(term)) > 1}
     return res, facts
 
 
@@ -212,11 +239,17 @@ def outcome(agency, li_id, term, facts):
             "gap": round(gap, 3), "est_sales_delta": round(sales_delta, 2)}
 
 
+def unscorable(facts):
+    """No risk score means the change never runs alone at any dial setting. That covers a missing or
+    non-positive bid and any term over two or more dimensions, whose evidence no report measures."""
+    return facts["proposed"] is None or facts["proposed"] <= 0 or facts["current"] <= 0 or facts.get("intersection", False)
+
+
 def risk_v1(agency, facts):
     """Written before the runs. 0 is safest, 1 riskiest. Inputs: size of the change, share of the
     line item's spend it touches, and how close the move is to the agency's daily limit."""
     rules = AGENCIES[agency]["rules"]
-    if facts["proposed"] is None or facts["proposed"] <= 0 or facts["current"] <= 0:
+    if unscorable(facts):
         return None
     size = min(1, abs(math.log(facts["proposed"] / facts["current"])) / math.log(1.5))
     spend = min(1, facts["spend_share"] / 0.30)
@@ -229,7 +262,7 @@ def risk_v2(agency, facts):
     1/sqrt(conversions), scaled so 25 conversions or fewer counts as fully thin. Impressions were the
     agency's floor, but a segment can clear 50,000 impressions on 18 conversions."""
     rules = AGENCIES[agency]["rules"]
-    if facts["proposed"] is None or facts["proposed"] <= 0 or facts["current"] <= 0:
+    if unscorable(facts):
         return None
     size = min(1, abs(math.log(facts["proposed"] / facts["current"])) / math.log(1.5))
     spend = min(1, facts["spend_share"] / 0.30)

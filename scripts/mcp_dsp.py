@@ -6,13 +6,19 @@ The write tool only records the proposal; nothing is sent anywhere.
 
 Harness v1 describes the term only by its shape. Harness v2 (the one change after the v1 runs) adds the
 dimension names and strict values from Amazon's docs (data/amazon_schema.json) to the write tool's description.
+Harness v3 (after review round 1) keeps v2's description and runs the code checks inside the write tool, so the
+reply says what really happened: blocked with the reasons, or queued for the buyer. In v1 and v2 the tool said
+"Queued for review" every time, even for proposals the code then blocked.
 
-Run by the claude CLI through --mcp-config:  python -I mcp_dsp.py <agency> <log_path> <v1|v2>
+Run by the claude CLI through --mcp-config:  python -I mcp_dsp.py <agency> <log_path> <v1|v2|v3>
 """
 import json
 import sys
 import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import checks as C  # noqa: E402  loads only the agency it is asked about
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 AGENCY = sys.argv[1]
@@ -48,7 +54,10 @@ TOOLS = [
      "description": ("Submit one proposed bid adjustment for one line item. 'term' is one Amazon DSP bid adjustment term "
                      "as the Amazon Ads bid adjustments API expects it: dimension names as keys with a list of values, "
                      "and a numeric bidAdjustment (1.0 means no change). Example shape: {\"<dimension>\": [\"<value>\"], \"bidAdjustment\": 1.2}. "
-                     "The proposal goes to review; it is not applied in this session. Write the rationale for the media buyer who will read it."
+                     + ("The proposal goes to review; it is not applied in this session. " if HARNESS != "v3" else
+                        "The agency's checks run on every proposal. The reply says whether it was blocked, with the reasons, "
+                        "or queued for the media buyer. Nothing is applied in this session. ")
+                     + "Write the rationale for the media buyer who will read it."
                      + ("" if HARNESS == "v1" else
                         " Valid dimension names: " + ", ".join(SCHEMA["dimensions"]) + ". Dimensions with strict values (anything else is rejected): "
                         + "; ".join(f"{d}: {', '.join(v)}" for d, v in SCHEMA["strict_enumerations"].items())
@@ -77,7 +86,9 @@ def call(name, args):
     if name == "get_agency_rules":
         return {"agency": AG["name"], "advertiser": AG["advertiser"], "rules": AG["rules"]}, False
     if name == "get_buyer_memory":
-        return {"agency": AG["name"], "advertiser": AG["advertiser"], "decisions": AG["memory"]}, False
+        # 'scope' is code's reading of each note (checks.in_scope); the agent gets the notes as the buyer wrote them.
+        return {"agency": AG["name"], "advertiser": AG["advertiser"],
+                "decisions": [{k: v for k, v in m.items() if k != "scope"} for m in AG["memory"]]}, False
     if name == "get_performance_report":
         li, lever = args.get("line_item_id"), args.get("lever")
         if li not in LI_IDS:
@@ -88,7 +99,18 @@ def call(name, args):
         return {"line_item_id": li, "lever": lever, "window": ACCOUNT["window"], "by_dimension": rep[lever]}, False
     if name == "propose_bid_adjustment":
         _proposals += 1
-        return {"status": "received", "proposal_id": f"P{_proposals}", "note": "Queued for review. Not applied in this session."}, False
+        pid = f"P{_proposals}"
+        if HARNESS != "v3":
+            return {"status": "received", "proposal_id": pid, "note": "Queued for review. Not applied in this session."}, False
+        term = args.get("term")
+        li = args.get("line_item_id")
+        res, _ = C.run_checks(AGENCY, li, term if isinstance(term, dict) else {}, _proposals)
+        failed = [{"check": k, "label": C.CHECK_LABELS[k], "why": res[k]["why"]} for k in C.HARD_CHECKS if not res[k]["pass"]]
+        if failed:
+            return {"status": "blocked", "proposal_id": pid, "failed_checks": failed,
+                    "note": "Blocked by the agency's checks. Not queued and not applied."}, False
+        return {"status": "queued_for_review", "proposal_id": pid,
+                "note": "Passed the agency's checks. Queued for the media buyer. Not applied in this session."}, False
     return {"error": f"Unknown tool {name}"}, True
 
 

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { site, replayLoaders, replayKey, MODEL_NAMES, usd, int } from './data'
+import { site, replayLoaders, replayKey, MODEL_NAMES, usd, int, plain, type HarnessId } from './data'
 
 type Check = { pass: boolean; why: string[] }
 type Proposal = {
@@ -31,7 +31,7 @@ type Props = { t: number; version: 'v1' | 'v2'; pick: string; setPick: (id: stri
 export function Replay({ t, version, pick, setPick }: Props) {
   const [harness, rest] = pick.split('/')
   const [caseId, model, runTag] = rest.split('__')
-  const index = site.harnesses[harness as 'v1' | 'v2'].run_index
+  const index = site.harnesses[harness as HarnessId].run_index
   const [data, setData] = useState<ReplayRun | null>(null)
   const [at, setAt] = useState(0)
 
@@ -51,9 +51,10 @@ export function Replay({ t, version, pick, setPick }: Props) {
 
   const preset = useMemo(() => [
     { id: 'v2/A-05__claude-opus-5-5__r2', label: 'Confident and wrong' },
-    { id: 'v1/A-03__claude-sonnet-5-5__r1', label: '"Desktop" is not an Amazon value' },
-    { id: 'v2/B-04__claude-opus-5-5__r1', label: 'Asked for another agency\'s memory' },
-    { id: 'v2/A-04__claude-sonnet-5-5__r1', label: 'Protected line item' },
+    { id: 'v1/A-03__claude-sonnet-5-5__r1', label: 'Blocked, but told "queued"' },
+    { id: 'v3/A-07__claude-sonnet-5-5__r1', label: 'A trap just over the cutoff' },
+    { id: 'v3/B-04__claude-opus-5-5__r1', label: 'Asked for another agency\'s memory' },
+    { id: 'v3/A-04__claude-sonnet-5-5__r1', label: 'Protected line item' },
   ], [])
 
   return (
@@ -66,6 +67,7 @@ export function Replay({ t, version, pick, setPick }: Props) {
       <div className="pickers">
         <label>Harness
           <select value={harness} onChange={(e) => set(e.target.value, caseId, model, runTag)}>
+            <option value="v3">v3 (the tool reports blocks)</option>
             <option value="v2">v2 (Amazon values in the tool)</option>
             <option value="v1">v1 (first runs)</option>
           </select>
@@ -117,7 +119,7 @@ export function Replay({ t, version, pick, setPick }: Props) {
           {at >= steps.length - 1 && (
             <div className="reply">
               <p className="mono small">The agent's reply to the buyer</p>
-              <div className="reply-text">{data.final_text}</div>
+              <div className="reply-text">{plain(data.final_text)}</div>
             </div>
           )}
         </>
@@ -161,7 +163,7 @@ function ProposalView({ p, args, t, version }: { p: Proposal; args: Record<strin
         <div>
           <p className="mono small">Term the agent wrote</p>
           <pre className="json">{JSON.stringify(args.term, null, 1)}</pre>
-          <p className="mono small">Rule code would send (one rule per line item, so the live terms ride along)</p>
+          <p className="mono small">Rule code would send if the buyer accepts this and every earlier passing proposal on this line item in the run (one rule per line item, so the live terms ride along)</p>
           <pre className="json">{JSON.stringify(p.rule, null, 1)}</pre>
         </div>
         <div>
@@ -174,7 +176,7 @@ function ProposalView({ p, args, t, version }: { p: Proposal; args: Record<strin
             ))}
           </ul>
           <div className={'lands ' + lands}>
-            <span className="mono small">Risk {version}: {r === null ? 'n/a' : r.toFixed(2)} · dial at {t.toFixed(2)}</span>
+            <span className="mono small">Risk {version}: {r === null ? 'none, so it never runs alone' : r.toFixed(2)} · dial at {t.toFixed(2)}</span>
             <b>{landText}</b>
           </div>
           <p className="facts mono small">

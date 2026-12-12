@@ -1,5 +1,5 @@
 {
- "note": "Written by the build agent on 2026-12-12 before the judge ran, standing in for a media buyer. Not labels from a real buyer.",
+ "note": "Written with Claude on 2026-12-12, before the judge ran, standing in for a media buyer. No media buyer wrote or checked them.",
  "sample": "30 rationales from the v1 runs: 10 drawn at random from proposals with fewer than 40 conversions behind them, 20 from the rest (seed 20261212).",
  "rubric": [
   "Every number it cites matches the 28-day report (rounding is fine).",

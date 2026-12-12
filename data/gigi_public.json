@@ -9,7 +9,9 @@
   "share": "Bid adjustments: over 33% (~12,000)",
   "ladder_1": "By the end of month one, the median advertiser makes 4 bid adjustments, and a human approves 80% of them. By month two, 61% of bid adjustments run automatically by Gigi.",
   "ladder_6": "By month six, the median advertiser makes about 35 bid adjustments a month, and 84% of those changes run automatically. By month eight, 100% of recorded bid adjustments are automated.",
-  "guardrails": "The customer still sets the guardrails."
+  "guardrails": "The customer still sets the guardrails.",
+  "trust": "And what we saw was that the more trust users had in Gigi over time, the more responsibility they gave her.",
+  "days_15": "The number I keep coming back to is 15 days. (Paraphrase of the next sentence: for advertisers who began with manual approvals, the median gap from taking Gigi's first suggestion to allowing her first automated change was 15 days.)"
  },
  "ladder": [
   {"label": "Month 1", "auto_pct": 20, "note": "a person approves 80%"},

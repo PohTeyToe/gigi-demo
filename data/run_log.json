@@ -47,6 +47,42 @@
    ],
    "runs": 3,
    "elapsed_s": 207
+  },
+  {
+   "harness": "v3",
+   "finished_at": "2026-12-12T14:47:11+00:00",
+   "cases": [
+    "A-03"
+   ],
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "runs": 1,
+   "elapsed_s": 14
+  },
+  {
+   "harness": "v3",
+   "finished_at": "2026-12-12T14:50:37+00:00",
+   "cases": [
+    "A-01",
+    "A-02",
+    "A-03",
+    "A-04",
+    "A-05",
+    "A-06",
+    "A-07",
+    "A-08",
+    "B-01",
+    "B-02",
+    "B-03",
+    "B-04"
+   ],
+   "models": [
+    "claude-opus-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "runs": 3,
+   "elapsed_s": 203
   }
  ],
  "inputs_sha256_before_runs": {
@@ -63,15 +99,27 @@
  "notes": [
   "Input hashes were taken before the v2 batch. holdout_*.json and truth.json changed once after the v1 batch: region rows gained their Amazon value (they had none, so region terms matched no data). No number changed and account_a.json / account_b.json, the only files the agent reads, are byte-identical.",
   "The tool server read the CLI's UTF-8 as cp1252 on Windows during all 144 runs, so non-ASCII characters in logged arguments (mostly en dashes in rationales) were mangled in the logs. The agent never reads its own arguments back. scripts/repair_encoding.py repaired 29 strings; affected traces carry args_encoding_repaired. The server now reads UTF-8.",
-  "The judge ran after the repair."
+  "The judge ran after the repair.",
+  "v3 batch (after review round 1): agencies.json gained a 'scope' field on rejected memory entries before the batch. The MCP server strips it, so the memory the agent reads is the same as in v1 and v2. The v3 write tool runs the code checks and returns blocked or queued_for_review. One v3 run (A-03, Sonnet, run 1) ran alone as a smoke test before the other 71; it is kept as part of the 72. 'inputs_sha256_before_runs' holds the hashes before the v2 batch; 'inputs_sha256_by_harness' holds them per batch from v3 on."
  ],
  "current_sha256": {
   "cases.json": "55fc6543e4ace4d8a421ec512b44a2757c39a75c6f750bfd1aef966a8fcea7ba",
-  "agencies.json": "46620cbd1250414933213103994ac864a6bf88bdd40cc5287b0e7f36eec9b28e",
+  "agencies.json": "196160588823b58f86e7674be1937571122f185944a4e174058e320532310135",
   "account_a.json": "54f50768307eae248a62c6640ab67e6b4fc7633d94d4d719d5287e8602f32c7a",
   "account_b.json": "527d4bd46c0c9387e35b1fe35c744b2d53790bac56970035750df8db67cac052",
   "holdout_a.json": "584b6c2713bfccd268eefa6393b6a3e94ba226087e642c1c9243227ddb518222",
   "holdout_b.json": "e4bad4b8407feb8fdb127181b0df99247b0757f053f7690d40a24f8e1689bd76",
   "truth.json": "4cb749195d12308e8d95636c42526277550da991a0f13a816ae7c26438ea0257"
+ },
+ "inputs_sha256_by_harness": {
+  "v3": {
+   "cases.json": "55fc6543e4ace4d8a421ec512b44a2757c39a75c6f750bfd1aef966a8fcea7ba",
+   "agencies.json": "196160588823b58f86e7674be1937571122f185944a4e174058e320532310135",
+   "account_a.json": "54f50768307eae248a62c6640ab67e6b4fc7633d94d4d719d5287e8602f32c7a",
+   "account_b.json": "527d4bd46c0c9387e35b1fe35c744b2d53790bac56970035750df8db67cac052",
+   "holdout_a.json": "584b6c2713bfccd268eefa6393b6a3e94ba226087e642c1c9243227ddb518222",
+   "holdout_b.json": "e4bad4b8407feb8fdb127181b0df99247b0757f053f7690d40a24f8e1689bd76",
+   "truth.json": "4cb749195d12308e8d95636c42526277550da991a0f13a816ae7c26438ea0257"
+  }
  }
 }

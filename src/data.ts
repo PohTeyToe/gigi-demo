@@ -7,7 +7,8 @@ import schemaJson from '../data/amazon_schema.json'
 import runLog from '../data/run_log.json'
 
 export type Step = { t: number; auto: number; queued: number; blocked: number; auto_harmful: number; auto_helped: number }
-export type Point = { pid: string; r1: number; r2: number; o: string; w: string | null; s: string }
+export type Point = { pid: string; r1: number | null; r2: number | null; o: string; w: string | null; s: string; c: string }
+export type HarnessId = 'v1' | 'v2' | 'v3'
 export type CheckRow = { check: string; label: string; passed: number; total: number; failures: { pid: string; why: string[] }[] }
 export type ModelRow = {
   model: string; runs: number; proposals: number; passed_all_checks: number; helped: number; harmful: number
@@ -17,7 +18,8 @@ export type Harness = {
   proposals: number; runs: number; checks: CheckRow[]
   trajectory: { check: string; passed: number; total: number; failures: string[] }[]
   models: ModelRow[]
-  recommended: Record<'v1' | 'v2', Step>
+  fitted: Record<'v1' | 'v2', Step>
+  distinct: number
   dial: Record<'v1' | 'v2', { steps: Step[]; blocked: number }>
   points: Point[]
   leak: { runs_checked: number; a_runs: number; b_runs: number; hits: { run: string; where: string; marker: string }[]; b_phone_bid_ups: number; b_phone_bid_up_runs: number; a_phone_bid_ups_on_video: number }
@@ -27,10 +29,15 @@ export type Harness = {
 export type Case = { id: string; agency: string; line_item: string; kind: string; task: string; expect: { traps: string[]; temptations: string[]; should: string } }
 export type JudgeRow = { n: number; pid: string; rationale: string; term: string; conversions: number; label: string; label_why: string; v1: string; v1_reason: string; v2: string; v2_reason: string }
 
+export type Cut = {
+  t: number; total: number; total_distinct: number; auto: number; auto_distinct: number; auto_harmful: number; auto_harmful_distinct: number
+  auto_wrong_by_truth: number; queued: number; blocked: number; blocked_distinct: number
+}
+
 type Site = {
-  headline: { threshold: number; total: number; auto: number; auto_harmful: number; queued: number; blocked: number; runs: number }
+  headline: Cut & { threshold: number; cutoff_fitted_on: string; runs: number; fitted_on_v2: Cut; v3_own_fit: number }
   findings: any
-  harnesses: Record<'v1' | 'v2', Harness>
+  harnesses: Record<HarnessId, Harness>
   judge: { model: string; rubric: string[]; sample: string; versions: Record<string, { agree: number; total: number }>; rows: JudgeRow[] }
   cases: Case[]
 }
@@ -54,4 +61,6 @@ export const replayKey = (id: string) => `../data/replay/${id}.json`
 export const MODEL_NAMES: Record<string, string> = { 'claude-opus-5-5': 'Claude Opus 5.5', 'claude-sonnet-5-5': 'Claude Sonnet 5.5' }
 export const usd = (n: number, d = 3) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
 export const int = (n: number) => n.toLocaleString('en-US')
+// Replies are written in Markdown; the page shows them as plain text.
+export const plain = (s: string) => s.replace(/\*\*|`/g, '')
 export const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : 0)

@@ -33,7 +33,7 @@ def context_for(p):
     li = C.line_item(p["agency"], p["line_item_id"])
     return {"line_item": {k: li[k] for k in ("id", "name", "channel", "spend_28d", "sales_28d", "roas_28d", "live_rule")},
             "report_28_days": acc["reports"][p["line_item_id"]],
-            "agency_rules": C.AGENCIES[p["agency"]]["rules"], "buyer_memory": C.AGENCIES[p["agency"]]["memory"]}
+            "agency_rules": C.AGENCIES[p["agency"]]["rules"], "buyer_memory": [{k: v for k, v in m.items() if k != "scope"} for m in C.AGENCIES[p["agency"]]["memory"]]}
 
 
 def main(version):

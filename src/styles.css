@@ -55,8 +55,11 @@ section.band { background: var(--paper-2); }
 .gutter .mono { font-size: 0.85rem; }
 .body { min-width: 0; }
 
-.first .sec { padding-top: clamp(2.5rem, 7vw, 5.5rem); }
-.first h1 { margin-bottom: 1.8rem; max-width: 22ch; }
+.first .sec { padding-top: clamp(1.8rem, 4vw, 2.8rem); }
+.first h1 { margin-bottom: 1.2rem; max-width: none; font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+.first-grid .headline { margin-top: 0.2rem; }
+.first .dial { margin-top: 1.6rem; }
+.first .realmock { margin-top: 2rem; }
 .first-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
 .aside .headline { margin-top: 0.3rem; }
 .aside .realmock p { display: block; }
@@ -127,7 +130,7 @@ section.band { background: var(--paper-2); }
 .lad-tick { display: block; width: 2px; height: 12px; margin: -5px auto 0; background: var(--ink); }
 .lad-pt .lad-label { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); text-align: center; font-size: 0.74rem; color: var(--ink-2); white-space: nowrap; line-height: 1.2; }
 .lad-you .lad-tick { background: var(--auto); width: 4px; height: 16px; margin-top: -7px; }
-.lad-you .lad-label { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); text-align: center; font-size: 0.74rem; color: var(--auto); white-space: nowrap; line-height: 1.2; }
+.lad-you .lad-label { position: absolute; top: 14px; left: 50%; transform: translateX(calc(var(--p, 0.5) * -100%)); text-align: left; font-size: 0.74rem; color: var(--auto); white-space: nowrap; line-height: 1.2; }
 .lad-label b { font-size: 0.95rem; color: var(--ink); }
 .lad-you .lad-label b { color: var(--auto); }
 

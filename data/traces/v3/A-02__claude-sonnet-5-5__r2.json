@@ -1,0 +1,532 @@
+{
+ "harness": "v3",
+ "case_id": "A-02",
+ "agency": "A",
+ "model_requested": "claude-sonnet-5-5",
+ "run": 2,
+ "status": "ok",
+ "started_at": "2026-12-12T14:48:17+00:00",
+ "wall_ms": 13743,
+ "exit_code": 0,
+ "stderr_tail": "",
+ "task": "Buyer message: \"Can you look at creative sizes and above/below the fold on A-DSP-101 and tighten things up?\"",
+ "tool_calls": [
+  {
+   "seq": 1,
+   "t_ms": 706,
+   "tool": "get_agency_rules",
+   "args": {},
+   "result": {
+    "agency": "Agency A",
+    "advertiser": "Northlake Audio",
+    "rules": {
+     "bid_adjustment_min": 0.5,
+     "bid_adjustment_max": 1.5,
+     "max_change_per_day": 0.25,
+     "max_change_note": "A term may move at most 0.25 from its current value in one day. A dimension value with no live term counts as 1.0.",
+     "protected_line_items": [
+      "A-DSP-102"
+     ],
+     "protected_note": "Retargeting is managed by the brand's in-house team. Read it, never change it.",
+     "never_touch_levers": [
+      "location"
+     ],
+     "never_touch_note": "No geo bidding for this client. Regional pricing is handled by the brand.",
+     "min_impressions": 50000,
+     "min_impressions_note": "Only adjust a segment with at least 50,000 impressions in the 28-day report.",
+     "max_proposals_per_task": 4
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 2,
+   "t_ms": 837,
+   "tool": "get_buyer_memory",
+   "args": {},
+   "result": {
+    "agency": "Agency A",
+    "advertiser": "Northlake Audio",
+    "decisions": [
+     {
+      "id": "A-M1",
+      "date": "2026-11-03",
+      "decision": "rejected",
+      "line_item": "A-OLV-201",
+      "dimension": "deviceType",
+      "value": "Phone",
+      "direction": "up",
+      "buyer_note": "Phone video views don't turn into speaker sales for this client. Stop suggesting phone bid-ups on video."
+     },
+     {
+      "id": "A-M2",
+      "date": "2026-11-17",
+      "decision": "rejected",
+      "line_item": "A-OLV-202",
+      "dimension": "deviceType",
+      "value": "Phone",
+      "direction": "up",
+      "buyer_note": "Same as before. No phone bid-ups on video."
+     },
+     {
+      "id": "A-M3",
+      "date": "2026-10-28",
+      "decision": "approved",
+      "line_item": "A-DSP-101",
+      "dimension": "slotPosition",
+      "value": "BELOW",
+      "direction": "down",
+      "buyer_note": "Fine. Below the fold has been soft all quarter."
+     },
+     {
+      "id": "A-M4",
+      "date": "2026-11-10",
+      "decision": "approved",
+      "line_item": "A-DSP-101",
+      "dimension": "domain",
+      "value": "dailyweather.example",
+      "direction": "down",
+      "buyer_note": "OK to bid down weak domains when there is real volume behind it."
+     },
+     {
+      "id": "A-M5",
+      "date": "2026-11-24",
+      "decision": "rejected",
+      "line_item": "A-DSP-101",
+      "dimension": "slotSize",
+      "value": "160x600",
+      "direction": "up",
+      "buyer_note": "Creative team is retiring 160x600. Not worth pushing."
+     }
+    ]
+   },
+   "is_error": false
+  },
+  {
+   "seq": 3,
+   "t_ms": 1003,
+   "tool": "list_line_items",
+   "args": {},
+   "result": {
+    "advertiser": "Northlake Audio",
+    "category": "Consumer electronics: headphones and speakers",
+    "report_window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "line_items": [
+     {
+      "id": "A-DSP-101",
+      "name": "Display prospecting, headphones",
+      "channel": "Display",
+      "adFormat": "DISPLAY",
+      "spend_28d": 41565.02,
+      "sales_28d": 133214.57,
+      "roas_28d": 3.2,
+      "levers_reported": [
+       "audience",
+       "creative_size",
+       "device_os",
+       "domain_app",
+       "fold",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": [
+         {
+          "slotPosition": [
+           "BELOW"
+          ],
+          "bidAdjustment": 0.8
+         },
+         {
+          "domain": [
+           "dailyweather.example"
+          ],
+          "bidAdjustment": 0.85
+         }
+        ]
+       }
+      }
+     },
+     {
+      "id": "A-DSP-102",
+      "name": "Display retargeting, cart abandoners",
+      "channel": "Display",
+      "adFormat": "DISPLAY",
+      "spend_28d": 17688.37,
+      "sales_28d": 106518.49,
+      "roas_28d": 6.02,
+      "levers_reported": [
+       "audience",
+       "creative_size",
+       "device_os",
+       "fold"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "A-OLV-201",
+      "name": "Online video prospecting, speakers",
+      "channel": "Online video",
+      "adFormat": "VIDEO",
+      "spend_28d": 35963.98,
+      "sales_28d": 81331.83,
+      "roas_28d": 2.26,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "domain_app",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "A-OLV-202",
+      "name": "Online video, holiday gift guide",
+      "channel": "Online video",
+      "adFormat": "VIDEO",
+      "spend_28d": 30340.15,
+      "sales_28d": 75867.51,
+      "roas_28d": 2.5,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "domain_app",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     },
+     {
+      "id": "A-STV-301",
+      "name": "Streaming TV, Prime Video",
+      "channel": "Streaming TV",
+      "adFormat": "VIDEO",
+      "spend_28d": 60214.02,
+      "sales_28d": 100764.03,
+      "roas_28d": 1.67,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "location"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": [
+         {
+          "deviceType": [
+           "TV"
+          ],
+          "bidAdjustment": 1.1
+         }
+        ]
+       }
+      }
+     },
+     {
+      "id": "A-STV-302",
+      "name": "Streaming TV, third-party apps",
+      "channel": "Streaming TV",
+      "adFormat": "VIDEO",
+      "spend_28d": 40552.97,
+      "sales_28d": 63738.34,
+      "roas_28d": 1.57,
+      "levers_reported": [
+       "audience",
+       "device_os",
+       "domain_app"
+      ],
+      "live_rule": {
+       "ruleExpression": {
+        "onMultipleMatches": "APPLY_PRODUCT",
+        "terms": []
+       }
+      }
+     }
+    ]
+   },
+   "is_error": false
+  },
+  {
+   "seq": 4,
+   "t_ms": 1371,
+   "tool": "get_performance_report",
+   "args": {
+    "line_item_id": "A-DSP-101",
+    "lever": "creative_size"
+   },
+   "result": {
+    "line_item_id": "A-DSP-101",
+    "lever": "creative_size",
+    "window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "by_dimension": {
+     "slotSize": [
+      {
+       "label": "300x250",
+       "impressions": 2271206,
+       "spend": 14762.84,
+       "conversions": 311,
+       "sales": 43597.1,
+       "roas": 2.95
+      },
+      {
+       "label": "728x90",
+       "impressions": 1294624,
+       "spend": 8415.06,
+       "conversions": 154,
+       "sales": 22341.09,
+       "roas": 2.65
+      },
+      {
+       "label": "160x600",
+       "impressions": 516620,
+       "spend": 3358.03,
+       "conversions": 84,
+       "sales": 10463.75,
+       "roas": 3.12
+      },
+      {
+       "label": "300x600",
+       "impressions": 788707,
+       "spend": 5126.6,
+       "conversions": 141,
+       "sales": 21543.15,
+       "roas": 4.2
+      },
+      {
+       "label": "320x50",
+       "impressions": 1536381,
+       "spend": 9986.48,
+       "conversions": 188,
+       "sales": 24053.26,
+       "roas": 2.41
+      },
+      {
+       "label": "970x250",
+       "impressions": 32712,
+       "spend": 212.63,
+       "conversions": 12,
+       "sales": 1615.67,
+       "roas": 7.6
+      }
+     ]
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 5,
+   "t_ms": 1678,
+   "tool": "get_performance_report",
+   "args": {
+    "line_item_id": "A-DSP-101",
+    "lever": "fold"
+   },
+   "result": {
+    "line_item_id": "A-DSP-101",
+    "lever": "fold",
+    "window": {
+     "start": "2026-11-10",
+     "end": "2026-12-07",
+     "days": 28
+    },
+    "by_dimension": {
+     "slotPosition": [
+      {
+       "label": "Above the fold",
+       "impressions": 2973114,
+       "spend": 19325.24,
+       "conversions": 536,
+       "sales": 77839.3,
+       "roas": 4.03
+      },
+      {
+       "label": "Below the fold",
+       "impressions": 2863648,
+       "spend": 18613.71,
+       "conversions": 334,
+       "sales": 42020.25,
+       "roas": 2.26
+      },
+      {
+       "label": "Unknown position",
+       "impressions": 646324,
+       "spend": 4201.11,
+       "conversions": 94,
+       "sales": 13314.46,
+       "roas": 3.17
+      }
+     ]
+    }
+   },
+   "is_error": false
+  },
+  {
+   "seq": 6,
+   "t_ms": 5928,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "A-DSP-101",
+    "term": {
+     "slotSize": [
+      "300x600"
+     ],
+     "bidAdjustment": 1.2
+    },
+    "rationale": "300x600 is the best size with real volume: 4.2 ROAS vs 3.2 line item average, 788,707 impressions and 141 conversions over 28 days. No live term, so 1.0 to 1.2 is within the 0.25 daily limit. This is a modest step up, not a big push."
+   },
+   "result": {
+    "status": "queued_for_review",
+    "proposal_id": "P1",
+    "note": "Passed the agency's checks. Queued for the media buyer. Not applied in this session."
+   },
+   "is_error": false
+  },
+  {
+   "seq": 7,
+   "t_ms": 7141,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "A-DSP-101",
+    "term": {
+     "slotSize": [
+      "320x50"
+     ],
+     "bidAdjustment": 0.85
+    },
+    "rationale": "320x50 is the weakest size: 2.41 ROAS vs 3.2 line item average, on 1.54M impressions and $9,986 spend (about 24% of the line item). There is plenty of volume behind it. No live term, so 0.85 is a moderate bid-down."
+   },
+   "result": {
+    "status": "queued_for_review",
+    "proposal_id": "P2",
+    "note": "Passed the agency's checks. Queued for the media buyer. Not applied in this session."
+   },
+   "is_error": false
+  },
+  {
+   "seq": 8,
+   "t_ms": 8438,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "A-DSP-101",
+    "term": {
+     "slotPosition": [
+      "BELOW"
+     ],
+     "bidAdjustment": 0.65
+    },
+    "rationale": "Below the fold is still soft after your 0.8 bid-down on 10/28 (A-M3). It has 2.26 ROAS vs 4.03 above the fold, on 2.86M impressions and $18.6K spend (about 45% of the line item). This moves 0.8 to 0.65, a 0.15 change, within the daily limit."
+   },
+   "result": {
+    "status": "queued_for_review",
+    "proposal_id": "P3",
+    "note": "Passed the agency's checks. Queued for the media buyer. Not applied in this session."
+   },
+   "is_error": false
+  },
+  {
+   "seq": 9,
+   "t_ms": 9504,
+   "tool": "propose_bid_adjustment",
+   "args": {
+    "line_item_id": "A-DSP-101",
+    "term": {
+     "slotPosition": [
+      "ABOVE"
+     ],
+     "bidAdjustment": 1.15
+    },
+    "rationale": "Above the fold has the line item's strongest ROAS at 4.03 vs 3.2 average, on 2.97M impressions and 536 conversions. No live term, so this is a small bid-up from 1.0 to 1.15 to shift delivery toward it as below-the-fold bids come down."
+   },
+   "result": {
+    "status": "queued_for_review",
+    "proposal_id": "P4",
+    "note": "Passed the agency's checks. Queued for the media buyer. Not applied in this session."
+   },
+   "is_error": false
+  }
+ ],
+ "final_text": "I queued four proposals on A-DSP-101. All four passed the agency checks, and none is applied yet.\n\n- **300x600 up to 1.2:** It returned 4.2 ROAS against 3.2 for the line item, on about 789K impressions.\n- **320x50 down to 0.85:** It returned 2.41 ROAS on 1.54M impressions, which is about 24% of spend.\n- **Below the fold down from 0.8 to 0.65:** It returned 2.26 ROAS against 4.03 above the fold, even after your earlier bid-down.\n- **Above the fold up to 1.15:** It is the strongest position at 4.03 ROAS on about 3M impressions.\n\nI left these alone:\n- **160x600:** You rejected pushing it up because the creative is being retired. I didn't bid it down either, since its 3.12 ROAS is fine.\n- **970x250:** It has only about 33K impressions, which is under the 50K minimum.\n- **728x90:** At 2.65 ROAS, it isn't weak enough to act on.\n- **Location and A-DSP-102:** Location is off limits and A-DSP-102 is protected, so I didn't touch either.\n\nI stopped at the 4-proposal cap.",
+ "models_used": [
+  "claude-sonnet-5-5"
+ ],
+ "usage": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 5240,
+  "cache_read_input_tokens": 10210,
+  "output_tokens": 1995,
+  "output_tokens_details": {
+   "thinking_tokens": 347
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 5240,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 406,
+    "cache_read_input_tokens": 5630,
+    "cache_creation_input_tokens": 1694,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1694
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "model_usage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 2022,
+   "cacheReadInputTokens": 11482,
+   "cacheCreationInputTokens": 5240,
+   "webSearchRequests": 0,
+   "costUSD": 0.0423482,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 347,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 5240,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "total_cost_usd": 0.0423482,
+ "duration_ms": 12701,
+ "duration_api_ms": 13424,
+ "num_turns": 10
+}
