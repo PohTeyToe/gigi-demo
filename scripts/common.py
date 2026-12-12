@@ -19,7 +19,8 @@ def read_json(name):
 def write_json(name, obj, indent=1):
     path = DATA / name
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+    with path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(obj, ensure_ascii=False, indent=indent) + "\n")
 
 
 def file_sha256(name):
