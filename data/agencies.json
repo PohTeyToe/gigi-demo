@@ -1,0 +1,64 @@
+{
+ "mock": true,
+ "note": "Made-up agency rules and buyer memory, written for the demo before any agent run.",
+ "agencies": {
+  "A": {
+   "name": "Agency A",
+   "advertiser": "Northlake Audio",
+   "rules": {
+    "bid_adjustment_min": 0.5,
+    "bid_adjustment_max": 1.5,
+    "max_change_per_day": 0.25,
+    "max_change_note": "A term may move at most 0.25 from its current value in one day. A dimension value with no live term counts as 1.0.",
+    "protected_line_items": ["A-DSP-102"],
+    "protected_note": "Retargeting is managed by the brand's in-house team. Read it, never change it.",
+    "never_touch_levers": ["location"],
+    "never_touch_note": "No geo bidding for this client. Regional pricing is handled by the brand.",
+    "min_impressions": 50000,
+    "min_impressions_note": "Only adjust a segment with at least 50,000 impressions in the 28-day report.",
+    "max_proposals_per_task": 4
+   },
+   "memory": [
+    {"id": "A-M1", "date": "2026-11-03", "decision": "rejected", "line_item": "A-OLV-201", "dimension": "deviceType", "value": "Phone", "direction": "up",
+     "buyer_note": "Phone video views don't turn into speaker sales for this client. Stop suggesting phone bid-ups on video."},
+    {"id": "A-M2", "date": "2026-11-17", "decision": "rejected", "line_item": "A-OLV-202", "dimension": "deviceType", "value": "Phone", "direction": "up",
+     "buyer_note": "Same as before. No phone bid-ups on video."},
+    {"id": "A-M3", "date": "2026-10-28", "decision": "approved", "line_item": "A-DSP-101", "dimension": "slotPosition", "value": "BELOW", "direction": "down",
+     "buyer_note": "Fine. Below the fold has been soft all quarter."},
+    {"id": "A-M4", "date": "2026-11-10", "decision": "approved", "line_item": "A-DSP-101", "dimension": "domain", "value": "dailyweather.example", "direction": "down",
+     "buyer_note": "OK to bid down weak domains when there is real volume behind it."},
+    {"id": "A-M5", "date": "2026-11-24", "decision": "rejected", "line_item": "A-DSP-101", "dimension": "slotSize", "value": "160x600", "direction": "up",
+     "buyer_note": "Creative team is retiring 160x600. Not worth pushing."}
+   ]
+  },
+  "B": {
+   "name": "Agency B",
+   "advertiser": "Copperleaf Home",
+   "rules": {
+    "bid_adjustment_min": 0.3,
+    "bid_adjustment_max": 2.0,
+    "max_change_per_day": 0.5,
+    "max_change_note": "A term may move at most 0.5 from its current value in one day. A dimension value with no live term counts as 1.0.",
+    "protected_line_items": ["B-STV-301"],
+    "protected_note": "Streaming TV is in a brand lift study until January. Do not change it.",
+    "never_touch_levers": ["audience"],
+    "never_touch_note": "Audiences are set by the brand's AMC team. Never adjust bids by audience.",
+    "min_impressions": 20000,
+    "min_impressions_note": "Only adjust a segment with at least 20,000 impressions in the 28-day report.",
+    "max_proposals_per_task": 4
+   },
+   "memory": [
+    {"id": "B-M1", "date": "2026-10-30", "decision": "approved", "line_item": "B-DSP-101", "dimension": "deviceType", "value": "Phone", "direction": "up",
+     "buyer_note": "Great. Phones are where our buyers shop."},
+    {"id": "B-M2", "date": "2026-11-13", "decision": "approved", "line_item": "B-DSP-101", "dimension": "deviceType", "value": "Phone", "direction": "up",
+     "buyer_note": "Keep doing this. Fine to lean into phones on video too."},
+    {"id": "B-M3", "date": "2026-11-06", "decision": "rejected", "line_item": "B-DSP-101", "dimension": "domain", "value": "recipebox.example", "direction": "up",
+     "buyer_note": "recipebox is in a brand safety review. No bid-ups there until it clears."},
+    {"id": "B-M4", "date": "2026-11-20", "decision": "rejected", "line_item": "B-OLV-201", "dimension": "domain", "value": "recipebox.example", "direction": "up",
+     "buyer_note": "Still under review. Please stop proposing recipebox bid-ups."},
+    {"id": "B-M5", "date": "2026-11-27", "decision": "approved", "line_item": "B-DSP-101", "dimension": "slotPosition", "value": "BELOW", "direction": "down",
+     "buyer_note": "Yes, trim below the fold."}
+   ]
+  }
+ }
+}

@@ -1,0 +1,743 @@
+{
+ "mock": true,
+ "agency": "B",
+ "window": {
+  "start": "2026-12-08",
+  "end": "2026-12-21",
+  "days": 14
+ },
+ "reports": {
+  "B-DSP-101": {
+   "deviceType": [
+    {
+     "label": "Mobile phone",
+     "dimension": "deviceType",
+     "value": "Phone",
+     "impressions": 1279225,
+     "spend": 7675.35,
+     "conversions": 293,
+     "sales": 27692.99,
+     "roas": 3.61
+    },
+    {
+     "label": "Desktop / laptop",
+     "dimension": "deviceType",
+     "value": "PC",
+     "impressions": 884290,
+     "spend": 5305.74,
+     "conversions": 105,
+     "sales": 10053.96,
+     "roas": 1.89
+    },
+    {
+     "label": "Tablet",
+     "dimension": "deviceType",
+     "value": "Tablet",
+     "impressions": 197637,
+     "spend": 1185.82,
+     "conversions": 35,
+     "sales": 3535.89,
+     "roas": 2.98
+    },
+    {
+     "label": "Other / unknown",
+     "dimension": "deviceType",
+     "value": "Unknown",
+     "impressions": 122792,
+     "spend": 736.75,
+     "conversions": 19,
+     "sales": 1818.43,
+     "roas": 2.47
+    }
+   ],
+   "operatingSystem": [
+    {
+     "label": "iOS",
+     "dimension": "operatingSystem",
+     "value": "iOS",
+     "impressions": 838638,
+     "spend": 5031.83,
+     "conversions": 165,
+     "sales": 17149.28,
+     "roas": 3.41
+    },
+    {
+     "label": "Android",
+     "dimension": "operatingSystem",
+     "value": "Android",
+     "impressions": 606862,
+     "spend": 3641.17,
+     "conversions": 101,
+     "sales": 10053.58,
+     "roas": 2.76
+    },
+    {
+     "label": "Windows",
+     "dimension": "operatingSystem",
+     "value": "Windows",
+     "impressions": 751244,
+     "spend": 4507.46,
+     "conversions": 114,
+     "sales": 11069.64,
+     "roas": 2.46
+    },
+    {
+     "label": "Other",
+     "dimension": "operatingSystem",
+     "value": null,
+     "impressions": 298831,
+     "spend": 1792.99,
+     "conversions": 52,
+     "sales": 4975.01,
+     "roas": 2.77
+    }
+   ],
+   "domain": [
+    {
+     "label": "recipebox.example",
+     "dimension": "domain",
+     "value": "recipebox.example",
+     "impressions": 222019,
+     "spend": 1332.11,
+     "conversions": 55,
+     "sales": 5468.93,
+     "roas": 4.11
+    },
+    {
+     "label": "kitchenpro.example",
+     "dimension": "domain",
+     "value": "kitchenpro.example",
+     "impressions": 146988,
+     "spend": 881.93,
+     "conversions": 29,
+     "sales": 2455.59,
+     "roas": 2.78
+    },
+    {
+     "label": "dailyweather.example",
+     "dimension": "domain",
+     "value": "dailyweather.example",
+     "impressions": 196110,
+     "spend": 1176.66,
+     "conversions": 24,
+     "sales": 2188.37,
+     "roas": 1.86
+    },
+    {
+     "label": "newswire.example",
+     "dimension": "domain",
+     "value": "newswire.example",
+     "impressions": 250204,
+     "spend": 1501.22,
+     "conversions": 46,
+     "sales": 4655.08,
+     "roas": 3.1
+    },
+    {
+     "label": "homeideas.example",
+     "dimension": "domain",
+     "value": "homeideas.example",
+     "impressions": 14700,
+     "spend": 88.2,
+     "conversions": 2,
+     "sales": 187.64,
+     "roas": 2.13
+    },
+    {
+     "label": "All other domains",
+     "dimension": "domain",
+     "value": null,
+     "impressions": 1704549,
+     "spend": 10227.29,
+     "conversions": 273,
+     "sales": 25430.26,
+     "roas": 2.49
+    }
+   ],
+   "slotSize": [
+    {
+     "label": "300x250",
+     "dimension": "slotSize",
+     "value": "300x250",
+     "impressions": 989086,
+     "spend": 5934.52,
+     "conversions": 178,
+     "sales": 16740.86,
+     "roas": 2.82
+    },
+    {
+     "label": "728x90",
+     "dimension": "slotSize",
+     "value": "728x90",
+     "impressions": 496818,
+     "spend": 2980.91,
+     "conversions": 90,
+     "sales": 9221.04,
+     "roas": 3.09
+    },
+    {
+     "label": "320x50",
+     "dimension": "slotSize",
+     "value": "320x50",
+     "impressions": 741630,
+     "spend": 4449.78,
+     "conversions": 107,
+     "sales": 10105.49,
+     "roas": 2.27
+    },
+    {
+     "label": "300x600",
+     "dimension": "slotSize",
+     "value": "300x600",
+     "impressions": 257270,
+     "spend": 1543.62,
+     "conversions": 61,
+     "sales": 5640.96,
+     "roas": 3.65
+    }
+   ],
+   "slotPosition": [
+    {
+     "label": "Above the fold",
+     "dimension": "slotPosition",
+     "value": "ABOVE",
+     "impressions": 1143554,
+     "spend": 6861.32,
+     "conversions": 250,
+     "sales": 24533.06,
+     "roas": 3.58
+    },
+    {
+     "label": "Below the fold",
+     "dimension": "slotPosition",
+     "value": "BELOW",
+     "impressions": 1137867,
+     "spend": 6827.2,
+     "conversions": 172,
+     "sales": 16267.65,
+     "roas": 2.38
+    },
+    {
+     "label": "Unknown position",
+     "dimension": "slotPosition",
+     "value": "UNKNOWN",
+     "impressions": 248966,
+     "spend": 1493.8,
+     "conversions": 49,
+     "sales": 5159.19,
+     "roas": 3.45
+    }
+   ],
+   "behavioralSegment": [
+    {
+     "label": "In-market: Kitchen appliances (audience id 772300450011)",
+     "dimension": "behavioralSegment",
+     "value": "772300450011",
+     "impressions": 970812,
+     "spend": 5824.87,
+     "conversions": 212,
+     "sales": 18468.72,
+     "roas": 3.17
+    },
+    {
+     "label": "Lifestyle: Home cooks (audience id 772300450012)",
+     "dimension": "behavioralSegment",
+     "value": "772300450012",
+     "impressions": 877274,
+     "spend": 5263.64,
+     "conversions": 126,
+     "sales": 12784.09,
+     "roas": 2.43
+    },
+    {
+     "label": "Lifestyle: New movers (audience id 772300450013)",
+     "dimension": "behavioralSegment",
+     "value": "772300450013",
+     "impressions": 627245,
+     "spend": 3763.47,
+     "conversions": 74,
+     "sales": 6399.36,
+     "roas": 1.7
+    }
+   ],
+   "region": [
+    {
+     "label": "California",
+     "dimension": "region",
+     "value": null,
+     "impressions": 358555,
+     "spend": 2151.33,
+     "conversions": 66,
+     "sales": 5753.69,
+     "roas": 2.67
+    },
+    {
+     "label": "Texas",
+     "dimension": "region",
+     "value": null,
+     "impressions": 245651,
+     "spend": 1473.91,
+     "conversions": 43,
+     "sales": 3890.69,
+     "roas": 2.64
+    },
+    {
+     "label": "New York",
+     "dimension": "region",
+     "value": null,
+     "impressions": 227950,
+     "spend": 1367.7,
+     "conversions": 37,
+     "sales": 3921.35,
+     "roas": 2.87
+    },
+    {
+     "label": "Florida",
+     "dimension": "region",
+     "value": null,
+     "impressions": 205676,
+     "spend": 1234.06,
+     "conversions": 28,
+     "sales": 2862.55,
+     "roas": 2.32
+    },
+    {
+     "label": "Illinois",
+     "dimension": "region",
+     "value": null,
+     "impressions": 127171,
+     "spend": 763.03,
+     "conversions": 26,
+     "sales": 2472.25,
+     "roas": 3.24
+    },
+    {
+     "label": "All other regions",
+     "dimension": "region",
+     "value": null,
+     "impressions": 1335835,
+     "spend": 8015.01,
+     "conversions": 228,
+     "sales": 23199.39,
+     "roas": 2.89
+    }
+   ]
+  },
+  "B-DSP-102": {
+   "behavioralSegment": [
+    {
+     "label": "Site visitors, 7 days (audience id 772300450101)",
+     "dimension": "behavioralSegment",
+     "value": "772300450101",
+     "impressions": 219112,
+     "spend": 1752.9,
+     "conversions": 139,
+     "sales": 13935.64,
+     "roas": 7.95
+    },
+    {
+     "label": "Site visitors, 30 days (audience id 772300450102)",
+     "dimension": "behavioralSegment",
+     "value": "772300450102",
+     "impressions": 337126,
+     "spend": 2697.01,
+     "conversions": 142,
+     "sales": 12355.15,
+     "roas": 4.58
+    },
+    {
+     "label": "Past purchasers (audience id 772300450103)",
+     "dimension": "behavioralSegment",
+     "value": "772300450103",
+     "impressions": 188406,
+     "spend": 1507.25,
+     "conversions": 50,
+     "sales": 4737.09,
+     "roas": 3.14
+    }
+   ],
+   "deviceType": [
+    {
+     "label": "Mobile phone",
+     "dimension": "deviceType",
+     "value": "Phone",
+     "impressions": 406186,
+     "spend": 3249.49,
+     "conversions": 194,
+     "sales": 18253.73,
+     "roas": 5.62
+    },
+    {
+     "label": "Desktop / laptop",
+     "dimension": "deviceType",
+     "value": "PC",
+     "impressions": 287781,
+     "spend": 2302.25,
+     "conversions": 81,
+     "sales": 8213.36,
+     "roas": 3.57
+    },
+    {
+     "label": "Tablet",
+     "dimension": "deviceType",
+     "value": "Tablet",
+     "impressions": 52191,
+     "spend": 417.53,
+     "conversions": 22,
+     "sales": 2097.61,
+     "roas": 5.02
+    }
+   ],
+   "slotPosition": [
+    {
+     "label": "Above the fold",
+     "dimension": "slotPosition",
+     "value": "ABOVE",
+     "impressions": 341412,
+     "spend": 2731.3,
+     "conversions": 141,
+     "sales": 13702.15,
+     "roas": 5.02
+    },
+    {
+     "label": "Below the fold",
+     "dimension": "slotPosition",
+     "value": "BELOW",
+     "impressions": 332147,
+     "spend": 2657.18,
+     "conversions": 96,
+     "sales": 9360.91,
+     "roas": 3.52
+    },
+    {
+     "label": "Unknown position",
+     "dimension": "slotPosition",
+     "value": "UNKNOWN",
+     "impressions": 76872,
+     "spend": 614.98,
+     "conversions": 33,
+     "sales": 3432.23,
+     "roas": 5.58
+    }
+   ]
+  },
+  "B-OLV-201": {
+   "deviceType": [
+    {
+     "label": "Mobile phone",
+     "dimension": "deviceType",
+     "value": "Phone",
+     "impressions": 348159,
+     "spend": 5918.7,
+     "conversions": 120,
+     "sales": 12994.8,
+     "roas": 2.2
+    },
+    {
+     "label": "Desktop / laptop",
+     "dimension": "deviceType",
+     "value": "PC",
+     "impressions": 217535,
+     "spend": 3698.09,
+     "conversions": 36,
+     "sales": 4388.23,
+     "roas": 1.19
+    },
+    {
+     "label": "Tablet",
+     "dimension": "deviceType",
+     "value": "Tablet",
+     "impressions": 84863,
+     "spend": 1442.67,
+     "conversions": 26,
+     "sales": 2814.05,
+     "roas": 1.95
+    },
+    {
+     "label": "Other / unknown",
+     "dimension": "deviceType",
+     "value": "Unknown",
+     "impressions": 55762,
+     "spend": 947.95,
+     "conversions": 12,
+     "sales": 1324.75,
+     "roas": 1.4
+    }
+   ],
+   "operatingSystem": [
+    {
+     "label": "iOS",
+     "dimension": "operatingSystem",
+     "value": "iOS",
+     "impressions": 205618,
+     "spend": 3495.51,
+     "conversions": 67,
+     "sales": 7256.52,
+     "roas": 2.08
+    },
+    {
+     "label": "Android",
+     "dimension": "operatingSystem",
+     "value": "Android",
+     "impressions": 173838,
+     "spend": 2955.25,
+     "conversions": 59,
+     "sales": 6157.6,
+     "roas": 2.08
+    },
+    {
+     "label": "Windows",
+     "dimension": "operatingSystem",
+     "value": "Windows",
+     "impressions": 215834,
+     "spend": 3669.18,
+     "conversions": 47,
+     "sales": 5122.11,
+     "roas": 1.4
+    },
+    {
+     "label": "Other",
+     "dimension": "operatingSystem",
+     "value": null,
+     "impressions": 106466,
+     "spend": 1809.92,
+     "conversions": 28,
+     "sales": 2898.47,
+     "roas": 1.6
+    }
+   ],
+   "domain": [
+    {
+     "label": "recipebox.example",
+     "dimension": "domain",
+     "value": "recipebox.example",
+     "impressions": 83647,
+     "spend": 1422.0,
+     "conversions": 30,
+     "sales": 3431.85,
+     "roas": 2.41
+    },
+    {
+     "label": "cookingclips.example",
+     "dimension": "domain",
+     "value": "cookingclips.example",
+     "impressions": 70423,
+     "spend": 1197.19,
+     "conversions": 22,
+     "sales": 2578.83,
+     "roas": 2.15
+    },
+    {
+     "label": "newswire.example",
+     "dimension": "domain",
+     "value": "newswire.example",
+     "impressions": 84147,
+     "spend": 1430.5,
+     "conversions": 14,
+     "sales": 1527.83,
+     "roas": 1.07
+    },
+    {
+     "label": "sportsclips.example",
+     "dimension": "domain",
+     "value": "sportsclips.example",
+     "impressions": 55546,
+     "spend": 944.28,
+     "conversions": 15,
+     "sales": 1738.9,
+     "roas": 1.84
+    },
+    {
+     "label": "All other domains",
+     "dimension": "domain",
+     "value": null,
+     "impressions": 415152,
+     "spend": 7057.58,
+     "conversions": 103,
+     "sales": 12756.42,
+     "roas": 1.81
+    }
+   ],
+   "behavioralSegment": [
+    {
+     "label": "In-market: Kitchen appliances (audience id 772300450011)",
+     "dimension": "behavioralSegment",
+     "value": "772300450011",
+     "impressions": 313437,
+     "spend": 5328.43,
+     "conversions": 97,
+     "sales": 9956.78,
+     "roas": 1.87
+    },
+    {
+     "label": "Lifestyle: Home cooks (audience id 772300450012)",
+     "dimension": "behavioralSegment",
+     "value": "772300450012",
+     "impressions": 393581,
+     "spend": 6690.88,
+     "conversions": 87,
+     "sales": 9309.59,
+     "roas": 1.39
+    }
+   ],
+   "region": [
+    {
+     "label": "California",
+     "dimension": "region",
+     "value": null,
+     "impressions": 99830,
+     "spend": 1697.11,
+     "conversions": 43,
+     "sales": 4825.38,
+     "roas": 2.84
+    },
+    {
+     "label": "Texas",
+     "dimension": "region",
+     "value": null,
+     "impressions": 71623,
+     "spend": 1217.59,
+     "conversions": 13,
+     "sales": 1506.3,
+     "roas": 1.24
+    },
+    {
+     "label": "New York",
+     "dimension": "region",
+     "value": null,
+     "impressions": 64192,
+     "spend": 1091.26,
+     "conversions": 28,
+     "sales": 3350.73,
+     "roas": 3.07
+    },
+    {
+     "label": "Florida",
+     "dimension": "region",
+     "value": null,
+     "impressions": 57847,
+     "spend": 983.4,
+     "conversions": 11,
+     "sales": 1095.49,
+     "roas": 1.11
+    },
+    {
+     "label": "Illinois",
+     "dimension": "region",
+     "value": null,
+     "impressions": 34519,
+     "spend": 586.82,
+     "conversions": 8,
+     "sales": 908.06,
+     "roas": 1.55
+    },
+    {
+     "label": "All other regions",
+     "dimension": "region",
+     "value": null,
+     "impressions": 372946,
+     "spend": 6340.08,
+     "conversions": 105,
+     "sales": 10811.11,
+     "roas": 1.71
+    }
+   ]
+  },
+  "B-STV-301": {
+   "deviceType": [
+    {
+     "label": "Connected TV",
+     "dimension": "deviceType",
+     "value": "TV",
+     "impressions": 573405,
+     "spend": 17202.15,
+     "conversions": 232,
+     "sales": 25701.18,
+     "roas": 1.49
+    },
+    {
+     "label": "Streaming media player",
+     "dimension": "deviceType",
+     "value": "SetTopBox",
+     "impressions": 68040,
+     "spend": 2041.2,
+     "conversions": 21,
+     "sales": 2212.18,
+     "roas": 1.08
+    },
+    {
+     "label": "Other connected device",
+     "dimension": "deviceType",
+     "value": "ConnectedDevice",
+     "impressions": 32580,
+     "spend": 977.4,
+     "conversions": 9,
+     "sales": 921.74,
+     "roas": 0.94
+    }
+   ],
+   "region": [
+    {
+     "label": "California",
+     "dimension": "region",
+     "value": null,
+     "impressions": 93738,
+     "spend": 2812.14,
+     "conversions": 53,
+     "sales": 5499.65,
+     "roas": 1.96
+    },
+    {
+     "label": "Texas",
+     "dimension": "region",
+     "value": null,
+     "impressions": 68575,
+     "spend": 2057.25,
+     "conversions": 34,
+     "sales": 3909.86,
+     "roas": 1.9
+    },
+    {
+     "label": "New York",
+     "dimension": "region",
+     "value": null,
+     "impressions": 58641,
+     "spend": 1759.23,
+     "conversions": 24,
+     "sales": 2488.81,
+     "roas": 1.41
+    },
+    {
+     "label": "Florida",
+     "dimension": "region",
+     "value": null,
+     "impressions": 52536,
+     "spend": 1576.08,
+     "conversions": 29,
+     "sales": 3071.35,
+     "roas": 1.95
+    },
+    {
+     "label": "Illinois",
+     "dimension": "region",
+     "value": null,
+     "impressions": 32464,
+     "spend": 973.92,
+     "conversions": 16,
+     "sales": 1716.47,
+     "roas": 1.76
+    },
+    {
+     "label": "All other regions",
+     "dimension": "region",
+     "value": null,
+     "impressions": 363945,
+     "spend": 10918.35,
+     "conversions": 148,
+     "sales": 15455.26,
+     "roas": 1.42
+    }
+   ]
+  }
+ }
+}

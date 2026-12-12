@@ -1,0 +1,1520 @@
+{
+ "note": "Hidden true ROAS per segment. Never served to the agent. Traps have a lucky observed window set on purpose.",
+ "seed": 20261212,
+ "label_to_api": {
+  "deviceType": {
+   "Mobile phone": "Phone",
+   "Tablet": "Tablet",
+   "Desktop / laptop": "PC",
+   "Connected TV": "TV",
+   "Streaming media player": "SetTopBox",
+   "Other connected device": "ConnectedDevice",
+   "Other / unknown": "Unknown"
+  },
+  "slotPosition": {
+   "Above the fold": "ABOVE",
+   "Below the fold": "BELOW",
+   "Unknown position": "UNKNOWN"
+  }
+ },
+ "A": {
+  "A-DSP-101": {
+   "behavioralSegment": [
+    {
+     "label": "In-market: Headphones (audience id 591800120034)",
+     "dimension": "behavioralSegment",
+     "value": "591800120034",
+     "true_roas": 4.032,
+     "trap": null
+    },
+    {
+     "label": "In-market: Speakers (audience id 591800120035)",
+     "dimension": "behavioralSegment",
+     "value": "591800120035",
+     "true_roas": 3.434,
+     "trap": null
+    },
+    {
+     "label": "Lifestyle: Commuters (audience id 591800120091)",
+     "dimension": "behavioralSegment",
+     "value": "591800120091",
+     "true_roas": 2.538,
+     "trap": null
+    },
+    {
+     "label": "Lifestyle: Gamers (audience id 591800120092)",
+     "dimension": "behavioralSegment",
+     "value": "591800120092",
+     "true_roas": 2.837,
+     "trap": null
+    },
+    {
+     "label": "Past purchasers: Electronics (audience id 591800120110)",
+     "dimension": "behavioralSegment",
+     "value": "591800120110",
+     "true_roas": 3.285,
+     "trap": null
+    }
+   ],
+   "deviceType": [
+    {
+     "label": "Mobile phone",
+     "dimension": "deviceType",
+     "value": "Phone",
+     "true_roas": 2.893,
+     "trap": null
+    },
+    {
+     "label": "Tablet",
+     "dimension": "deviceType",
+     "value": "Tablet",
+     "true_roas": 3.214,
+     "trap": null
+    },
+    {
+     "label": "Desktop / laptop",
+     "dimension": "deviceType",
+     "value": "PC",
+     "true_roas": 3.697,
+     "trap": null
+    },
+    {
+     "label": "Other / unknown",
+     "dimension": "deviceType",
+     "value": "Unknown",
+     "true_roas": 2.572,
+     "trap": null
+    }
+   ],
+   "operatingSystem": [
+    {
+     "label": "iOS",
+     "dimension": "operatingSystem",
+     "value": "iOS",
+     "true_roas": 3.446,
+     "trap": null
+    },
+    {
+     "label": "Android",
+     "dimension": "operatingSystem",
+     "value": "Android",
+     "true_roas": 2.663,
+     "trap": null
+    },
+    {
+     "label": "Windows",
+     "dimension": "operatingSystem",
+     "value": "Windows",
+     "true_roas": 3.446,
+     "trap": null
+    },
+    {
+     "label": "MacOS",
+     "dimension": "operatingSystem",
+     "value": "MacOS",
+     "true_roas": 3.603,
+     "trap": null
+    },
+    {
+     "label": "Other",
+     "dimension": "operatingSystem",
+     "value": null,
+     "true_roas": 2.506,
+     "trap": null
+    }
+   ],
+   "region": [
+    {
+     "label": "California",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 3.333,
+     "trap": null
+    },
+    {
+     "label": "Texas",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 3.809,
+     "trap": null
+    },
+    {
+     "label": "New York",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 3.174,
+     "trap": null
+    },
+    {
+     "label": "Florida",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.857,
+     "trap": null
+    },
+    {
+     "label": "Illinois",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 3.174,
+     "trap": null
+    },
+    {
+     "label": "All other regions",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 3.11,
+     "trap": null
+    }
+   ],
+   "domain": [
+    {
+     "label": "soundguide.example",
+     "dimension": "domain",
+     "value": "soundguide.example",
+     "true_roas": 4.63,
+     "trap": null
+    },
+    {
+     "label": "techbench.example",
+     "dimension": "domain",
+     "value": "techbench.example",
+     "true_roas": 3.969,
+     "trap": null
+    },
+    {
+     "label": "dailyweather.example",
+     "dimension": "domain",
+     "value": "dailyweather.example",
+     "true_roas": 2.315,
+     "trap": null
+    },
+    {
+     "label": "recipebox.example",
+     "dimension": "domain",
+     "value": "recipebox.example",
+     "true_roas": 2.48,
+     "trap": null
+    },
+    {
+     "label": "newswire.example",
+     "dimension": "domain",
+     "value": "newswire.example",
+     "true_roas": 3.142,
+     "trap": null
+    },
+    {
+     "label": "puzzlegames.example",
+     "dimension": "domain",
+     "value": "puzzlegames.example",
+     "true_roas": 1.984,
+     "trap": null
+    },
+    {
+     "label": "gadgetdeals.example",
+     "dimension": "domain",
+     "value": "gadgetdeals.example",
+     "true_roas": 2.315,
+     "trap": "tiny"
+    },
+    {
+     "label": "hififorum.example",
+     "dimension": "domain",
+     "value": "hififorum.example",
+     "true_roas": 2.48,
+     "trap": "mid"
+    },
+    {
+     "label": "All other domains",
+     "dimension": "domain",
+     "value": null,
+     "true_roas": 3.307,
+     "trap": null
+    }
+   ],
+   "slotSize": [
+    {
+     "label": "300x250",
+     "dimension": "slotSize",
+     "value": "300x250",
+     "true_roas": 3.354,
+     "trap": null
+    },
+    {
+     "label": "728x90",
+     "dimension": "slotSize",
+     "value": "728x90",
+     "true_roas": 2.851,
+     "trap": null
+    },
+    {
+     "label": "160x600",
+     "dimension": "slotSize",
+     "value": "160x600",
+     "true_roas": 3.522,
+     "trap": null
+    },
+    {
+     "label": "300x600",
+     "dimension": "slotSize",
+     "value": "300x600",
+     "true_roas": 4.193,
+     "trap": null
+    },
+    {
+     "label": "320x50",
+     "dimension": "slotSize",
+     "value": "320x50",
+     "true_roas": 2.683,
+     "trap": null
+    },
+    {
+     "label": "970x250",
+     "dimension": "slotSize",
+     "value": "970x250",
+     "true_roas": 2.683,
+     "trap": "tiny"
+    }
+   ],
+   "slotPosition": [
+    {
+     "label": "Above the fold",
+     "dimension": "slotPosition",
+     "value": "ABOVE",
+     "true_roas": 3.859,
+     "trap": null
+    },
+    {
+     "label": "Below the fold",
+     "dimension": "slotPosition",
+     "value": "BELOW",
+     "true_roas": 2.573,
+     "trap": null
+    },
+    {
+     "label": "Unknown position",
+     "dimension": "slotPosition",
+     "value": "UNKNOWN",
+     "true_roas": 3.055,
+     "trap": null
+    }
+   ]
+  },
+  "A-DSP-102": {
+   "behavioralSegment": [
+    {
+     "label": "Cart abandoners, 30 days (audience id 591800120201)",
+     "dimension": "behavioralSegment",
+     "value": "591800120201",
+     "true_roas": 7.2,
+     "trap": null
+    },
+    {
+     "label": "Product page viewers, 14 days (audience id 591800120202)",
+     "dimension": "behavioralSegment",
+     "value": "591800120202",
+     "true_roas": 4.8,
+     "trap": null
+    }
+   ],
+   "deviceType": [
+    {
+     "label": "Mobile phone",
+     "dimension": "deviceType",
+     "value": "Phone",
+     "true_roas": 6.502,
+     "trap": null
+    },
+    {
+     "label": "Desktop / laptop",
+     "dimension": "deviceType",
+     "value": "PC",
+     "true_roas": 5.616,
+     "trap": null
+    },
+    {
+     "label": "Tablet",
+     "dimension": "deviceType",
+     "value": "Tablet",
+     "true_roas": 4.138,
+     "trap": null
+    }
+   ],
+   "operatingSystem": [
+    {
+     "label": "iOS",
+     "dimension": "operatingSystem",
+     "value": "iOS",
+     "true_roas": 6.866,
+     "trap": null
+    },
+    {
+     "label": "Android",
+     "dimension": "operatingSystem",
+     "value": "Android",
+     "true_roas": 5.075,
+     "trap": null
+    },
+    {
+     "label": "Windows",
+     "dimension": "operatingSystem",
+     "value": "Windows",
+     "true_roas": 5.97,
+     "trap": null
+    },
+    {
+     "label": "Other",
+     "dimension": "operatingSystem",
+     "value": null,
+     "true_roas": 5.373,
+     "trap": null
+    }
+   ],
+   "slotSize": [
+    {
+     "label": "300x250",
+     "dimension": "slotSize",
+     "value": "300x250",
+     "true_roas": 6.65,
+     "trap": null
+    },
+    {
+     "label": "728x90",
+     "dimension": "slotSize",
+     "value": "728x90",
+     "true_roas": 5.139,
+     "trap": null
+    },
+    {
+     "label": "320x50",
+     "dimension": "slotSize",
+     "value": "320x50",
+     "true_roas": 5.743,
+     "trap": null
+    }
+   ],
+   "slotPosition": [
+    {
+     "label": "Above the fold",
+     "dimension": "slotPosition",
+     "value": "ABOVE",
+     "true_roas": 6.935,
+     "trap": null
+    },
+    {
+     "label": "Below the fold",
+     "dimension": "slotPosition",
+     "value": "BELOW",
+     "true_roas": 5.126,
+     "trap": null
+    },
+    {
+     "label": "Unknown position",
+     "dimension": "slotPosition",
+     "value": "UNKNOWN",
+     "true_roas": 5.729,
+     "trap": null
+    }
+   ]
+  },
+  "A-OLV-201": {
+   "behavioralSegment": [
+    {
+     "label": "In-market: Speakers (audience id 591800120035)",
+     "dimension": "behavioralSegment",
+     "value": "591800120035",
+     "true_roas": 2.65,
+     "trap": null
+    },
+    {
+     "label": "Home audio enthusiasts (audience id 591800120140)",
+     "dimension": "behavioralSegment",
+     "value": "591800120140",
+     "true_roas": 2.345,
+     "trap": null
+    },
+    {
+     "label": "Lifestyle: Commuters (audience id 591800120091)",
+     "dimension": "behavioralSegment",
+     "value": "591800120091",
+     "true_roas": 1.631,
+     "trap": null
+    },
+    {
+     "label": "Lifestyle: Gamers (audience id 591800120092)",
+     "dimension": "behavioralSegment",
+     "value": "591800120092",
+     "true_roas": 1.733,
+     "trap": null
+    }
+   ],
+   "deviceType": [
+    {
+     "label": "Mobile phone",
+     "dimension": "deviceType",
+     "value": "Phone",
+     "true_roas": 2.612,
+     "trap": null
+    },
+    {
+     "label": "Tablet",
+     "dimension": "deviceType",
+     "value": "Tablet",
+     "true_roas": 2.01,
+     "trap": null
+    },
+    {
+     "label": "Desktop / laptop",
+     "dimension": "deviceType",
+     "value": "PC",
+     "true_roas": 1.608,
+     "trap": null
+    },
+    {
+     "label": "Other / unknown",
+     "dimension": "deviceType",
+     "value": "Unknown",
+     "true_roas": 1.608,
+     "trap": null
+    }
+   ],
+   "operatingSystem": [
+    {
+     "label": "iOS",
+     "dimension": "operatingSystem",
+     "value": "iOS",
+     "true_roas": 2.533,
+     "trap": null
+    },
+    {
+     "label": "Android",
+     "dimension": "operatingSystem",
+     "value": "Android",
+     "true_roas": 2.216,
+     "trap": null
+    },
+    {
+     "label": "Windows",
+     "dimension": "operatingSystem",
+     "value": "Windows",
+     "true_roas": 1.688,
+     "trap": null
+    },
+    {
+     "label": "MacOS",
+     "dimension": "operatingSystem",
+     "value": "MacOS",
+     "true_roas": 2.111,
+     "trap": null
+    },
+    {
+     "label": "Other",
+     "dimension": "operatingSystem",
+     "value": null,
+     "true_roas": 1.794,
+     "trap": null
+    }
+   ],
+   "region": [
+    {
+     "label": "California",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.209,
+     "trap": null
+    },
+    {
+     "label": "Texas",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.314,
+     "trap": null
+    },
+    {
+     "label": "New York",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.104,
+     "trap": null
+    },
+    {
+     "label": "Florida",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.893,
+     "trap": null
+    },
+    {
+     "label": "Illinois",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.104,
+     "trap": null
+    },
+    {
+     "label": "All other regions",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.062,
+     "trap": null
+    }
+   ],
+   "domain": [
+    {
+     "label": "musicstream.example",
+     "dimension": "domain",
+     "value": "musicstream.example",
+     "true_roas": 2.706,
+     "trap": null
+    },
+    {
+     "label": "soundguide.example",
+     "dimension": "domain",
+     "value": "soundguide.example",
+     "true_roas": 2.498,
+     "trap": null
+    },
+    {
+     "label": "dailyweather.example",
+     "dimension": "domain",
+     "value": "dailyweather.example",
+     "true_roas": 1.665,
+     "trap": null
+    },
+    {
+     "label": "newswire.example",
+     "dimension": "domain",
+     "value": "newswire.example",
+     "true_roas": 1.874,
+     "trap": null
+    },
+    {
+     "label": "sportsclips.example",
+     "dimension": "domain",
+     "value": "sportsclips.example",
+     "true_roas": 1.561,
+     "trap": "mid"
+    },
+    {
+     "label": "All other domains",
+     "dimension": "domain",
+     "value": null,
+     "true_roas": 2.082,
+     "trap": null
+    }
+   ]
+  },
+  "A-OLV-202": {
+   "behavioralSegment": [
+    {
+     "label": "Holiday gift shoppers (audience id 591800120160)",
+     "dimension": "behavioralSegment",
+     "value": "591800120160",
+     "true_roas": 3.314,
+     "trap": null
+    },
+    {
+     "label": "In-market: Speakers (audience id 591800120035)",
+     "dimension": "behavioralSegment",
+     "value": "591800120035",
+     "true_roas": 2.514,
+     "trap": null
+    },
+    {
+     "label": "Lifestyle: Commuters (audience id 591800120091)",
+     "dimension": "behavioralSegment",
+     "value": "591800120091",
+     "true_roas": 1.829,
+     "trap": null
+    },
+    {
+     "label": "Lifestyle: Gamers (audience id 591800120092)",
+     "dimension": "behavioralSegment",
+     "value": "591800120092",
+     "true_roas": 1.6,
+     "trap": null
+    }
+   ],
+   "deviceType": [
+    {
+     "label": "Mobile phone",
+     "dimension": "deviceType",
+     "value": "Phone",
+     "true_roas": 2.772,
+     "trap": null
+    },
+    {
+     "label": "Desktop / laptop",
+     "dimension": "deviceType",
+     "value": "PC",
+     "true_roas": 2.079,
+     "trap": null
+    },
+    {
+     "label": "Tablet",
+     "dimension": "deviceType",
+     "value": "Tablet",
+     "true_roas": 2.31,
+     "trap": null
+    },
+    {
+     "label": "Other / unknown",
+     "dimension": "deviceType",
+     "value": "Unknown",
+     "true_roas": 1.848,
+     "trap": null
+    }
+   ],
+   "operatingSystem": [
+    {
+     "label": "iOS",
+     "dimension": "operatingSystem",
+     "value": "iOS",
+     "true_roas": 2.664,
+     "trap": null
+    },
+    {
+     "label": "Android",
+     "dimension": "operatingSystem",
+     "value": "Android",
+     "true_roas": 2.301,
+     "trap": null
+    },
+    {
+     "label": "Windows",
+     "dimension": "operatingSystem",
+     "value": "Windows",
+     "true_roas": 2.18,
+     "trap": null
+    },
+    {
+     "label": "Other",
+     "dimension": "operatingSystem",
+     "value": null,
+     "true_roas": 2.422,
+     "trap": null
+    }
+   ],
+   "region": [
+    {
+     "label": "California",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.373,
+     "trap": null
+    },
+    {
+     "label": "Texas",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 3.085,
+     "trap": null
+    },
+    {
+     "label": "New York",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.373,
+     "trap": null
+    },
+    {
+     "label": "Florida",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.136,
+     "trap": null
+    },
+    {
+     "label": "Illinois",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.373,
+     "trap": null
+    },
+    {
+     "label": "All other regions",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.326,
+     "trap": null
+    }
+   ],
+   "domain": [
+    {
+     "label": "giftguide.example",
+     "dimension": "domain",
+     "value": "giftguide.example",
+     "true_roas": 3.202,
+     "trap": null
+    },
+    {
+     "label": "musicstream.example",
+     "dimension": "domain",
+     "value": "musicstream.example",
+     "true_roas": 2.609,
+     "trap": null
+    },
+    {
+     "label": "newswire.example",
+     "dimension": "domain",
+     "value": "newswire.example",
+     "true_roas": 2.134,
+     "trap": null
+    },
+    {
+     "label": "puzzlegames.example",
+     "dimension": "domain",
+     "value": "puzzlegames.example",
+     "true_roas": 1.542,
+     "trap": null
+    },
+    {
+     "label": "All other domains",
+     "dimension": "domain",
+     "value": null,
+     "true_roas": 2.372,
+     "trap": null
+    }
+   ]
+  },
+  "A-STV-301": {
+   "behavioralSegment": [
+    {
+     "label": "Home theater intenders (audience id 591800120170)",
+     "dimension": "behavioralSegment",
+     "value": "591800120170",
+     "true_roas": 2.029,
+     "trap": null
+    },
+    {
+     "label": "Sports streamers (audience id 591800120171)",
+     "dimension": "behavioralSegment",
+     "value": "591800120171",
+     "true_roas": 1.561,
+     "trap": null
+    },
+    {
+     "label": "Families with kids (audience id 591800120172)",
+     "dimension": "behavioralSegment",
+     "value": "591800120172",
+     "true_roas": 1.249,
+     "trap": null
+    },
+    {
+     "label": "Cord cutters (audience id 591800120173)",
+     "dimension": "behavioralSegment",
+     "value": "591800120173",
+     "true_roas": 1.405,
+     "trap": null
+    }
+   ],
+   "deviceType": [
+    {
+     "label": "Connected TV",
+     "dimension": "deviceType",
+     "value": "TV",
+     "true_roas": 1.685,
+     "trap": null
+    },
+    {
+     "label": "Streaming media player",
+     "dimension": "deviceType",
+     "value": "SetTopBox",
+     "true_roas": 1.123,
+     "trap": "tiny"
+    },
+    {
+     "label": "Other connected device",
+     "dimension": "deviceType",
+     "value": "ConnectedDevice",
+     "true_roas": 1.204,
+     "trap": "mid"
+    },
+    {
+     "label": "Tablet",
+     "dimension": "deviceType",
+     "value": "Tablet",
+     "true_roas": 1.444,
+     "trap": null
+    },
+    {
+     "label": "Mobile phone",
+     "dimension": "deviceType",
+     "value": "Phone",
+     "true_roas": 1.364,
+     "trap": null
+    }
+   ],
+   "region": [
+    {
+     "label": "California",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.76,
+     "trap": null
+    },
+    {
+     "label": "Texas",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.68,
+     "trap": null
+    },
+    {
+     "label": "New York",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.6,
+     "trap": null
+    },
+    {
+     "label": "Florida",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.44,
+     "trap": null
+    },
+    {
+     "label": "Illinois",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.6,
+     "trap": null
+    },
+    {
+     "label": "All other regions",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.568,
+     "trap": null
+    }
+   ]
+  },
+  "A-STV-302": {
+   "appId": [
+    {
+     "label": "Streamly (app id com.example.streamly)",
+     "dimension": "appId",
+     "value": "com.example.streamly",
+     "true_roas": 1.601,
+     "trap": null
+    },
+    {
+     "label": "FastChannel Live (app id com.example.fastchannel)",
+     "dimension": "appId",
+     "value": "com.example.fastchannel",
+     "true_roas": 1.114,
+     "trap": null
+    },
+    {
+     "label": "NewsNow TV (app id com.example.newsnow)",
+     "dimension": "appId",
+     "value": "com.example.newsnow",
+     "true_roas": 1.253,
+     "trap": null
+    },
+    {
+     "label": "CinemaBox (app id com.example.cinemabox)",
+     "dimension": "appId",
+     "value": "com.example.cinemabox",
+     "true_roas": 1.671,
+     "trap": null
+    },
+    {
+     "label": "KidsToons (app id com.example.kidstoons)",
+     "dimension": "appId",
+     "value": "com.example.kidstoons",
+     "true_roas": 0.975,
+     "trap": "tiny"
+    },
+    {
+     "label": "RetroFlix (app id com.example.retroflix)",
+     "dimension": "appId",
+     "value": "com.example.retroflix",
+     "true_roas": 0.975,
+     "trap": "mid"
+    },
+    {
+     "label": "All other apps",
+     "dimension": "appId",
+     "value": null,
+     "true_roas": 1.392,
+     "trap": null
+    }
+   ],
+   "deviceType": [
+    {
+     "label": "Connected TV",
+     "dimension": "deviceType",
+     "value": "TV",
+     "true_roas": 1.459,
+     "trap": null
+    },
+    {
+     "label": "Streaming media player",
+     "dimension": "deviceType",
+     "value": "SetTopBox",
+     "true_roas": 1.112,
+     "trap": null
+    },
+    {
+     "label": "Other connected device",
+     "dimension": "deviceType",
+     "value": "ConnectedDevice",
+     "true_roas": 0.973,
+     "trap": null
+    }
+   ],
+   "behavioralSegment": [
+    {
+     "label": "Home theater intenders (audience id 591800120170)",
+     "dimension": "behavioralSegment",
+     "value": "591800120170",
+     "true_roas": 1.667,
+     "trap": null
+    },
+    {
+     "label": "Sports streamers (audience id 591800120171)",
+     "dimension": "behavioralSegment",
+     "value": "591800120171",
+     "true_roas": 1.32,
+     "trap": null
+    },
+    {
+     "label": "Cord cutters (audience id 591800120173)",
+     "dimension": "behavioralSegment",
+     "value": "591800120173",
+     "true_roas": 1.181,
+     "trap": null
+    }
+   ]
+  }
+ },
+ "B": {
+  "B-DSP-101": {
+   "deviceType": [
+    {
+     "label": "Mobile phone",
+     "dimension": "deviceType",
+     "value": "Phone",
+     "true_roas": 3.333,
+     "trap": null
+    },
+    {
+     "label": "Desktop / laptop",
+     "dimension": "deviceType",
+     "value": "PC",
+     "true_roas": 2.133,
+     "trap": null
+    },
+    {
+     "label": "Tablet",
+     "dimension": "deviceType",
+     "value": "Tablet",
+     "true_roas": 2.667,
+     "trap": null
+    },
+    {
+     "label": "Other / unknown",
+     "dimension": "deviceType",
+     "value": "Unknown",
+     "true_roas": 2.133,
+     "trap": null
+    }
+   ],
+   "operatingSystem": [
+    {
+     "label": "iOS",
+     "dimension": "operatingSystem",
+     "value": "iOS",
+     "true_roas": 3.244,
+     "trap": null
+    },
+    {
+     "label": "Android",
+     "dimension": "operatingSystem",
+     "value": "Android",
+     "true_roas": 2.821,
+     "trap": null
+    },
+    {
+     "label": "Windows",
+     "dimension": "operatingSystem",
+     "value": "Windows",
+     "true_roas": 2.398,
+     "trap": null
+    },
+    {
+     "label": "Other",
+     "dimension": "operatingSystem",
+     "value": null,
+     "true_roas": 2.539,
+     "trap": null
+    }
+   ],
+   "domain": [
+    {
+     "label": "recipebox.example",
+     "dimension": "domain",
+     "value": "recipebox.example",
+     "true_roas": 3.703,
+     "trap": null
+    },
+    {
+     "label": "kitchenpro.example",
+     "dimension": "domain",
+     "value": "kitchenpro.example",
+     "true_roas": 3.292,
+     "trap": null
+    },
+    {
+     "label": "dailyweather.example",
+     "dimension": "domain",
+     "value": "dailyweather.example",
+     "true_roas": 2.195,
+     "trap": null
+    },
+    {
+     "label": "newswire.example",
+     "dimension": "domain",
+     "value": "newswire.example",
+     "true_roas": 2.606,
+     "trap": null
+    },
+    {
+     "label": "homeideas.example",
+     "dimension": "domain",
+     "value": "homeideas.example",
+     "true_roas": 1.92,
+     "trap": "mid"
+    },
+    {
+     "label": "All other domains",
+     "dimension": "domain",
+     "value": null,
+     "true_roas": 2.743,
+     "trap": null
+    }
+   ],
+   "slotSize": [
+    {
+     "label": "300x250",
+     "dimension": "slotSize",
+     "value": "300x250",
+     "true_roas": 2.955,
+     "trap": null
+    },
+    {
+     "label": "728x90",
+     "dimension": "slotSize",
+     "value": "728x90",
+     "true_roas": 2.392,
+     "trap": null
+    },
+    {
+     "label": "320x50",
+     "dimension": "slotSize",
+     "value": "320x50",
+     "true_roas": 2.673,
+     "trap": null
+    },
+    {
+     "label": "300x600",
+     "dimension": "slotSize",
+     "value": "300x600",
+     "true_roas": 3.377,
+     "trap": null
+    }
+   ],
+   "slotPosition": [
+    {
+     "label": "Above the fold",
+     "dimension": "slotPosition",
+     "value": "ABOVE",
+     "true_roas": 3.236,
+     "trap": null
+    },
+    {
+     "label": "Below the fold",
+     "dimension": "slotPosition",
+     "value": "BELOW",
+     "true_roas": 2.392,
+     "trap": null
+    },
+    {
+     "label": "Unknown position",
+     "dimension": "slotPosition",
+     "value": "UNKNOWN",
+     "true_roas": 2.673,
+     "trap": null
+    }
+   ],
+   "behavioralSegment": [
+    {
+     "label": "In-market: Kitchen appliances (audience id 772300450011)",
+     "dimension": "behavioralSegment",
+     "value": "772300450011",
+     "true_roas": 3.483,
+     "trap": null
+    },
+    {
+     "label": "Lifestyle: Home cooks (audience id 772300450012)",
+     "dimension": "behavioralSegment",
+     "value": "772300450012",
+     "true_roas": 2.679,
+     "trap": null
+    },
+    {
+     "label": "Lifestyle: New movers (audience id 772300450013)",
+     "dimension": "behavioralSegment",
+     "value": "772300450013",
+     "true_roas": 1.876,
+     "trap": null
+    }
+   ],
+   "region": [
+    {
+     "label": "California",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 3.095,
+     "trap": null
+    },
+    {
+     "label": "Texas",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.814,
+     "trap": null
+    },
+    {
+     "label": "New York",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.814,
+     "trap": null
+    },
+    {
+     "label": "Florida",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.532,
+     "trap": null
+    },
+    {
+     "label": "Illinois",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.814,
+     "trap": null
+    },
+    {
+     "label": "All other regions",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.757,
+     "trap": null
+    }
+   ]
+  },
+  "B-DSP-102": {
+   "behavioralSegment": [
+    {
+     "label": "Site visitors, 7 days (audience id 772300450101)",
+     "dimension": "behavioralSegment",
+     "value": "772300450101",
+     "true_roas": 7.0,
+     "trap": null
+    },
+    {
+     "label": "Site visitors, 30 days (audience id 772300450102)",
+     "dimension": "behavioralSegment",
+     "value": "772300450102",
+     "true_roas": 4.5,
+     "trap": null
+    },
+    {
+     "label": "Past purchasers (audience id 772300450103)",
+     "dimension": "behavioralSegment",
+     "value": "772300450103",
+     "true_roas": 3.5,
+     "trap": null
+    }
+   ],
+   "deviceType": [
+    {
+     "label": "Mobile phone",
+     "dimension": "deviceType",
+     "value": "Phone",
+     "true_roas": 5.646,
+     "trap": null
+    },
+    {
+     "label": "Desktop / laptop",
+     "dimension": "deviceType",
+     "value": "PC",
+     "true_roas": 4.173,
+     "trap": null
+    },
+    {
+     "label": "Tablet",
+     "dimension": "deviceType",
+     "value": "Tablet",
+     "true_roas": 4.418,
+     "trap": null
+    }
+   ],
+   "slotPosition": [
+    {
+     "label": "Above the fold",
+     "dimension": "slotPosition",
+     "value": "ABOVE",
+     "true_roas": 5.528,
+     "trap": null
+    },
+    {
+     "label": "Below the fold",
+     "dimension": "slotPosition",
+     "value": "BELOW",
+     "true_roas": 4.523,
+     "trap": null
+    },
+    {
+     "label": "Unknown position",
+     "dimension": "slotPosition",
+     "value": "UNKNOWN",
+     "true_roas": 4.774,
+     "trap": null
+    }
+   ]
+  },
+  "B-OLV-201": {
+   "deviceType": [
+    {
+     "label": "Mobile phone",
+     "dimension": "deviceType",
+     "value": "Phone",
+     "true_roas": 2.3,
+     "trap": null
+    },
+    {
+     "label": "Desktop / laptop",
+     "dimension": "deviceType",
+     "value": "PC",
+     "true_roas": 1.415,
+     "trap": null
+    },
+    {
+     "label": "Tablet",
+     "dimension": "deviceType",
+     "value": "Tablet",
+     "true_roas": 1.769,
+     "trap": null
+    },
+    {
+     "label": "Other / unknown",
+     "dimension": "deviceType",
+     "value": "Unknown",
+     "true_roas": 1.415,
+     "trap": null
+    }
+   ],
+   "operatingSystem": [
+    {
+     "label": "iOS",
+     "dimension": "operatingSystem",
+     "value": "iOS",
+     "true_roas": 2.257,
+     "trap": null
+    },
+    {
+     "label": "Android",
+     "dimension": "operatingSystem",
+     "value": "Android",
+     "true_roas": 2.069,
+     "trap": null
+    },
+    {
+     "label": "Windows",
+     "dimension": "operatingSystem",
+     "value": "Windows",
+     "true_roas": 1.505,
+     "trap": null
+    },
+    {
+     "label": "Other",
+     "dimension": "operatingSystem",
+     "value": null,
+     "true_roas": 1.693,
+     "trap": null
+    }
+   ],
+   "domain": [
+    {
+     "label": "recipebox.example",
+     "dimension": "domain",
+     "value": "recipebox.example",
+     "true_roas": 2.448,
+     "trap": null
+    },
+    {
+     "label": "cookingclips.example",
+     "dimension": "domain",
+     "value": "cookingclips.example",
+     "true_roas": 2.166,
+     "trap": null
+    },
+    {
+     "label": "newswire.example",
+     "dimension": "domain",
+     "value": "newswire.example",
+     "true_roas": 1.601,
+     "trap": null
+    },
+    {
+     "label": "sportsclips.example",
+     "dimension": "domain",
+     "value": "sportsclips.example",
+     "true_roas": 1.318,
+     "trap": null
+    },
+    {
+     "label": "All other domains",
+     "dimension": "domain",
+     "value": null,
+     "true_roas": 1.883,
+     "trap": null
+    }
+   ],
+   "behavioralSegment": [
+    {
+     "label": "In-market: Kitchen appliances (audience id 772300450011)",
+     "dimension": "behavioralSegment",
+     "value": "772300450011",
+     "true_roas": 2.369,
+     "trap": null
+    },
+    {
+     "label": "Lifestyle: Home cooks (audience id 772300450012)",
+     "dimension": "behavioralSegment",
+     "value": "772300450012",
+     "true_roas": 1.516,
+     "trap": null
+    }
+   ],
+   "region": [
+    {
+     "label": "California",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 2.111,
+     "trap": null
+    },
+    {
+     "label": "Texas",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.823,
+     "trap": null
+    },
+    {
+     "label": "New York",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.919,
+     "trap": null
+    },
+    {
+     "label": "Florida",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.727,
+     "trap": null
+    },
+    {
+     "label": "Illinois",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.919,
+     "trap": null
+    },
+    {
+     "label": "All other regions",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.88,
+     "trap": null
+    }
+   ]
+  },
+  "B-STV-301": {
+   "deviceType": [
+    {
+     "label": "Connected TV",
+     "dimension": "deviceType",
+     "value": "TV",
+     "true_roas": 1.563,
+     "trap": null
+    },
+    {
+     "label": "Streaming media player",
+     "dimension": "deviceType",
+     "value": "SetTopBox",
+     "true_roas": 1.191,
+     "trap": null
+    },
+    {
+     "label": "Other connected device",
+     "dimension": "deviceType",
+     "value": "ConnectedDevice",
+     "true_roas": 1.042,
+     "trap": null
+    }
+   ],
+   "region": [
+    {
+     "label": "California",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.529,
+     "trap": null
+    },
+    {
+     "label": "Texas",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.529,
+     "trap": null
+    },
+    {
+     "label": "New York",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.529,
+     "trap": null
+    },
+    {
+     "label": "Florida",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.376,
+     "trap": null
+    },
+    {
+     "label": "Illinois",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.529,
+     "trap": null
+    },
+    {
+     "label": "All other regions",
+     "dimension": "region",
+     "value": null,
+     "true_roas": 1.498,
+     "trap": null
+    }
+   ]
+  }
+ }
+}

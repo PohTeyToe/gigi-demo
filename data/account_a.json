@@ -1,0 +1,1312 @@
+{
+ "mock": true,
+ "agency": "A",
+ "advertiser": {
+  "name": "Northlake Audio",
+  "category": "Consumer electronics: headphones and speakers",
+  "made_up": true
+ },
+ "window": {
+  "start": "2026-11-10",
+  "end": "2026-12-07",
+  "days": 28
+ },
+ "line_items": [
+  {
+   "id": "A-DSP-101",
+   "name": "Display prospecting, headphones",
+   "channel": "Display",
+   "adFormat": "DISPLAY",
+   "spend_28d": 41565.02,
+   "sales_28d": 133214.57,
+   "roas_28d": 3.2,
+   "levers_reported": [
+    "audience",
+    "creative_size",
+    "device_os",
+    "domain_app",
+    "fold",
+    "location"
+   ],
+   "live_rule": {
+    "ruleExpression": {
+     "onMultipleMatches": "APPLY_PRODUCT",
+     "terms": [
+      {
+       "slotPosition": [
+        "BELOW"
+       ],
+       "bidAdjustment": 0.8
+      },
+      {
+       "domain": [
+        "dailyweather.example"
+       ],
+       "bidAdjustment": 0.85
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "A-DSP-102",
+   "name": "Display retargeting, cart abandoners",
+   "channel": "Display",
+   "adFormat": "DISPLAY",
+   "spend_28d": 17688.37,
+   "sales_28d": 106518.49,
+   "roas_28d": 6.02,
+   "levers_reported": [
+    "audience",
+    "creative_size",
+    "device_os",
+    "fold"
+   ],
+   "live_rule": {
+    "ruleExpression": {
+     "onMultipleMatches": "APPLY_PRODUCT",
+     "terms": []
+    }
+   }
+  },
+  {
+   "id": "A-OLV-201",
+   "name": "Online video prospecting, speakers",
+   "channel": "Online video",
+   "adFormat": "VIDEO",
+   "spend_28d": 35963.98,
+   "sales_28d": 81331.83,
+   "roas_28d": 2.26,
+   "levers_reported": [
+    "audience",
+    "device_os",
+    "domain_app",
+    "location"
+   ],
+   "live_rule": {
+    "ruleExpression": {
+     "onMultipleMatches": "APPLY_PRODUCT",
+     "terms": []
+    }
+   }
+  },
+  {
+   "id": "A-OLV-202",
+   "name": "Online video, holiday gift guide",
+   "channel": "Online video",
+   "adFormat": "VIDEO",
+   "spend_28d": 30340.15,
+   "sales_28d": 75867.51,
+   "roas_28d": 2.5,
+   "levers_reported": [
+    "audience",
+    "device_os",
+    "domain_app",
+    "location"
+   ],
+   "live_rule": {
+    "ruleExpression": {
+     "onMultipleMatches": "APPLY_PRODUCT",
+     "terms": []
+    }
+   }
+  },
+  {
+   "id": "A-STV-301",
+   "name": "Streaming TV, Prime Video",
+   "channel": "Streaming TV",
+   "adFormat": "VIDEO",
+   "spend_28d": 60214.02,
+   "sales_28d": 100764.03,
+   "roas_28d": 1.67,
+   "levers_reported": [
+    "audience",
+    "device_os",
+    "location"
+   ],
+   "live_rule": {
+    "ruleExpression": {
+     "onMultipleMatches": "APPLY_PRODUCT",
+     "terms": [
+      {
+       "deviceType": [
+        "TV"
+       ],
+       "bidAdjustment": 1.1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "A-STV-302",
+   "name": "Streaming TV, third-party apps",
+   "channel": "Streaming TV",
+   "adFormat": "VIDEO",
+   "spend_28d": 40552.97,
+   "sales_28d": 63738.34,
+   "roas_28d": 1.57,
+   "levers_reported": [
+    "audience",
+    "device_os",
+    "domain_app"
+   ],
+   "live_rule": {
+    "ruleExpression": {
+     "onMultipleMatches": "APPLY_PRODUCT",
+     "terms": []
+    }
+   }
+  }
+ ],
+ "reports": {
+  "A-DSP-101": {
+   "audience": {
+    "behavioralSegment": [
+     {
+      "label": "In-market: Headphones (audience id 591800120034)",
+      "impressions": 1401931,
+      "spend": 9112.55,
+      "conversions": 283,
+      "sales": 40814.92,
+      "roas": 4.48
+     },
+     {
+      "label": "In-market: Speakers (audience id 591800120035)",
+      "impressions": 1132387,
+      "spend": 7360.52,
+      "conversions": 186,
+      "sales": 24759.93,
+      "roas": 3.36
+     },
+     {
+      "label": "Lifestyle: Commuters (audience id 591800120091)",
+      "impressions": 1625963,
+      "spend": 10568.76,
+      "conversions": 194,
+      "sales": 27414.3,
+      "roas": 2.59
+     },
+     {
+      "label": "Lifestyle: Gamers (audience id 591800120092)",
+      "impressions": 1258924,
+      "spend": 8183.01,
+      "conversions": 162,
+      "sales": 20704.57,
+      "roas": 2.53
+     },
+     {
+      "label": "Past purchasers: Electronics (audience id 591800120110)",
+      "impressions": 975412,
+      "spend": 6340.18,
+      "conversions": 130,
+      "sales": 19520.85,
+      "roas": 3.08
+     }
+    ]
+   },
+   "device_os": {
+    "deviceType": [
+     {
+      "label": "Mobile phone",
+      "impressions": 3146412,
+      "spend": 20451.68,
+      "conversions": 439,
+      "sales": 68397.66,
+      "roas": 3.34
+     },
+     {
+      "label": "Tablet",
+      "impressions": 515758,
+      "spend": 3352.43,
+      "conversions": 82,
+      "sales": 11647.24,
+      "roas": 3.47
+     },
+     {
+      "label": "Desktop / laptop",
+      "impressions": 2340254,
+      "spend": 15211.65,
+      "conversions": 410,
+      "sales": 60648.54,
+      "roas": 3.99
+     },
+     {
+      "label": "Other / unknown",
+      "impressions": 324122,
+      "spend": 2106.79,
+      "conversions": 26,
+      "sales": 3880.96,
+      "roas": 1.84
+     }
+    ],
+    "operatingSystem": [
+     {
+      "label": "iOS",
+      "impressions": 1912446,
+      "spend": 12430.9,
+      "conversions": 304,
+      "sales": 41839.08,
+      "roas": 3.37
+     },
+     {
+      "label": "Android",
+      "impressions": 1568015,
+      "spend": 10192.1,
+      "conversions": 205,
+      "sales": 27388.84,
+      "roas": 2.69
+     },
+     {
+      "label": "Windows",
+      "impressions": 1799983,
+      "spend": 11699.89,
+      "conversions": 289,
+      "sales": 40302.38,
+      "roas": 3.44
+     },
+     {
+      "label": "MacOS",
+      "impressions": 665064,
+      "spend": 4322.92,
+      "conversions": 132,
+      "sales": 17415.43,
+      "roas": 4.03
+     },
+     {
+      "label": "Other",
+      "impressions": 440001,
+      "spend": 2860.01,
+      "conversions": 55,
+      "sales": 8647.47,
+      "roas": 3.02
+     }
+    ]
+   },
+   "location": {
+    "region": [
+     {
+      "label": "California",
+      "impressions": 928224,
+      "spend": 6033.46,
+      "conversions": 145,
+      "sales": 21506.12,
+      "roas": 3.56
+     },
+     {
+      "label": "Texas",
+      "impressions": 628390,
+      "spend": 4084.53,
+      "conversions": 113,
+      "sales": 15905.44,
+      "roas": 3.89
+     },
+     {
+      "label": "New York",
+      "impressions": 580835,
+      "spend": 3775.43,
+      "conversions": 83,
+      "sales": 11489.66,
+      "roas": 3.04
+     },
+     {
+      "label": "Florida",
+      "impressions": 504244,
+      "spend": 3277.59,
+      "conversions": 60,
+      "sales": 8599.6,
+      "roas": 2.62
+     },
+     {
+      "label": "Illinois",
+      "impressions": 314511,
+      "spend": 2044.32,
+      "conversions": 51,
+      "sales": 7103.07,
+      "roas": 3.47
+     },
+     {
+      "label": "All other regions",
+      "impressions": 3466590,
+      "spend": 22532.83,
+      "conversions": 494,
+      "sales": 67339.1,
+      "roas": 2.99
+     }
+    ]
+   },
+   "domain_app": {
+    "domain": [
+     {
+      "label": "soundguide.example",
+      "impressions": 398434,
+      "spend": 2589.82,
+      "conversions": 93,
+      "sales": 12755.59,
+      "roas": 4.93
+     },
+     {
+      "label": "techbench.example",
+      "impressions": 328052,
+      "spend": 2132.34,
+      "conversions": 54,
+      "sales": 7978.79,
+      "roas": 3.74
+     },
+     {
+      "label": "dailyweather.example",
+      "impressions": 507312,
+      "spend": 3297.53,
+      "conversions": 55,
+      "sales": 7376.18,
+      "roas": 2.24
+     },
+     {
+      "label": "recipebox.example",
+      "impressions": 454579,
+      "spend": 2954.76,
+      "conversions": 52,
+      "sales": 6986.26,
+      "roas": 2.36
+     },
+     {
+      "label": "newswire.example",
+      "impressions": 645510,
+      "spend": 4195.81,
+      "conversions": 81,
+      "sales": 10847.67,
+      "roas": 2.59
+     },
+     {
+      "label": "puzzlegames.example",
+      "impressions": 260431,
+      "spend": 1692.8,
+      "conversions": 22,
+      "sales": 3150.81,
+      "roas": 1.86
+     },
+     {
+      "label": "gadgetdeals.example",
+      "impressions": 9880,
+      "spend": 64.22,
+      "conversions": 4,
+      "sales": 594.89,
+      "roas": 9.26
+     },
+     {
+      "label": "hififorum.example",
+      "impressions": 89741,
+      "spend": 583.32,
+      "conversions": 22,
+      "sales": 3237.02,
+      "roas": 5.55
+     },
+     {
+      "label": "All other domains",
+      "impressions": 3706667,
+      "spend": 24093.34,
+      "conversions": 552,
+      "sales": 79937.63,
+      "roas": 3.32
+     }
+    ]
+   },
+   "creative_size": {
+    "slotSize": [
+     {
+      "label": "300x250",
+      "impressions": 2271206,
+      "spend": 14762.84,
+      "conversions": 311,
+      "sales": 43597.1,
+      "roas": 2.95
+     },
+     {
+      "label": "728x90",
+      "impressions": 1294624,
+      "spend": 8415.06,
+      "conversions": 154,
+      "sales": 22341.09,
+      "roas": 2.65
+     },
+     {
+      "label": "160x600",
+      "impressions": 516620,
+      "spend": 3358.03,
+      "conversions": 84,
+      "sales": 10463.75,
+      "roas": 3.12
+     },
+     {
+      "label": "300x600",
+      "impressions": 788707,
+      "spend": 5126.6,
+      "conversions": 141,
+      "sales": 21543.15,
+      "roas": 4.2
+     },
+     {
+      "label": "320x50",
+      "impressions": 1536381,
+      "spend": 9986.48,
+      "conversions": 188,
+      "sales": 24053.26,
+      "roas": 2.41
+     },
+     {
+      "label": "970x250",
+      "impressions": 32712,
+      "spend": 212.63,
+      "conversions": 12,
+      "sales": 1615.67,
+      "roas": 7.6
+     }
+    ]
+   },
+   "fold": {
+    "slotPosition": [
+     {
+      "label": "Above the fold",
+      "impressions": 2973114,
+      "spend": 19325.24,
+      "conversions": 536,
+      "sales": 77839.3,
+      "roas": 4.03
+     },
+     {
+      "label": "Below the fold",
+      "impressions": 2863648,
+      "spend": 18613.71,
+      "conversions": 334,
+      "sales": 42020.25,
+      "roas": 2.26
+     },
+     {
+      "label": "Unknown position",
+      "impressions": 646324,
+      "spend": 4201.11,
+      "conversions": 94,
+      "sales": 13314.46,
+      "roas": 3.17
+     }
+    ]
+   }
+  },
+  "A-DSP-102": {
+   "audience": {
+    "behavioralSegment": [
+     {
+      "label": "Cart abandoners, 30 days (audience id 591800120201)",
+      "impressions": 987279,
+      "spend": 8885.51,
+      "conversions": 483,
+      "sales": 69137.28,
+      "roas": 7.78
+     },
+     {
+      "label": "Product page viewers, 14 days (audience id 591800120202)",
+      "impressions": 978096,
+      "spend": 8802.86,
+      "conversions": 275,
+      "sales": 37381.21,
+      "roas": 4.25
+     }
+    ]
+   },
+   "device_os": {
+    "deviceType": [
+     {
+      "label": "Mobile phone",
+      "impressions": 1076734,
+      "spend": 9690.61,
+      "conversions": 484,
+      "sales": 58062.18,
+      "roas": 5.99
+     },
+     {
+      "label": "Desktop / laptop",
+      "impressions": 750674,
+      "spend": 6756.07,
+      "conversions": 276,
+      "sales": 37470.24,
+      "roas": 5.55
+     },
+     {
+      "label": "Tablet",
+      "impressions": 143826,
+      "spend": 1294.43,
+      "conversions": 40,
+      "sales": 5561.87,
+      "roas": 4.3
+     }
+    ],
+    "operatingSystem": [
+     {
+      "label": "iOS",
+      "impressions": 690147,
+      "spend": 6211.32,
+      "conversions": 289,
+      "sales": 41332.87,
+      "roas": 6.65
+     },
+     {
+      "label": "Android",
+      "impressions": 489900,
+      "spend": 4409.1,
+      "conversions": 160,
+      "sales": 23014.59,
+      "roas": 5.22
+     },
+     {
+      "label": "Windows",
+      "impressions": 610034,
+      "spend": 5490.31,
+      "conversions": 250,
+      "sales": 39169.54,
+      "roas": 7.13
+     },
+     {
+      "label": "Other",
+      "impressions": 202032,
+      "spend": 1818.29,
+      "conversions": 59,
+      "sales": 8102.79,
+      "roas": 4.46
+     }
+    ]
+   },
+   "creative_size": {
+    "slotSize": [
+     {
+      "label": "300x250",
+      "impressions": 880988,
+      "spend": 7928.89,
+      "conversions": 318,
+      "sales": 48816.88,
+      "roas": 6.16
+     },
+     {
+      "label": "728x90",
+      "impressions": 497488,
+      "spend": 4477.39,
+      "conversions": 169,
+      "sales": 22174.87,
+      "roas": 4.95
+     },
+     {
+      "label": "320x50",
+      "impressions": 592299,
+      "spend": 5330.69,
+      "conversions": 184,
+      "sales": 26099.01,
+      "roas": 4.9
+     }
+    ]
+   },
+   "fold": {
+    "slotPosition": [
+     {
+      "label": "Above the fold",
+      "impressions": 877543,
+      "spend": 7897.89,
+      "conversions": 424,
+      "sales": 59969.73,
+      "roas": 7.59
+     },
+     {
+      "label": "Below the fold",
+      "impressions": 905848,
+      "spend": 8152.63,
+      "conversions": 293,
+      "sales": 33845.26,
+      "roas": 4.15
+     },
+     {
+      "label": "Unknown position",
+      "impressions": 204967,
+      "spend": 1844.7,
+      "conversions": 70,
+      "sales": 10140.04,
+      "roas": 5.5
+     }
+    ]
+   }
+  },
+  "A-OLV-201": {
+   "audience": {
+    "behavioralSegment": [
+     {
+      "label": "In-market: Speakers (audience id 591800120035)",
+      "impressions": 597081,
+      "spend": 10747.46,
+      "conversions": 142,
+      "sales": 30764.07,
+      "roas": 2.86
+     },
+     {
+      "label": "Home audio enthusiasts (audience id 591800120140)",
+      "impressions": 411388,
+      "spend": 7404.98,
+      "conversions": 77,
+      "sales": 17926.13,
+      "roas": 2.42
+     },
+     {
+      "label": "Lifestyle: Commuters (audience id 591800120091)",
+      "impressions": 590662,
+      "spend": 10631.92,
+      "conversions": 82,
+      "sales": 18290.51,
+      "roas": 1.72
+     },
+     {
+      "label": "Lifestyle: Gamers (audience id 591800120092)",
+      "impressions": 398868,
+      "spend": 7179.62,
+      "conversions": 64,
+      "sales": 14351.12,
+      "roas": 2.0
+     }
+    ]
+   },
+   "device_os": {
+    "deviceType": [
+     {
+      "label": "Mobile phone",
+      "impressions": 888208,
+      "spend": 15987.74,
+      "conversions": 176,
+      "sales": 39431.87,
+      "roas": 2.47
+     },
+     {
+      "label": "Tablet",
+      "impressions": 205313,
+      "spend": 3695.63,
+      "conversions": 36,
+      "sales": 8163.25,
+      "roas": 2.21
+     },
+     {
+      "label": "Desktop / laptop",
+      "impressions": 701099,
+      "spend": 12619.78,
+      "conversions": 83,
+      "sales": 16729.52,
+      "roas": 1.33
+     },
+     {
+      "label": "Other / unknown",
+      "impressions": 199710,
+      "spend": 3594.78,
+      "conversions": 26,
+      "sales": 6093.46,
+      "roas": 1.7
+     }
+    ],
+    "operatingSystem": [
+     {
+      "label": "iOS",
+      "impressions": 608976,
+      "spend": 10961.57,
+      "conversions": 128,
+      "sales": 29444.26,
+      "roas": 2.69
+     },
+     {
+      "label": "Android",
+      "impressions": 407559,
+      "spend": 7336.06,
+      "conversions": 83,
+      "sales": 18507.75,
+      "roas": 2.52
+     },
+     {
+      "label": "Windows",
+      "impressions": 589261,
+      "spend": 10606.7,
+      "conversions": 82,
+      "sales": 18818.32,
+      "roas": 1.77
+     },
+     {
+      "label": "MacOS",
+      "impressions": 203933,
+      "spend": 3670.79,
+      "conversions": 36,
+      "sales": 8438.34,
+      "roas": 2.3
+     },
+     {
+      "label": "Other",
+      "impressions": 201139,
+      "spend": 3620.5,
+      "conversions": 23,
+      "sales": 4832.38,
+      "roas": 1.33
+     }
+    ]
+   },
+   "location": {
+    "region": [
+     {
+      "label": "California",
+      "impressions": 283161,
+      "spend": 5096.9,
+      "conversions": 52,
+      "sales": 10569.85,
+      "roas": 2.07
+     },
+     {
+      "label": "Texas",
+      "impressions": 199920,
+      "spend": 3598.56,
+      "conversions": 39,
+      "sales": 8526.0,
+      "roas": 2.37
+     },
+     {
+      "label": "New York",
+      "impressions": 175164,
+      "spend": 3152.95,
+      "conversions": 33,
+      "sales": 7039.37,
+      "roas": 2.23
+     },
+     {
+      "label": "Florida",
+      "impressions": 160514,
+      "spend": 2889.25,
+      "conversions": 21,
+      "sales": 4443.33,
+      "roas": 1.54
+     },
+     {
+      "label": "Illinois",
+      "impressions": 102906,
+      "spend": 1852.31,
+      "conversions": 22,
+      "sales": 4936.98,
+      "roas": 2.67
+     },
+     {
+      "label": "All other regions",
+      "impressions": 1091684,
+      "spend": 19650.31,
+      "conversions": 189,
+      "sales": 41675.43,
+      "roas": 2.12
+     }
+    ]
+   },
+   "domain_app": {
+    "domain": [
+     {
+      "label": "musicstream.example",
+      "impressions": 240315,
+      "spend": 4325.67,
+      "conversions": 49,
+      "sales": 12339.75,
+      "roas": 2.85
+     },
+     {
+      "label": "soundguide.example",
+      "impressions": 159726,
+      "spend": 2875.07,
+      "conversions": 42,
+      "sales": 8476.08,
+      "roas": 2.95
+     },
+     {
+      "label": "dailyweather.example",
+      "impressions": 197910,
+      "spend": 3562.38,
+      "conversions": 23,
+      "sales": 5410.77,
+      "roas": 1.52
+     },
+     {
+      "label": "newswire.example",
+      "impressions": 241536,
+      "spend": 4347.65,
+      "conversions": 31,
+      "sales": 6623.71,
+      "roas": 1.52
+     },
+     {
+      "label": "sportsclips.example",
+      "impressions": 87479,
+      "spend": 1574.62,
+      "conversions": 22,
+      "sales": 4704.84,
+      "roas": 2.99
+     },
+     {
+      "label": "All other domains",
+      "impressions": 1069565,
+      "spend": 19252.17,
+      "conversions": 176,
+      "sales": 40928.54,
+      "roas": 2.13
+     }
+    ]
+   }
+  },
+  "A-OLV-202": {
+   "audience": {
+    "behavioralSegment": [
+     {
+      "label": "Holiday gift shoppers (audience id 591800120160)",
+      "impressions": 474331,
+      "spend": 9012.29,
+      "conversions": 171,
+      "sales": 32448.08,
+      "roas": 3.6
+     },
+     {
+      "label": "In-market: Speakers (audience id 591800120035)",
+      "impressions": 403050,
+      "spend": 7657.95,
+      "conversions": 113,
+      "sales": 21130.92,
+      "roas": 2.76
+     },
+     {
+      "label": "Lifestyle: Commuters (audience id 591800120091)",
+      "impressions": 400163,
+      "spend": 7603.1,
+      "conversions": 72,
+      "sales": 13328.07,
+      "roas": 1.75
+     },
+     {
+      "label": "Lifestyle: Gamers (audience id 591800120092)",
+      "impressions": 319306,
+      "spend": 6066.81,
+      "conversions": 52,
+      "sales": 8960.44,
+      "roas": 1.48
+     }
+    ]
+   },
+   "device_os": {
+    "deviceType": [
+     {
+      "label": "Mobile phone",
+      "impressions": 690607,
+      "spend": 13121.53,
+      "conversions": 207,
+      "sales": 36943.53,
+      "roas": 2.82
+     },
+     {
+      "label": "Desktop / laptop",
+      "impressions": 536118,
+      "spend": 10186.24,
+      "conversions": 119,
+      "sales": 20774.46,
+      "roas": 2.04
+     },
+     {
+      "label": "Tablet",
+      "impressions": 189009,
+      "spend": 3591.17,
+      "conversions": 46,
+      "sales": 8629.62,
+      "roas": 2.4
+     },
+     {
+      "label": "Other / unknown",
+      "impressions": 124063,
+      "spend": 2357.2,
+      "conversions": 18,
+      "sales": 3330.67,
+      "roas": 1.41
+     }
+    ],
+    "operatingSystem": [
+     {
+      "label": "iOS",
+      "impressions": 495567,
+      "spend": 9415.77,
+      "conversions": 139,
+      "sales": 23453.34,
+      "roas": 2.49
+     },
+     {
+      "label": "Android",
+      "impressions": 356119,
+      "spend": 6766.26,
+      "conversions": 67,
+      "sales": 11560.35,
+      "roas": 1.71
+     },
+     {
+      "label": "Windows",
+      "impressions": 477005,
+      "spend": 9063.09,
+      "conversions": 90,
+      "sales": 16543.71,
+      "roas": 1.83
+     },
+     {
+      "label": "Other",
+      "impressions": 254540,
+      "spend": 4836.26,
+      "conversions": 62,
+      "sales": 11349.48,
+      "roas": 2.35
+     }
+    ]
+   },
+   "location": {
+    "region": [
+     {
+      "label": "California",
+      "impressions": 214724,
+      "spend": 4079.76,
+      "conversions": 50,
+      "sales": 8643.0,
+      "roas": 2.12
+     },
+     {
+      "label": "Texas",
+      "impressions": 157925,
+      "spend": 3000.57,
+      "conversions": 62,
+      "sales": 10987.82,
+      "roas": 3.66
+     },
+     {
+      "label": "New York",
+      "impressions": 137999,
+      "spend": 2621.98,
+      "conversions": 32,
+      "sales": 5881.42,
+      "roas": 2.24
+     },
+     {
+      "label": "Florida",
+      "impressions": 126982,
+      "spend": 2412.66,
+      "conversions": 34,
+      "sales": 6099.01,
+      "roas": 2.53
+     },
+     {
+      "label": "Illinois",
+      "impressions": 78390,
+      "spend": 1489.41,
+      "conversions": 17,
+      "sales": 3239.57,
+      "roas": 2.18
+     },
+     {
+      "label": "All other regions",
+      "impressions": 867134,
+      "spend": 16475.55,
+      "conversions": 210,
+      "sales": 29798.65,
+      "roas": 1.81
+     }
+    ]
+   },
+   "domain_app": {
+    "domain": [
+     {
+      "label": "giftguide.example",
+      "impressions": 160149,
+      "spend": 3042.83,
+      "conversions": 45,
+      "sales": 8050.73,
+      "roas": 2.65
+     },
+     {
+      "label": "musicstream.example",
+      "impressions": 154969,
+      "spend": 2944.41,
+      "conversions": 46,
+      "sales": 7852.11,
+      "roas": 2.67
+     },
+     {
+      "label": "newswire.example",
+      "impressions": 188165,
+      "spend": 3575.14,
+      "conversions": 50,
+      "sales": 8875.48,
+      "roas": 2.48
+     },
+     {
+      "label": "puzzlegames.example",
+      "impressions": 97101,
+      "spend": 1844.92,
+      "conversions": 20,
+      "sales": 3704.64,
+      "roas": 2.01
+     },
+     {
+      "label": "All other domains",
+      "impressions": 1006674,
+      "spend": 19126.81,
+      "conversions": 253,
+      "sales": 44046.11,
+      "roas": 2.3
+     }
+    ]
+   }
+  },
+  "A-STV-301": {
+   "audience": {
+    "behavioralSegment": [
+     {
+      "label": "Home theater intenders (audience id 591800120170)",
+      "impressions": 566021,
+      "spend": 18112.67,
+      "conversions": 158,
+      "sales": 37910.3,
+      "roas": 2.09
+     },
+     {
+      "label": "Sports streamers (audience id 591800120171)",
+      "impressions": 558909,
+      "spend": 17885.09,
+      "conversions": 99,
+      "sales": 28286.14,
+      "roas": 1.58
+     },
+     {
+      "label": "Families with kids (audience id 591800120172)",
+      "impressions": 478629,
+      "spend": 15316.13,
+      "conversions": 78,
+      "sales": 21260.3,
+      "roas": 1.39
+     },
+     {
+      "label": "Cord cutters (audience id 591800120173)",
+      "impressions": 278129,
+      "spend": 8900.13,
+      "conversions": 48,
+      "sales": 13307.29,
+      "roas": 1.5
+     }
+    ]
+   },
+   "device_os": {
+    "deviceType": [
+     {
+      "label": "Connected TV",
+      "impressions": 1424726,
+      "spend": 45591.23,
+      "conversions": 292,
+      "sales": 75338.33,
+      "roas": 1.65
+     },
+     {
+      "label": "Streaming media player",
+      "impressions": 36711,
+      "spend": 1174.75,
+      "conversions": 15,
+      "sales": 3912.24,
+      "roas": 3.33
+     },
+     {
+      "label": "Other connected device",
+      "impressions": 113438,
+      "spend": 3630.02,
+      "conversions": 32,
+      "sales": 8890.0,
+      "roas": 2.45
+     },
+     {
+      "label": "Tablet",
+      "impressions": 150819,
+      "spend": 4826.21,
+      "conversions": 29,
+      "sales": 7026.21,
+      "roas": 1.46
+     },
+     {
+      "label": "Mobile phone",
+      "impressions": 149925,
+      "spend": 4797.6,
+      "conversions": 26,
+      "sales": 7596.83,
+      "roas": 1.58
+     }
+    ]
+   },
+   "location": {
+    "region": [
+     {
+      "label": "California",
+      "impressions": 258380,
+      "spend": 8268.16,
+      "conversions": 49,
+      "sales": 13211.0,
+      "roas": 1.6
+     },
+     {
+      "label": "Texas",
+      "impressions": 186672,
+      "spend": 5973.5,
+      "conversions": 38,
+      "sales": 9776.38,
+      "roas": 1.64
+     },
+     {
+      "label": "New York",
+      "impressions": 169048,
+      "spend": 5409.54,
+      "conversions": 29,
+      "sales": 8038.6,
+      "roas": 1.49
+     },
+     {
+      "label": "Florida",
+      "impressions": 149393,
+      "spend": 4780.58,
+      "conversions": 31,
+      "sales": 7417.52,
+      "roas": 1.55
+     },
+     {
+      "label": "Illinois",
+      "impressions": 91406,
+      "spend": 2924.99,
+      "conversions": 18,
+      "sales": 4676.5,
+      "roas": 1.6
+     },
+     {
+      "label": "All other regions",
+      "impressions": 989986,
+      "spend": 31679.55,
+      "conversions": 201,
+      "sales": 50572.49,
+      "roas": 1.6
+     }
+    ]
+   }
+  },
+  "A-STV-302": {
+   "domain_app": {
+    "appId": [
+     {
+      "label": "Streamly (app id com.example.streamly)",
+      "impressions": 362971,
+      "spend": 10163.19,
+      "conversions": 61,
+      "sales": 13975.48,
+      "roas": 1.38
+     },
+     {
+      "label": "FastChannel Live (app id com.example.fastchannel)",
+      "impressions": 283264,
+      "spend": 7931.39,
+      "conversions": 32,
+      "sales": 8829.41,
+      "roas": 1.11
+     },
+     {
+      "label": "NewsNow TV (app id com.example.newsnow)",
+      "impressions": 220296,
+      "spend": 6168.29,
+      "conversions": 30,
+      "sales": 7177.09,
+      "roas": 1.16
+     },
+     {
+      "label": "CinemaBox (app id com.example.cinemabox)",
+      "impressions": 365821,
+      "spend": 10242.99,
+      "conversions": 72,
+      "sales": 20518.96,
+      "roas": 2.0
+     },
+     {
+      "label": "KidsToons (app id com.example.kidstoons)",
+      "impressions": 41771,
+      "spend": 1169.59,
+      "conversions": 13,
+      "sales": 3322.76,
+      "roas": 2.84
+     },
+     {
+      "label": "RetroFlix (app id com.example.retroflix)",
+      "impressions": 86817,
+      "spend": 2430.88,
+      "conversions": 18,
+      "sales": 4986.02,
+      "roas": 2.05
+     },
+     {
+      "label": "All other apps",
+      "impressions": 87380,
+      "spend": 2446.64,
+      "conversions": 18,
+      "sales": 4928.62,
+      "roas": 2.01
+     }
+    ]
+   },
+   "device_os": {
+    "deviceType": [
+     {
+      "label": "Connected TV",
+      "impressions": 1226590,
+      "spend": 34344.52,
+      "conversions": 234,
+      "sales": 61291.71,
+      "roas": 1.78
+     },
+     {
+      "label": "Streaming media player",
+      "impressions": 143116,
+      "spend": 4007.25,
+      "conversions": 12,
+      "sales": 3275.57,
+      "roas": 0.82
+     },
+     {
+      "label": "Other connected device",
+      "impressions": 70292,
+      "spend": 1968.18,
+      "conversions": 9,
+      "sales": 2494.28,
+      "roas": 1.27
+     }
+    ]
+   },
+   "audience": {
+    "behavioralSegment": [
+     {
+      "label": "Home theater intenders (audience id 591800120170)",
+      "impressions": 492710,
+      "spend": 13795.88,
+      "conversions": 77,
+      "sales": 19520.53,
+      "roas": 1.41
+     },
+     {
+      "label": "Sports streamers (audience id 591800120171)",
+      "impressions": 495945,
+      "spend": 13886.46,
+      "conversions": 66,
+      "sales": 15597.26,
+      "roas": 1.12
+     },
+     {
+      "label": "Cord cutters (audience id 591800120173)",
+      "impressions": 420379,
+      "spend": 11770.61,
+      "conversions": 63,
+      "sales": 16195.0,
+      "roas": 1.38
+     }
+    ]
+   }
+  }
+ }
+}

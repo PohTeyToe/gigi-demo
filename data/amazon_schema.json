@@ -1,0 +1,37 @@
+{
+ "source": "Amazon Ads API docs, DSP bid adjustments: guides/dsp/bid-adjustments/guide.md, dimensions.md, limits.md, best-practices.md, and the BidAdjustments OpenAPI spec (BidModifierTerm). Snapshots in data/source_docs/.",
+ "checked": "2026-12-12",
+ "bidAdjustment": {"type": "number", "min": 0, "max": 10, "decimals_kept": 2,
+  "note": "The value multiplies the predicted impression value. 1 changes nothing. Decimals past 2 places are truncated."},
+ "values_are_lists": true,
+ "max_terms_per_rule": 1000,
+ "one_rule_per_line_item": "Only one rule can be associated with a line item. Associating a new rule replaces the old one, so a change has to carry the live terms with it.",
+ "on_multiple_matches": "APPLY_PRODUCT",
+ "dimensions": ["domain", "appId", "appName", "dealId", "slotSize", "slotPosition", "supplySource", "supplySourceType",
+                "country", "region", "dma", "city", "postalCode",
+                "deviceType", "deviceMake", "operatingSystem", "browser",
+                "adFormat", "videoPlacement", "rollPosition", "behavioralSegment"],
+ "strict_enumerations": {
+  "adFormat": ["DISPLAY", "AUDIO", "VIDEO"],
+  "deviceType": ["Tablet", "PC", "TV", "Phone", "SetTopBox", "Unknown", "ConnectedDevice", "Robot"],
+  "slotPosition": ["ABOVE", "BELOW", "UNKNOWN"],
+  "supplySourceType": ["AMAZON", "AMAZON_PUBLISHER_DIRECT", "THIRD_PARTY_EXCHANGE"],
+  "videoPlacement": ["IN_STREAM", "ACCOMPANYING_CONTENT", "INTERSTITIAL", "NO_CONTENT_STANDALONE"],
+  "rollPosition": ["PRE_ROLL", "MID_ROLL", "POST_ROLL", "UNDEFINED"]
+ },
+ "case_sensitive": ["appId"],
+ "rollPosition_requires": "videoPlacement",
+ "olv_only": ["videoPlacement", "rollPosition"],
+ "best_practice_cautions": {
+  "below": 0.2, "below_note": "Bid adjustments below 0.2 can push delivery pressure onto the rest of the inventory and cause under-delivery.",
+  "above": 5, "above_note": "Final bid adjustments over 5x can exhaust the budget quickly."
+ },
+ "gigi_levers_to_dimensions": {
+  "audience": {"dimensions": ["behavioralSegment"], "single": true},
+  "device and operating system": {"dimensions": ["deviceType", "operatingSystem"], "single": false, "note": "Two dimensions. deviceMake and browser are related but not part of the lever as Gigi names it."},
+  "location": {"dimensions": ["country", "region", "dma", "city", "postalCode"], "single": false, "note": "Five geography dimensions, no single one. The demo uses region."},
+  "domain or app": {"dimensions": ["domain", "appId", "appName"], "single": false, "note": "Sites use domain, apps use appId (case sensitive) or appName."},
+  "creative size": {"dimensions": ["slotSize"], "single": true, "note": "Amazon: slot size works the same as creative size through slot-creative matching."},
+  "above or below the fold": {"dimensions": ["slotPosition"], "single": true}
+ }
+}
