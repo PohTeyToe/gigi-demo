@@ -58,8 +58,8 @@ export default function App() {
 
         <Section n="03" id="found" title="What it found">
           <div className="finding">
-            <h3>1. The replay is noisy, in one direction</h3>
-            <p>The simulation knows every segment's true value, which a real account never does. Of the {changes(N.harmful)} passing changes the held-out window called harmful in the v3 runs, {changes(N.right_by_truth)} were the right move by the true values. Earlier sets look the same: {F.noisy_holdout.v2.right_by_truth.n} of {F.noisy_holdout.v2.harmful.n} in v2, {F.noisy_holdout.v1.right_by_truth.n} of {F.noisy_holdout.v1.harmful.n} in v1. It never went the other way: every truly wrong change was marked harmful. So the red counts on this page overstate harm, and 14 days on segments this size is mostly noise. A real replay against account history would need a noise band or a longer window before its labels gate anything.</p>
+            <h3>1. The replay turned out to be the weak part</h3>
+            <p>The simulation knows every segment's true value, which a real account never does. Of the {changes(N.harmful)} passing changes the held-out window called harmful in the latest {v3.runs} runs (v3), {changes(N.right_by_truth)} were the right move by the true values. Earlier sets look the same: {F.noisy_holdout.v2.right_by_truth.n} of {F.noisy_holdout.v2.harmful.n} in v2, {F.noisy_holdout.v1.right_by_truth.n} of {F.noisy_holdout.v1.harmful.n} in v1. It never went the other way: every truly wrong change was marked harmful. So the red counts on this page overstate harm, and 14 days on segments this size is mostly noise. A real replay against account history would need a noise band or a longer window before its labels gate anything.</p>
           </div>
           <div className="finding">
             <h3>2. Confident and wrong, and the score change that queues it</h3>
