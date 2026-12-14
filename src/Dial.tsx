@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { site, gigi, pct } from './data'
+import { site } from './data'
 
 export const LO = 0.3
 export const HI = 0.8
@@ -14,8 +14,6 @@ export function Dial({ t, setT, version, setVersion }: Props) {
   const steps = h.dial[version].steps
   const step = steps.find((s) => Math.abs(s.t - t) < 0.001) ?? steps[0]
   const rec = site.harnesses.v2.fitted[version]
-  const total = step.auto + step.queued + step.blocked
-  const autoPct = pct(step.auto, total)
 
   // Stack the passing proposals into columns by risk, so every proposal is one dot.
   const { dots, height } = useMemo(() => {
@@ -94,31 +92,6 @@ export function Dial({ t, setT, version, setVersion }: Props) {
         </p>
       )}
 
-      <Ladder autoPct={autoPct} t={t} total={total} />
-    </div>
-  )
-}
-
-function Ladder({ autoPct, t, total }: { autoPct: number; t: number; total: number }) {
-  return (
-    <div className="ladder">
-      <p className="ladder-title">Share of bid adjustments that ran without a person</p>
-      <div className="ladder-track">
-        {gigi.ladder.map((m) => (
-          <div key={m.label} className="lad-pt" style={{ left: `${m.auto_pct}%` }}>
-            <span className="lad-tick" />
-            <span className="lad-label">{m.label}<br /><b>{m.auto_pct}%</b></span>
-          </div>
-        ))}
-        <div className="lad-you" style={{ left: `${autoPct}%`, ['--p' as string]: String(autoPct / 100) }}>
-          <span className="lad-tick" />
-          <span className="lad-label">demo runs at {t.toFixed(2)}, day zero<br /><b>{autoPct}%</b></span>
-        </div>
-      </div>
-      <p className="fine">
-        Top row: Gigi's published medians across 219 advertisers (<a href={gigi.source}>Gigi Wrapped, Dec 9 2026</a>, public, checked {gigi.checked}). Month 1 is shown as 20% because a person approved 80%. Bottom marker: the share of all {total} proposals in these runs, both made-up advertisers combined, at the current setting. These are not the same kind of number. Gigi's ladder is months of a buyer's approvals; the post says "the more trust users had in Gigi over time, the more responsibility they gave her." These runs start at day zero with no approvals yet.
-      </p>
-      <p className="fine">The missing input is the buyer's accept history for each lever. The risk score here reads only the proposal and the 28-day report. A score that also read how often this buyer accepted this kind of change would let the cutoff move per lever as approvals come in.</p>
     </div>
   )
 }

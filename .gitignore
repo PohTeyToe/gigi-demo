@@ -6,3 +6,6 @@ __pycache__/
 .vercel/
 BRIEF.md
 .playwright-cli/
+PRODUCT.md
+REVIEW.md
+ISSUE_DRAFT.md

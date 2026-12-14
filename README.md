@@ -6,6 +6,14 @@ adjustment terms. Plain code checks each one against Amazon's published bid adju
 rules and buyer memory. A simulated held-out two weeks says whether each change would have helped ROAS. A risk
 score decides what runs on its own and what waits for a person, and the dial shows what each setting lets through.
 
+The first screen plays one recorded run as a chat: the task, the tool calls with their real timings, and each proposed
+bid change as a card. Dragging the dial moves each card between "asks the buyer" and "would run alone" (nothing in the recording was applied). The dial's ticks
+are Gigi's published autonomy ladder (Gigi Wrapped, Dec 9 2026), placed where the 72 latest runs reach the same share
+running alone. Five recorded runs are on chips. "Your task" reads a typed change in the browser with plain code (no
+model), then runs the same six checks and risk score: `src/checks.ts` is a TypeScript port of `scripts/checks.py`, and
+`src/checks.test.ts` runs it over all 526 recorded proposals and matches the Python on every check, reason, risk score,
+outcome and truth label.
+
 Built by Abdallah Safi, github.com/PohTeyToe.
 
 Live: https://gigi-autonomy-dial.vercel.app. Code: https://github.com/PohTeyToe/gigi-demo. GitHub Actions runs
@@ -18,7 +26,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # type-check and build to dist/
 npm run preview    # serve dist/
-npm test           # Python regression tests for the checks, rules and write tool
+npm test           # Python regression tests, then the TypeScript port and parser tests (vitest)
 ```
 
 The site is static. No keys, no backend, no model calls from the page. Every run happened beforehand and ships as JSON.
@@ -37,6 +45,7 @@ python -I scripts/score.py             # results.json, headline.json
 python -I scripts/judge.py v1 && python -I scripts/judge.py v2
 python -I scripts/findings.py
 python -I scripts/build_site.py        # site.json and replay files for the page
+python -I scripts/build_hero.py        # hero.json: the runs the first screen plays
 python -I -m unittest discover -s scripts -p "test_*.py"   # regression tests
 ```
 
@@ -72,7 +81,7 @@ All of it is on the page, in "Method and limits":
   in rationales) were mangled in the logs. Repaired by `scripts/repair_encoding.py` before the judge ran. The agent
   never read these strings back.
 
-After a code review of the first version (details in `REVIEW.md`, tests in `scripts/test_checks.py`):
+After a code review of the first version (tests in `scripts/test_checks.py`):
 
 - Harness v3: in v1 and v2 the write tool said "Queued for review" to every proposal, including 12 that code then
   blocked, and the agent passed that on to the buyer. The v3 tool runs the checks and returns `blocked` with the
@@ -88,7 +97,9 @@ After a code review of the first version (details in `REVIEW.md`, tests in `scri
 
 ## Cut from the brief, and why
 
-- The brief's order puts the dial fourth. The page puts it in the first screen, under the question.
+- The brief's order puts the dial fourth. The page opens on it.
+- The typed task is read by plain code, not a model. A model would read more phrasings, but it needs a server key and
+  a rate limit, and the checks and risk score, which decide where it stops, are the same either way.
 - "Every hit listed" for the leak test: there were no hits, so the page lists none. The leak search is a marker
   search (names, ids, note phrases); it can only find leaks that use those words.
 - The judge is calibrated against labels written with Claude, not a media buyer's approvals. A real
@@ -98,4 +109,5 @@ After a code review of the first version (details in `REVIEW.md`, tests in `scri
 
 ## Stack
 
-Vite, React and TypeScript. Spectral and Fragment Mono, self-hosted through Fontsource.
+Vite, React and TypeScript, tested with vitest. Source Serif 4, Hanken Grotesk and Fragment Mono, self-hosted through
+Fontsource.

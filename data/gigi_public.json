@@ -4,6 +4,7 @@
  "author": "Adam Epstein",
  "published": "2026-12-09",
  "checked": "2026-12-12",
+ "advertisers": 219,
  "quotes": {
   "levers": "A bid adjustment tells the DSP to pay more or less for an impression based on six levers: audience, device and operating system, location, domain or app, creative size, and placement above or below the fold.",
   "share": "Bid adjustments: over 33% (~12,000)",

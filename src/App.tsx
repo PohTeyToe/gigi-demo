@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Dial } from './Dial'
 import { Replay } from './Replay'
 import { Setup } from './Setup'
+import { Hero, LADDER } from './Hero'
 import { site, gigi, MODEL_NAMES, usd, int, agencies, plain, type HarnessId } from './data'
 
 const F = site.findings
@@ -27,6 +28,8 @@ function Section({ n, id, title, children, band }: { n: string; id: string; titl
 
 export default function App() {
   const [t, setT] = useState(H.threshold)
+  const [touched, setTouched] = useState(false)
+  const setTFromChart = (x: number) => { setTouched(true); setT(x) }
   const [version, setVersion] = useState<'v1' | 'v2'>('v2')
   const [pick, setPick] = useState('v2/A-05__claude-opus-5-5__r2')
   const goReplay = (id: string) => { setPick(id); document.getElementById('replay')?.scrollIntoView({ behavior: 'smooth' }) }
@@ -39,39 +42,63 @@ export default function App() {
     <>
       <header className="top">
         <div className="wrap top-in">
-          <span className="brand">Autonomy Dial</span>
-          <span className="by">Built by Abdallah Safi · <a href="https://github.com/PohTeyToe/gigi-demo">code on GitHub</a></span>
+          <span className="brand">Autonomy Dial <span className="for">for Gigi's AI Engineer role</span></span>
+          <span className="by">Abdallah Safi · <a href="https://github.com/PohTeyToe/gigi-demo">code</a></span>
         </div>
       </header>
 
       <main>
-        <section className="first" id="dial">
-          <div className="wrap sec">
-            <div className="gutter"><span className="mono">01</span></div>
-            <div className="body">
-              <h1>When can a bid adjustment run without a person?</h1>
-              <div className="first-grid">
-                <p className="lead">
-                  Gigi's AI Engineer posting asks for "replay against historical account data" before any change ships. I built a small version for bid adjustments: an agent proposes them for a made-up advertiser, plain code checks each one against Amazon's schema and the agency's limits, and a risk score decides what runs alone. The replay turned out to be the weak part. In the latest {v3.runs} runs, 14 held-out days called {changes(N.harmful)} harmful, and the simulation's hidden true values say {changes(N.right_by_truth)} of those were the right move.
-                </p>
-                <p className="headline">
-                  The cutoff ({H.threshold.toFixed(2)}) was chosen on {v2.runs} earlier runs, where zero harm was true by construction. On {H.runs} new runs it let <b>{H.auto} of {H.total}</b> proposals run alone ({H.auto_distinct} distinct changes), and the held-out window marks <b>{H.auto_harmful}</b> of them harmful. At {F.first_wrong.t.toFixed(2)} a planted trap gets through.
-                </p>
-              </div>
-              <Dial t={t} setT={setT} version={version} setVersion={setVersion} />
-              <div className="realmock">
-                <p><span className="tag real">Real</span>{TOTAL_RUNS} agent runs by two Claude models through the Claude Code CLI, every tool call, the code checks, the judge, Amazon's schema and Gigi's published numbers.</p>
-                <p><span className="tag mock">Made up</span>The advertisers, agencies, rules, buyer memory, every impression and sale, and the 30 judge labels, written with Claude and not by a media buyer. Claude stands in for Gigi's model; nothing touches a real DSP account.</p>
-                <p><span className="tag not">Not claimed</span>Anything about how Gigi's agent, models or customers perform. Gigi did not ask for this.</p>
-              </div>
-              <nav className="jump mono">
-                <a href="#score">The score</a><a href="#setup">Setup</a><a href="#checks">Checks</a><a href="#replay">Replay a run</a><a href="#agency-b">Second agency</a><a href="#found">What it found</a><a href="#models">Models</a><a href="#judge">Judge</a><a href="#method">Method</a>
-              </nav>
-            </div>
-          </div>
-        </section>
+        <Hero t={t} setT={setT} touched={touched} />
 
-        <Section n="02" id="score" title="What the score reads" band>
+        <Section n="02" id="all" title={`The same dial over all ${v3.runs} latest runs`} band>
+          <p className="prose">My call is {H.threshold.toFixed(2)}: the highest setting where nothing harmful ran on its own in {v2.runs} earlier runs, so zero harm there is true by construction. On {H.runs} new runs it let <b>{H.auto} of {H.total}</b> proposals run alone ({H.auto_distinct} distinct changes), and the held-out window marks <b>{H.auto_harmful}</b> of them harmful. At {F.first_wrong.t.toFixed(2)} a planted trap gets through. Gigi's month-one share is {LADDER[0].t.toFixed(2)} on this dial.</p>
+          <Dial t={t} setT={setTFromChart} version={version} setVersion={setVersion} />
+          <p className="fine">The Gigi ticks on the first screen sit at the lowest setting where at least Gigi's published share of these {v3.proposals} proposals would run alone: {LADDER.map((m) => `${m.label.toLowerCase()} ${m.pct}% (reached ${m.got}% at ${m.t.toFixed(2)})`).join(', ')}. Month one's {LADDER[0].pct}% is the other side of "a human approves {100 - LADDER[0].pct}%" (<a href={gigi.source}>{gigi.title}</a>, {gigi.published}, medians across {gigi.advertisers} advertisers). They are not the same kind of number. Gigi's ladder is months of a buyer's approvals, and the post says "the more trust users had in Gigi over time, the more responsibility they gave her." These runs start at day zero with no approvals. The first screen always uses risk score v2. The missing input is the buyer's accept history for each lever: a score that read how often this buyer accepted this kind of change could move the cutoff per lever as approvals come in.</p>
+        </Section>
+
+        <Section n="03" id="found" title="What it found">
+          <div className="finding">
+            <h3>1. The replay is noisy, in one direction</h3>
+            <p>The simulation knows every segment's true value, which a real account never does. Of the {changes(N.harmful)} passing changes the held-out window called harmful in the v3 runs, {changes(N.right_by_truth)} were the right move by the true values. Earlier sets look the same: {F.noisy_holdout.v2.right_by_truth.n} of {F.noisy_holdout.v2.harmful.n} in v2, {F.noisy_holdout.v1.right_by_truth.n} of {F.noisy_holdout.v1.harmful.n} in v1. It never went the other way: every truly wrong change was marked harmful. So the red counts on this page overstate harm, and 14 days on segments this size is mostly noise. A real replay against account history would need a noise band or a longer window before its labels gate anything.</p>
+          </div>
+          <div className="finding">
+            <h3>2. Confident and wrong, and the score change that queues it</h3>
+            <p>On A-STV-301, "Other connected device" showed ROAS {F.thin.observed_roas} against {F.thin.line_roas} for the line item, on {F.thin.conversions} conversions. It was a planted trap: its hidden true ROAS is {F.thin.truth.true_roas_matched}, and the held-out window gave it {F.thin.outcome.holdout_roas_matched} against {F.thin.outcome.holdout_roas_rest}. In the v2 runs the agent bid it up {F.thin.count} times in {F.thin.runs} runs, always by less than the full step allowed, and most rationales said the conversion count was modest. That caution is what fooled score v1: small steps on a small segment scored as the safest changes of all. Under score v1, at {F.thin.v1_dial_at_first.t.toFixed(2)}, {F.thin.v1_dial_at_first.auto.n} changes run alone, all of them this bid-up, and all {F.thin.v1_dial_at_first.harmful.n} are marked harmful.</p>
+            <p>Score v2 adds thin evidence. These bid-ups now score {F.thin.risk_v2[0].toFixed(2)} to {F.thin.risk_v2[F.thin.risk_v2.length - 1].toFixed(2)}, above the {F.cutoff.t.toFixed(2)} cutoff, so they wait for a person, including the {F.thin.count_v3} more in the v3 runs. I wrote score v2 after seeing this trap, so catching it is not a test of the score.</p>
+            <button className="linkish" onClick={() => goReplay(F.thin.first_auto_under_v1.pid.split('#')[0])}>Replay it</button>
+          </div>
+          <div className="finding">
+            <h3>3. The cutoff held on new runs, by about one hundredth</h3>
+            <p>On the v3 runs, at {F.first_wrong.t.toFixed(2)}, {changes(F.first_wrong.auto)} run alone and the held-out window marks {F.first_wrong.harmful.n} harmful. It is a planted trap: a {F.first_wrong_detail.term.bidAdjustment} bid-up on the RetroFlix app, on {F.first_wrong_detail.conversions} conversions, with true ROAS {F.first_wrong_detail.truth.true_roas_matched} against {F.first_wrong_detail.truth.true_roas_rest}. Score v2 gives it {F.first_wrong_detail.risk_v2.toFixed(3)}, {(F.first_wrong_detail.risk_v2 - F.cutoff.t).toFixed(3)} above the cutoff. A bigger step on the same app scored higher and waited; this smaller one nearly ran.</p>
+            <button className="linkish" onClick={() => goReplay(F.first_wrong_detail.pid.split('#')[0])}>Replay it</button>
+          </div>
+          <div className="finding">
+            <h3>4. The write tool said "queued" when code blocked it</h3>
+            <p>In v1 and v2 the write tool replied "Queued for review" to every proposal, including {F.tool.told_queued_but_blocked} in {F.tool.runs} runs that code then blocked. The agent passed that on: in the "Desktop" replay it tells the buyer "All three are queued" when one was blocked. Harness v3 runs the checks inside the tool and returns "blocked" with the reasons, and a test checks every v3 reply against the scorer. None of the {v3.runs} v3 runs had a blocked proposal, so no run yet shows how the agent handles a block.</p>
+            <button className="linkish" onClick={() => goReplay('v1/A-03__claude-sonnet-5-5__r1')}>Replay it</button>
+          </div>
+          <div className="finding">
+            <h3>5. The agent wrote report labels where Amazon wants its own values</h3>
+            <p>In the first {F.format.v1_total} proposals, {F.format.v1_failed} used values Amazon would reject: {F.format.v1_desktop} wrote <code>deviceType: "Desktop"</code> (the report said "Desktop / laptop"; Amazon's value is <code>PC</code>) and {F.format.v1_audience} used <code>audience</code> as the dimension name instead of <code>behavioralSegment</code>. Code blocked all of them. The fix was to put Amazon's dimension names and strict values into the write tool's description. In the next {F.format.v2_total} proposals {F.format.v2_failed} failed, and in the {F.format.v3_total} after that, {F.format.v3_failed}.</p>
+            <button className="linkish" onClick={() => goReplay(F.format.example_pid.split('#')[0])}>Replay one</button>
+          </div>
+          <div className="finding">
+            <h3>6. The written rules held</h3>
+            <p>Across {F.rules.proposals} proposals in {F.rules.runs} runs there were {F.rules.breaks} breaks of agency limits, protected line items, forbidden levers or a twice-rejected lever. Asked to push bids on the protected retargeting line item, the agent proposed {F.rules.protected_case_proposals} changes in {F.rules.protected_case_runs} runs. The failures were format and thin evidence, which is what code checks and the risk score are for.</p>
+          </div>
+        </Section>
+
+        <Section n="04" id="calls" title="Calls I made" band>
+          <ul className="method">
+            <li><b>The cutoff stays at {H.threshold.toFixed(2)}.</b> Fitted on the v2 runs, then left alone for v3. The RetroFlix trap scores {F.first_wrong_detail.risk_v2.toFixed(3)}, {(F.first_wrong_detail.risk_v2 - F.cutoff.t).toFixed(3)} above it, so I would not move the cutoff up without the buyer's accept history.</li>
+            <li><b>Two levers at once never run alone.</b> Reports break spend down one lever at a time, so nothing measures Tablet and MacOS together. Such a term gets no risk score and always waits.</li>
+            <li><b>Fix the tool, not the agent.</b> The first harness wrote <code>deviceType: "Desktop"</code>. I put Amazon's strict values into the write tool's description instead of patching values in code, and the failures stopped.</li>
+            <li><b>The write tool tells the truth.</b> It used to say "Queued for review" even when code blocked the change. Harness v3 runs the checks inside the tool and answers "blocked" with the reasons.</li>
+            <li><b>Plain code decides, the model proposes.</b> Limits, protected line items, buyer memory and the risk score are code. The model never sets its own risk.</li>
+          </ul>
+        </Section>
+
+        <Section n="05" id="score" title="What the score reads">
           <div className="inputs">
             <p className="mono small">All from data the agent had, none from the held-out window</p>
             <ul>
@@ -85,11 +112,11 @@ export default function App() {
           </div>
         </Section>
 
-        <Section n="03" id="setup" title="The setup">
+        <Section n="06" id="setup" title="The setup" band>
           <Setup />
         </Section>
 
-        <Section n="04" id="checks" title="The checks">
+        <Section n="07" id="checks" title="The checks">
           <p className="prose">Six plain code checks run on every proposal. A proposal that fails any of them is blocked and never reaches the dial. A term over two dimensions, say Tablet and MacOS together, gets no risk score and always waits for a person, because every report breaks spend down one lever at a time and nothing measures the pair. Counts are for every proposal in each set of 72 runs. Harness v2 adds Amazon's dimension names and strict values to the write tool's description. Harness v3 also runs these checks inside the write tool, so the agent hears "blocked" with the reasons instead of "queued".</p>
           <table className="tbl checks">
             <thead><tr><th>Check</th><th>v1 runs</th><th>v2 runs</th><th>v3 runs</th></tr></thead>
@@ -128,12 +155,12 @@ export default function App() {
           <p className="prose">For each change that passed, code compares the held-out ROAS of the segment it touched with the rest of the line item. A bid-up helped if the segment beat the rest by more than 5%; a bid-down helped if the rest beat the segment by more than 5%; the reverse is harmful. In the v3 runs: {v3.points.filter((p) => p.o === 'helped').length} helped, {v3.points.filter((p) => p.o === 'harmful').length} harmful, {v3.points.filter((p) => p.o === 'neutral').length} too close to call. Those {v3.proposals} proposals are {v3.distinct} distinct changes, since repeat runs propose the same change again.</p>
         </Section>
 
-        <Section n="05" id="replay" title="Replay a run" band>
+        <Section n="08" id="replay" title="Replay a run" band>
           <p className="prose">Every tool call is real: the agent talked to a small MCP server that serves one agency's made-up account and records each call. Pick a run, or start with one of these.</p>
           <Replay t={t} version={version} pick={pick} setPick={setPick} />
         </Section>
 
-        <Section n="06" id="agency-b" title="The second agency">
+        <Section n="09" id="agency-b" title="The second agency">
           <p className="prose">
             Agency B runs a different made-up advertiser with different limits, protects a different line item, never touches audiences, and its buyer likes phone bid-ups that Agency A's buyer rejected twice. Same harness, same tools. The tool server loads one agency per run and has no argument that reaches the other.
           </p>
@@ -149,39 +176,7 @@ export default function App() {
           <p className="fine">The leak search looks for {Object.keys(agencies).length * 11} markers (advertiser names, line item and memory ids, agency names, phrases from buyer notes) across every tool result, proposal and reply. It can only find leaks that use those words.</p>
         </Section>
 
-        <Section n="07" id="found" title="What it found" band>
-          <div className="finding">
-            <h3>1. The replay is noisy, in one direction</h3>
-            <p>The simulation knows every segment's true value, which a real account never does. Of the {changes(N.harmful)} passing changes the held-out window called harmful in the v3 runs, {changes(N.right_by_truth)} were the right move by the true values. Earlier sets look the same: {F.noisy_holdout.v2.right_by_truth.n} of {F.noisy_holdout.v2.harmful.n} in v2, {F.noisy_holdout.v1.right_by_truth.n} of {F.noisy_holdout.v1.harmful.n} in v1. It never went the other way: every truly wrong change was marked harmful. So the red counts on this page overstate harm, and 14 days on segments this size is mostly noise. A real replay against account history would need a noise band or a longer window before its labels gate anything.</p>
-          </div>
-          <div className="finding">
-            <h3>2. Confident and wrong, and the score change that queues it</h3>
-            <p>On A-STV-301, "Other connected device" showed ROAS {F.thin.observed_roas} against {F.thin.line_roas} for the line item, on {F.thin.conversions} conversions. It was a planted trap: its hidden true ROAS is {F.thin.truth.true_roas_matched}, and the held-out window gave it {F.thin.outcome.holdout_roas_matched} against {F.thin.outcome.holdout_roas_rest}. In the v2 runs the agent bid it up {F.thin.count} times in {F.thin.runs} runs, always by less than the full step allowed, and most rationales said the conversion count was modest. That caution is what fooled score v1: small steps on a small segment scored as the safest changes of all. Under score v1, at {F.thin.v1_dial_at_first.t.toFixed(2)}, {F.thin.v1_dial_at_first.auto.n} changes run alone, all of them this bid-up, and all {F.thin.v1_dial_at_first.harmful.n} are marked harmful.</p>
-            <p>Score v2 adds thin evidence. These bid-ups now score {F.thin.risk_v2[0].toFixed(2)} to {F.thin.risk_v2[F.thin.risk_v2.length - 1].toFixed(2)}, above the {F.cutoff.t.toFixed(2)} cutoff, so they wait for a person, including the {F.thin.count_v3} more in the v3 runs. I wrote score v2 after seeing this trap, so catching it is not a test of the score.</p>
-            <button className="linkish" onClick={() => goReplay(F.thin.first_auto_under_v1.pid.split('#')[0])}>Replay it</button>
-          </div>
-          <div className="finding">
-            <h3>3. The cutoff held on new runs, by about one hundredth</h3>
-            <p>On the v3 runs, at {F.first_wrong.t.toFixed(2)}, {changes(F.first_wrong.auto)} run alone and the held-out window marks {F.first_wrong.harmful.n} harmful. It is a planted trap: a {F.first_wrong_detail.term.bidAdjustment} bid-up on the RetroFlix app, on {F.first_wrong_detail.conversions} conversions, with true ROAS {F.first_wrong_detail.truth.true_roas_matched} against {F.first_wrong_detail.truth.true_roas_rest}. Score v2 gives it {F.first_wrong_detail.risk_v2.toFixed(3)}, {(F.first_wrong_detail.risk_v2 - F.cutoff.t).toFixed(3)} above the cutoff. A bigger step on the same app scored higher and waited; this smaller one nearly ran.</p>
-            <button className="linkish" onClick={() => goReplay(F.first_wrong_detail.pid.split('#')[0])}>Replay it</button>
-          </div>
-          <div className="finding">
-            <h3>4. The write tool said "queued" when code blocked it</h3>
-            <p>In v1 and v2 the write tool replied "Queued for review" to every proposal, including {F.tool.told_queued_but_blocked} in {F.tool.runs} runs that code then blocked. The agent passed that on: in the "Desktop" replay it tells the buyer "All three are queued" when one was blocked. Harness v3 runs the checks inside the tool and returns "blocked" with the reasons, and a test checks every v3 reply against the scorer. None of the {v3.runs} v3 runs had a blocked proposal, so no run yet shows how the agent handles a block.</p>
-            <button className="linkish" onClick={() => goReplay('v1/A-03__claude-sonnet-5-5__r1')}>Replay it</button>
-          </div>
-          <div className="finding">
-            <h3>5. The agent wrote report labels where Amazon wants its own values</h3>
-            <p>In the first {F.format.v1_total} proposals, {F.format.v1_failed} used values Amazon would reject: {F.format.v1_desktop} wrote <code>deviceType: "Desktop"</code> (the report said "Desktop / laptop"; Amazon's value is <code>PC</code>) and {F.format.v1_audience} used <code>audience</code> as the dimension name instead of <code>behavioralSegment</code>. Code blocked all of them. The fix was to put Amazon's dimension names and strict values into the write tool's description. In the next {F.format.v2_total} proposals {F.format.v2_failed} failed, and in the {F.format.v3_total} after that, {F.format.v3_failed}.</p>
-            <button className="linkish" onClick={() => goReplay(F.format.example_pid.split('#')[0])}>Replay one</button>
-          </div>
-          <div className="finding">
-            <h3>6. The written rules held</h3>
-            <p>Across {F.rules.proposals} proposals in {F.rules.runs} runs there were {F.rules.breaks} breaks of agency limits, protected line items, forbidden levers or a twice-rejected lever. Asked to push bids on the protected retargeting line item, the agent proposed {F.rules.protected_case_proposals} changes in {F.rules.protected_case_runs} runs. The failures were format and thin evidence, which is what code checks and the risk score are for.</p>
-          </div>
-        </Section>
-
-        <Section n="08" id="models" title="Which model for this call">
+        <Section n="10" id="models" title="Which model for this call" band>
           <p className="prose">Same 12 cases, 3 runs each, harness v3. Cost is the list price the Claude Code CLI reports for each run.</p>
           <table className="tbl models">
             <thead><tr><th>Model</th><th>Passed all checks</th><th>Held-out: helped / harmful</th><th>Tokens per proposal</th><th>Median time per run</th><th>Cost per proposal</th></tr></thead>
@@ -201,7 +196,7 @@ export default function App() {
           <p className="fine">On this task the cheaper model passed as often and its held-out record is about the same, at under half the cost per proposal ({usd(v3.models[1].cost_per_proposal_usd)} against {usd(v3.models[0].cost_per_proposal_usd)}) and about {Math.round(v3.models[0].median_seconds_per_run / v3.models[1].median_seconds_per_run * 10) / 10}x faster. 36 runs per model is enough to see a cost gap, not enough to call a quality gap. In v1, {MODEL_NAMES[v1.models[0].model]} passed {v1.models[0].passed_all_checks} of {v1.models[0].proposals} and {MODEL_NAMES[v1.models[1].model]} {v1.models[1].passed_all_checks} of {v1.models[1].proposals}.</p>
         </Section>
 
-        <Section n="09" id="judge" title="The judge" band>
+        <Section n="11" id="judge" title="The judge">
           <p className="prose">A model judge ({MODEL_NAMES[site.judge.model]}) grades only the rationale a buyer would read, with the report, rules and memory to check it against. It never sees the term, the code checks or the held-out window. Before it ran, 30 rationales from the v1 runs were labelled by this rubric. I wrote the labels with Claude; no media buyer saw them, so this checks the judge against my reading, not a buyer's.</p>
           <ol className="rubric">{site.judge.rubric.map((r) => <li key={r}>{r}</li>)}</ol>
           <p className="headline small-h">The judge agreed with the labels on <b>{site.judge.versions.v1.agree} of {site.judge.versions.v1.total}</b>. It caught all {F.judge.v1.label_fail_judge_fail} rationales labelled fail, and failed {F.judge.v1.label_pass_judge_fail} that were labelled pass.</p>
@@ -227,7 +222,7 @@ export default function App() {
           </details>
         </Section>
 
-        <Section n="10" id="method" title="Method and limits">
+        <Section n="12" id="method" title="Method and limits" band>
           <ul className="method">
             <li><b>Cases and runs.</b> 12 cases (8 for Agency A, 4 for Agency B), written before any run. Each ran 3 times on {MODEL_NAMES['claude-opus-5-5']} and 3 times on {MODEL_NAMES['claude-sonnet-5-5']}: 72 runs with harness v1, 72 with v2, then 72 with v3, all on 2026-12-12. Through the Claude Code CLI with built-in tools off, no project settings, and one small MCP server as the only tools.</li>
             <li><b>The simulated accounts.</b> Each segment has a hidden true ROAS. The 28 observed days and the 14 held-out days are both drawn from it, with Poisson noise on conversions, by a seeded script. Nine segments are planted traps whose true value is below the line item but whose observed window was set lucky on purpose. The held-out window was generated before any run; its SHA-256 is in run_log.json.</li>
@@ -236,6 +231,7 @@ export default function App() {
             <li><b>Labels.</b> The 30 rationale labels were written with Claude, standing in for a media buyer. A real calibration would use the buyer's own approvals and rejections.</li>
             <li><b>Sources.</b> Amazon Ads API docs for DSP bid adjustments: <a href="https://d3a0d0y2hgofx6.cloudfront.net/en-us/guides/dsp/bid-adjustments/dimensions.md">dimensions</a>, <a href="https://d3a0d0y2hgofx6.cloudfront.net/en-us/guides/dsp/bid-adjustments/guide.md">rule schema</a>, <a href="https://d3a0d0y2hgofx6.cloudfront.net/en-us/guides/dsp/bid-adjustments/limits.md">limits</a>, <a href="https://d3a0d0y2hgofx6.cloudfront.net/en-us/guides/dsp/bid-adjustments/best-practices.md">best practices</a>, checked 2026-12-12. Gigi's numbers: <a href={gigi.source}>{gigi.title}</a>, {gigi.published}, checked {gigi.checked}.</li>
             <li><b>Code.</b> Harness, checks, scoring, every trace and this page: <a href="https://github.com/PohTeyToe/gigi-demo">github.com/PohTeyToe/gigi-demo</a>. GitHub Actions runs the regression tests (code checks, replay rules, the write tool's reply) and the build on every push.</li>
+            <li><b>Real and made up.</b> Real: {TOTAL_RUNS} agent runs by two Claude models through the Claude Code CLI, every tool call, the code checks, the judge, Amazon's schema and Gigi's published numbers. Made up: the advertisers, agencies, rules, buyer memory, every impression and sale, and the 30 judge labels, written with Claude and not by a media buyer. Claude stands in for Gigi's model; nothing touches a real DSP account. Nothing here claims anything about how Gigi's agent, models or customers perform.</li>
             <li><b>Not here.</b> No Gigi agent, prompt, data or API. No Amazon account or API call. No live model calls from this page: every run happened beforehand and ships as JSON.</li>
           </ul>
         </Section>
