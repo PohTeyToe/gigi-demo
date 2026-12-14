@@ -257,11 +257,13 @@ export function Hero({ t, setT, touched }: { t: number; setT: (t: number) => voi
     setClock(reduced ? Infinity : 0); setPlaying(!reduced)
   }
   const done = clock >= endMs
-  const gates = props.map((p) => gateOf(p, t))
+  const showAt = (ms: number) => clock >= ms * SCALE
+  // Dots, caption and counts follow the cards: a change counts once the run has proposed it.
+  const seen = s ? props.filter((p) => showAt(p.t_ms)) : props
+  const gates = seen.map((p) => gateOf(p, t))
   const asks = gates.filter((g) => g === 'asks').length
   const alone = gates.filter((g) => g === 'alone' || g === 'harm').length
   const harm = gates.filter((g) => g === 'harm').length
-  const showAt = (ms: number) => clock >= ms * SCALE
   const paras = s ? s.reply.split(/\n\n+/) : []
 
   return (
@@ -271,8 +273,8 @@ export function Hero({ t, setT, touched }: { t: number; setT: (t: number) => voi
           <h1>A person approves {100 - gigi.ladder[0].auto_pct}% of Gigi's bid changes in month one.</h1>
           <p className="src"><a href={gigi.source}>Gigi Wrapped</a>, {gigi.published}, medians across {gigi.advertisers} advertisers.</p>
           <p className="try">{s ? 'Drag the dial. Dots are the bid changes a recorded Claude run proposed.' : 'Drag the dial to see where your change stops.'}</p>
-          <Dial t={t} setT={userSetT} props={props} />
-          <p className="caption" aria-live="polite">{caption(s, props, t)}</p>
+          <Dial t={t} setT={userSetT} props={seen} />
+          <p className="caption" aria-live="polite">{s && !seen.length && props.length ? 'The agent is reading the account.' : caption(s, seen, t)}</p>
           <div className="tally">
             <div><span className="n">{asks}</span><span className="l">{asks === 1 ? 'stop' : 'stops'} for the buyer</span></div>
             <div><span className="n">{alone}</span><span className="l">would run alone</span></div>
@@ -283,7 +285,7 @@ export function Hero({ t, setT, touched }: { t: number; setT: (t: number) => voi
             <button className={Math.abs(t - MY_CALL) < 0.005 ? 'on mine' : 'mine'} onClick={() => userSetT(MY_CALL)}>My call {MY_CALL.toFixed(2)}</button>
             {LADDER.map((m) => <button key={m.label} className={Math.abs(t - m.t) < 0.005 ? 'on' : ''} onClick={() => userSetT(m.t)}>Gigi {m.label.toLowerCase()}</button>)}
           </div>
-          <p className="ticks-note">Gigi ticks: Gigi's published shares, mapped onto these runs.</p>
+          <p className="ticks-note">Gigi ticks: Gigi's published shares placed on my score, not Gigi's own.</p>
         </div>
 
         <div className="hero-right">

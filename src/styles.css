@@ -265,7 +265,7 @@ blockquote p:last-child { margin-bottom: 0; }
 
 .dial-svg { display: block; width: 100%; max-width: 30rem; margin: 0.4rem auto 0; touch-action: none; cursor: grab; user-select: none; overflow: visible; }
 .dial-svg:active { cursor: grabbing; }
-.dial-svg:focus-visible { outline: 2px dashed var(--peach); outline-offset: 6px; border-radius: 8px; }
+.dial-svg:focus-visible { outline: 2px dashed var(--peach); outline-offset: -2px; border-radius: 8px; }
 .dial-svg .track { fill: none; stroke: oklch(0.95 0.018 80 / 0.16); stroke-width: 20; stroke-linecap: round; }
 .dial-svg .zone { fill: none; stroke: var(--peach); stroke-width: 20; stroke-linecap: round; }
 .dial-svg .tick line { stroke: oklch(0.95 0.018 80 / 0.55); stroke-width: 1.5; }
